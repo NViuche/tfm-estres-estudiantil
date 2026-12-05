@@ -25,7 +25,7 @@ Para ver los números con formato español (319.318 y 33,7 %): *Archivo → Opci
 
 ## 3. Regenerar las páginas
 
-Desde diciembre de 2026 el informe tiene el **diseño 3**: 4 páginas visibles y 3 ocultas (sección 6). Lo genera `scripts/generar_paginas_pbir.py`, que hace lo siguiente:
+Desde diciembre de 2026 el informe tiene el **diseño 3**: 5 páginas visibles y 3 ocultas (sección 6). Lo genera `scripts/generar_paginas_pbir.py`, que hace lo siguiente:
 - define cada página y la posición de sus paneles;
 - dibuja el fondo de cada página con `generar_imagenes.fondo_pagina`, en `powerbi/imagenes/fondo_<página>.png`, con el menú lateral, la cabecera blanca, los paneles con sus títulos y los textos fijos;
 - coloca encima los objetos visuales, transparentes y sin título propio, en formato PBIR;
@@ -90,7 +90,7 @@ Decisiones de modelado:
 - Las columnas `id_*` están ocultas.
 - Rango de edad, nivel de estrés y nivel educativo se ordenan por su id, no alfabéticamente.
 - `vw_modelo_resultados[familia]`: algoritmo base de cada modelo (Regresión Logística, Random Forest, XGBoost, baseline, texto o híbrido). Agrupa las variantes LIWC de Dreaddit con su algoritmo para comparar los mismos algoritmos en las 8 fuentes; busca subcadenas sin tildes porque en MySQL los nombres no las llevan.
-- `vw_hechos_estres[nivel_estres] = RELATED ( vw_dim_nivel_estres[nivel] )`: columna calculada que usaban los influenciadores clave de la versión entregada. Se mantiene en el modelo.
+- `vw_hechos_estres[nivel_estres] = RELATED ( vw_dim_nivel_estres[nivel] )`: columna calculada para los influenciadores clave de la página Factores, que analizan por fila de la tabla del campo objetivo (con el nivel en la dimensión, el análisis se haría sobre 4 filas).
 
 ## 5. Medidas DAX principales
 
@@ -114,7 +114,7 @@ Las medidas de completitud (`% género informado`, `% edad informada`, `% nivel 
 ## 6. Páginas
 
 Diseño 3 (diciembre de 2026, tras la retroalimentación de la Entrega 3):
-- 4 páginas de 1280 × 720 que caben enteras en pantalla, sin scroll, una por pregunta;
+- 5 páginas de 1280 × 720 que caben enteras en pantalla, sin scroll, una por pregunta;
 - cada página lleva de fondo una imagen con:
   - el **menú lateral** (icono y nombre de cada página; la activa, en coral);
   - la **cabecera blanca** (título, subtítulo, logos de INESDI y UNIE, y fuente de los datos);
@@ -127,13 +127,13 @@ Diseño 3 (diciembre de 2026, tras la retroalimentación de la Entrega 3):
 | **Resumen** (apertura) | ¿Qué encontramos? | Los 6 KPIs del DWH (última ejecución) con una barra de color y una línea que explica cada uno: al pasar el ratón, su definición y su histórico. Los 4 hallazgos con un botón a su página. Nivel de estrés por bloque (barras al 100 %) y cómo leer el informe |
 | **Explorador** | ¿Quién tiene más estrés? | «Ver por» y «Medir» (parámetros de campo) eligen el eje y la medida de la gráfica principal. Filtros de bloque, género, edad y estudios. Registros, % estrés Alto y fuentes de la selección. Árbol de descomposición del % de estrés Alto (Bloque, Dataset, Género, Rango de edad y Nivel educativo, sin «No reportado»), con la ruta de ejemplo Validación psicológica → Femenino → 18-25 → Nivel educativo |
 | **Señales** | ¿Qué lo explica y se puede detectar? | Vocabulario de ansiedad (LIWC) con y sin estrés en los 10 foros. Búsqueda de tratamiento por nivel de estrés y antecedentes familiares. AUC del mejor modelo por fuente. Ratio LIWC, % de búsqueda de tratamiento y AUC medio sin alertas. Lectura y cautelas |
+| **Factores** | ¿Qué eleva la probabilidad de estrés Alto? | Influenciadores clave (visual de IA de Power BI) sobre `vw_hechos_estres[nivel_estres]`, con los niveles Bajo, Moderado y Alto y las 9 fuentes incluidas, explicado por género, rango de edad, nivel educativo y bloque. Ocupa casi toda la página para que se vean 6 factores sin bajar. % de estrés Alto de referencia y cómo leer la página (el «No reportado» es un efecto de la fuente). Se añadió después del rediseño: dentro de Señales solo se veían 1 o 2 factores |
 | **Confianza** | ¿Podemos fiarnos de los datos? | Reglas evaluadas, % superadas, avisos, errores, datasets incluidos y sintéticos excluidos. Reglas por dimensión de calidad y estado. Completitud por dataset (% de registros con género, edad, estudios y nivel de estrés). Cómo leer la página |
 | *Ficha del dataset* (oculta) | | Destino de Obtener detalles sobre `vw_dim_dataset[dataset]`: ficha con el criterio de estrés de la fuente, registros, % Alto y Moderado, cobertura, distribución por nivel, % Alto por género y edad, y mejor modelo. Botón «← Volver» |
 | *Tooltip del dataset* (oculta, 320 × 240) | | Al pasar el ratón por un dataset: registros, % estrés Alto y distribución por nivel |
 | *Tooltip del KPI* (oculta, 400 × 300) | | Al pasar el ratón por un KPI del Resumen: qué mide y su histórico de ejecuciones (sustituye a la antigua página KPIs) |
 
 **Qué quedó fuera respecto a la versión entregada** (siguen en el DWH y en el historial de git):
-- los influenciadores clave;
 - la matriz género × edad;
 - la página DASS-42;
 - el catálogo de fuentes;
