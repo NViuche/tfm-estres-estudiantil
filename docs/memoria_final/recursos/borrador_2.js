@@ -76,7 +76,7 @@ module.exports = ({ p, h1, h2, h3, pend, vi, num, tabla, figura, F, T }) => {
     h3("4.1.4 Modelo relacional y respuesta a la tutora"),
     p("En la Entrega 1 implementamos la base de datos en **MySQL** (XAMPP) con **15 tablas**: tres dimensiones de metadatos (bloque, dataset y subreddit) y una tabla de hechos por dataset (" + F("modelo_v1") + "). Dreaddit entrenamiento y prueba compartían tabla, con un campo de partición, y el DASS-42 se normalizó en dos tablas, respondente e ítem. Las reglas de calidad pasaron al modelo como restricciones (CHECK y ENUM). Siguiendo el análisis en paralelo, las tablas de hechos solo se relacionaban con las dimensiones de metadatos."),
     ...figura("figuras/diagramas/v1/modelo_datos_ERD.png", 560, "Modelo relacional de la Entrega 1 (v1, 15 tablas).", undefined, "modelo_v1"),
-    p("La tutora valoró la ambición del proyecto, pero señaló problemas de arquitectura que, de no resolverse, harían imposible el análisis integrado (" + T("retro1") + ")."),
+    p("La tutora valoró la ambición del proyecto, pero calificó la entrega con un 7,5 y señaló problemas de arquitectura que, de no resolverse, harían imposible el análisis integrado (" + T("retro1") + ")."),
     ...tabla("Retroalimentación de la Entrega 1.", ["Observación de la tutora", "Qué significaba"], [
       ["Claves llamadas registro_id, poco legibles", "Los identificadores no decían qué entidad representaban"],
       ["Hechos vinculados solo a dimensiones de metadatos", "Sin dimensiones comunes, sería imposible aplicar en Power BI un filtro global como «mujeres de 18 a 25 años»"],
@@ -135,7 +135,7 @@ module.exports = ({ p, h1, h2, h3, pend, vi, num, tabla, figura, F, T }) => {
     ], [3600, 1400, 4070], { primeraNegrita: true, id: "kpis" }),
     p("El KPI de cobertura demográfica es deliberadamente exigente: cuenta los registros con género y edad a la vez, y la fuente más grande no registra la edad. Funciona como un indicador de calidad que advierte del alcance de los filtros demográficos. Las tres ejecuciones guardadas dan los mismos valores, lo que demuestra que el cálculo es reproducible."),
     h3("4.2.4 Verificación"),
-    p("Las claves foráneas del datawarehouse son restricciones reales de MySQL, así que no puede haber registros huérfanos; aun así, el ETL lo comprueba al terminar: **14 relaciones, 0 huérfanos**. Además, la validación posterior a la carga (notebook 07b) compara los recuentos y las cifras de control con los ficheros de origen. La tutora calificó esta entrega de sobresaliente y destacó el rigor del ETL, el diseño del datawarehouse y la trazabilidad de los KPIs históricos."),
+    p("Las claves foráneas del datawarehouse son restricciones reales de MySQL, así que no puede haber registros huérfanos; aun así, el ETL lo comprueba al terminar: **14 relaciones, 0 huérfanos**. Además, la validación posterior a la carga (notebook 07b) compara los recuentos y las cifras de control con los ficheros de origen. La tutora calificó esta entrega con un 9,7, la valoró de sobresaliente y destacó el rigor del ETL, el diseño del datawarehouse y la trazabilidad de los KPIs históricos."),
   ];
 
   const fase3 = [
@@ -259,8 +259,8 @@ module.exports = ({ p, h1, h2, h3, pend, vi, num, tabla, figura, F, T }) => {
     ], [2400, 6670], { primeraNegrita: true, id: "dama" }),
     p("Por último, el proyecto incorporó las tres retroalimentaciones de la tutora (" + T("retros") + "). Las respuestas completas están en el Anexo H."),
     ...tabla("Retroalimentaciones de la tutora y respuesta del grupo.", ["Entrega", "Observación principal", "Respuesta"], [
-      ["Entrega 1", "Modelo por debajo del nivel esperado: claves poco legibles, silos y riesgo de fragmentación; los sintéticos restan validez", "Modelo v2 con claves legibles, dimensiones conformes, constructo común, capa en estrella y política de sintéticos"],
-      ["Entrega 2", "Nivel sobresaliente: rigor del ETL, datawarehouse, métricas, fugas de datos, feature engineering y trazabilidad de los KPIs", "Se mantuvo el enfoque y los resultados de los modelos se integraron en el datawarehouse"],
+      ["Entrega 1 (7,5)", "Modelo por debajo del nivel esperado: claves poco legibles, silos y riesgo de fragmentación; los sintéticos restan validez", "Modelo v2 con claves legibles, dimensiones conformes, constructo común, capa en estrella y política de sintéticos"],
+      ["Entrega 2 (9,7)", "Nivel sobresaliente: rigor del ETL, datawarehouse, métricas, fugas de datos, feature engineering y trazabilidad de los KPIs", "Se mantuvo el enfoque y los resultados de los modelos se integraron en el datawarehouse"],
       ["Entrega 3 (7,5)", "Diseño mejorable, pestañas con scroll y demasiados datos y pestañas", "Informe rediseñado: 5 páginas sin scroll, un Explorador versátil y un diseño nuevo"],
     ], [1500, 3900, 3670], { primeraNegrita: true, id: "retros" }),
   ];
