@@ -4,10 +4,10 @@
   "position": {
     "x": 100,
     "y": 444,
-    "z": 10000,
+    "z": 50,
     "height": 248,
     "width": 744,
-    "tabOrder": 10000
+    "tabOrder": 50
   },
   "visual": {
     "visualType": "hundredPercentStackedBarChart",

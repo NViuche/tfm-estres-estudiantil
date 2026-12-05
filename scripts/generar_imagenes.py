@@ -117,7 +117,8 @@ LETRAS = {"normal": "segoeui.ttf", "semi": "seguisb.ttf", "negrita": "segoeuib.t
 GRIS_FONDO, MENU, MENU_ACTIVO, CORAL = "#F2F4F5", "#1E3D47", "#2C5560", "#E76F51"
 TINTA, GRIS, TEXTO = "#264653", "#6B7C85", "#3D4F57"
 # Páginas del menú lateral: (glifo de Segoe Fluent Icons, nombre)
-MENU_PAGINAS = [("\uE80F", "Resumen"), ("\uE721", "Explorador"), ("\uE8BD", "Señales"), ("\uE73E", "Confianza")]
+MENU_PAGINAS = [("\uE80F", "Resumen"), ("\uE721", "Explorador"), ("\uE8BD", "Señales"), ("\uE9D9", "Factores"),
+                ("\uE73E", "Confianza")]
 MENU_ANCHO, MENU_Y, MENU_PASO, MENU_ALTO = 72, 96, 76, 68
 CABECERA = 64
 

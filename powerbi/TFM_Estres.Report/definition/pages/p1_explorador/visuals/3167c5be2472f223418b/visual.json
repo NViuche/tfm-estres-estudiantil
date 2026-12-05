@@ -4,10 +4,10 @@
   "position": {
     "x": 100,
     "y": 310,
-    "z": 1000,
+    "z": 11,
     "height": 84,
     "width": 204,
-    "tabOrder": 1000
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "slicer",
@@ -128,7 +128,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''vw_hechos_estres''[Explorar registros]'"
+                                "Value": "'''vw_hechos_estres''[Explorar % estrés Alto]'"
                               }
                             }
                           ]
@@ -156,7 +156,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'''vw_hechos_estres''[Explorar registros]'"
+                                      "Value": "'''vw_hechos_estres''[Explorar % estrés Alto]'"
                                     }
                                   }
                                 ]
@@ -180,7 +180,7 @@
                         },
                         "valueMap": [
                           {
-                            "0": "Registros"
+                            "0": "% estrés Alto"
                           }
                         ]
                       }

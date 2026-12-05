@@ -3,11 +3,11 @@
   "name": "614d45640fabbc04597b",
   "position": {
     "x": 332,
-    "y": 400,
-    "z": 10000,
-    "height": 294,
+    "y": 382,
+    "z": 31,
+    "height": 312,
     "width": 920,
-    "tabOrder": 10000
+    "tabOrder": 31
   },
   "visual": {
     "visualType": "decompositionTreeVisual",
