@@ -1,0 +1,657 @@
+{
+ "dicc": [
+  [
+   "B1_AcademicStress",
+   "Bloque 1",
+   "Academic Stress (poushal02, Kaggle)",
+   140,
+   9,
+   1,
+   0,
+   "Encuesta sobre estrés académico percibido en estudiantes. Variable objetivo: índice de estrés (1-5)."
+  ],
+  [
+   "B1_Anxiety",
+   "Bloque 1",
+   "Student Anxiety GAD-7 (petalme, Kaggle)",
+   13464,
+   55,
+   21709,
+   0,
+   "Escalas clínicas GAD-7 (ansiedad), SWL (satisfacción vital) y SPIN (ansiedad social) en población de jugadores online; incluye subconjunto estudiantil (Work)."
+  ],
+  [
+   "B1_MentalHealthSurvey",
+   "Bloque 1",
+   "Student Mental Health Survey (abdullahashfaqvirk, Kaggle)",
+   87,
+   21,
+   0,
+   0,
+   "Encuesta universitaria: depresión, ansiedad, aislamiento, carga académica y factores de entorno (escalas 1-5)."
+  ],
+  [
+   "B1_StudentHabits",
+   "Bloque 1",
+   "Student Habits vs Performance (abhi88377, GitHub)",
+   1000,
+   16,
+   91,
+   0,
+   "Hábitos de estudio, sueño, redes y rendimiento académico. Señal sintética en mental_health_rating (documentado)."
+  ],
+  [
+   "B2_SocialMediaSleep",
+   "Bloque 2",
+   "Social Media vs Sleep/Stress/Productivity (jayjoshi37, Kaggle)",
+   11000,
+   10,
+   0,
+   0,
+   "Uso de redes, sueño, productividad y estrés. Dataset sintético (correlaciones ~0, documentado)."
+  ],
+  [
+   "B2_SMMH",
+   "Bloque 2",
+   "Social Media and Mental Health (souvikahmed071, Kaggle)",
+   481,
+   21,
+   30,
+   0,
+   "Encuesta Likert sobre patrones de uso de redes sociales y bienestar psicológico. Fuente principal del bloque."
+  ],
+  [
+   "B2_Lifestyle",
+   "Bloque 2",
+   "Mental Health Lifestyle (datafit17, GitHub)",
+   3000,
+   12,
+   595,
+   0,
+   "Estilo de vida (ejercicio, dieta, sueño, pantalla) y salud mental en 7 países. Dataset sintético (documentado)."
+  ],
+  [
+   "B3_DreadditTrain",
+   "Bloque 3",
+   "Dreaddit train (payaldhokane, Kaggle)",
+   2838,
+   116,
+   0,
+   0,
+   "Corpus de posts de Reddit etiquetados por estrés (0/1) con 107 categorías LIWC, índices DAL y legibilidad. Partición de entrenamiento."
+  ],
+  [
+   "B3_DreadditTest",
+   "Bloque 3",
+   "Dreaddit test (payaldhokane, Kaggle)",
+   715,
+   116,
+   0,
+   0,
+   "Partición de evaluación del corpus Dreaddit. Misma estructura que train."
+  ],
+  [
+   "B3_DepressionStudent",
+   "Bloque 3",
+   "Depression Student Dataset (prajwalg26, GitHub)",
+   502,
+   11,
+   0,
+   0,
+   "Perfil estructurado de depresión estudiantil: presión académica, sueño, pensamientos suicidas. Tabular (no NLP)."
+  ],
+  [
+   "B4_DASS42",
+   "Bloque 4",
+   "DASS-42 (lucasgreenwell, Kaggle)",
+   39775,
+   172,
+   11427,
+   0,
+   "Escala clínica DASS-42 (2017-2019, n≈40k): 42 ítems + TIPI + control de vocabulario + demográficos. Separador TAB. Codebook oficial incluido."
+  ],
+  [
+   "B4_MentalHealth",
+   "Bloque 4",
+   "Mental Health Dataset (chanchal24, Kaggle)",
+   261328,
+   17,
+   4356,
+   175284,
+   "Encuesta masiva (261k) sobre salud mental, estrés y búsqueda de tratamiento. Filtrar Occupation=Student para análisis del TFM."
+  ]
+ ],
+ "reglas": [
+  [
+   "B1.1 AcademicStress",
+   "R1: columnas sin espacios sobrantes en el nombre",
+   "9",
+   "0",
+   "0.0",
+   "OK",
+   "strip() aplicado a los nombres al cargar"
+  ],
+  [
+   "B1.1 AcademicStress",
+   "R2: indice de estres nulo",
+   "140",
+   "0",
+   "0.0",
+   "OK",
+   "Excluir registro del analisis del target"
+  ],
+  [
+   "B1.1 AcademicStress",
+   "R3: indice de estres fuera de rango [1,5]",
+   "140",
+   "0",
+   "0.0",
+   "OK",
+   "Ninguna necesaria si 0"
+  ],
+  [
+   "B1.1 AcademicStress",
+   "R4: registros duplicados completos",
+   "140",
+   "0",
+   "0.0",
+   "OK",
+   "Eliminar duplicados si aparecen"
+  ],
+  [
+   "B1.2 Anxiety",
+   "R1: GAD_T nulo",
+   "13464",
+   "0",
+   "0.0",
+   "OK",
+   "Excluir del analisis de ansiedad"
+  ],
+  [
+   "B1.2 Anxiety",
+   "R2: GAD_T fuera de rango [0,21]",
+   "13464",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar calculo de la escala si >0"
+  ],
+  [
+   "B1.2 Anxiety",
+   "R3: Edad fuera de rango plausible [13,90]",
+   "13464",
+   "0",
+   "0.0",
+   "OK",
+   "Filtrar registros fuera de rango"
+  ],
+  [
+   "B1.2 Anxiety",
+   "R4: Horas de juego semanales imposibles (>112)",
+   "13434",
+   "10",
+   "0.07",
+   "AVISO",
+   "Tratar como atipico/captura erronea (winsorizar o excluir)"
+  ],
+  [
+   "B1.2 Anxiety",
+   "R5: Work nulo (impide filtrar estudiantes)",
+   "13464",
+   "38",
+   "0.28",
+   "AVISO",
+   "Los nulos quedan fuera del subset estudiantil"
+  ],
+  [
+   "B1.3 MHSurvey",
+   "R: depression nulo",
+   "87",
+   "0",
+   "0.0",
+   "OK",
+   "Excluir del analisis si aparece"
+  ],
+  [
+   "B1.3 MHSurvey",
+   "R: depression fuera de rango [1,5]",
+   "87",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar codificacion si >0"
+  ],
+  [
+   "B1.3 MHSurvey",
+   "R: anxiety nulo",
+   "87",
+   "0",
+   "0.0",
+   "OK",
+   "Excluir del analisis si aparece"
+  ],
+  [
+   "B1.3 MHSurvey",
+   "R: anxiety fuera de rango [1,5]",
+   "87",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar codificacion si >0"
+  ],
+  [
+   "B1.3 MHSurvey",
+   "R: cgpa en formato texto-rango (no numerico)",
+   "87",
+   "0",
+   "0.0",
+   "OK",
+   "Recodificar a ordinal antes del modelado (Objetivo 2)"
+  ],
+  [
+   "B1.4 StudentHabits",
+   "R1: parental_education_level nulo",
+   "1000",
+   "91",
+   "9.1",
+   "AVISO",
+   "Imputar por moda o excluir columna en el modelado"
+  ],
+  [
+   "B1.4 StudentHabits",
+   "R2: exam_score fuera de rango [0,100]",
+   "1000",
+   "0",
+   "0.0",
+   "OK",
+   "Recortar a [0,100] si >0"
+  ],
+  [
+   "B1.4 StudentHabits",
+   "R3: suma de horas diarias imposible (>24h)",
+   "1000",
+   "0",
+   "0.0",
+   "OK",
+   "Marcar como inconsistencia de captura"
+  ],
+  [
+   "B1.4 StudentHabits",
+   "R4: student_id duplicado",
+   "1000",
+   "0",
+   "0.0",
+   "OK",
+   "Debe ser clave unica (PK)"
+  ],
+  [
+   "B2.1 SocialMedia",
+   "R1: user_id duplicado",
+   "11000",
+   "0",
+   "0.0",
+   "OK",
+   "Debe ser clave unica (PK)"
+  ],
+  [
+   "B2.1 SocialMedia",
+   "R2: stress_level fuera del dominio {Low,Medium,High}",
+   "11000",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar codificacion si >0"
+  ],
+  [
+   "B2.1 SocialMedia",
+   "R3: horas de pantalla fuera de rango [0,24]",
+   "11000",
+   "0",
+   "0.0",
+   "OK",
+   "Recortar o excluir si >0"
+  ],
+  [
+   "B2.1 SocialMedia",
+   "R4: sleep_hours fuera de rango [0,24]",
+   "11000",
+   "0",
+   "0.0",
+   "OK",
+   "Recortar o excluir si >0"
+  ],
+  [
+   "B2.2 SMMH",
+   "R: '9. How often do you find yourself using ...' fuera de escala Likert [1,5]",
+   "481",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar codificacion si >0"
+  ],
+  [
+   "B2.2 SMMH",
+   "R: '10. How often do you get distracted by S...' fuera de escala Likert [1,5]",
+   "481",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar codificacion si >0"
+  ],
+  [
+   "B2.2 SMMH",
+   "R: '11. Do you feel restless if you haven't ...' fuera de escala Likert [1,5]",
+   "481",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar codificacion si >0"
+  ],
+  [
+   "B2.2 SMMH",
+   "R: edad no numerica o nula",
+   "481",
+   "0",
+   "0.0",
+   "OK",
+   "Excluir de analisis por edad"
+  ],
+  [
+   "B2.3 Lifestyle",
+   "R1: Mental Health Condition nulo (NaN semantico)",
+   "3000",
+   "595",
+   "19.83",
+   "AVISO",
+   "Recodificar NaN -> 'Ninguna' (ausencia de diagnostico)"
+  ],
+  [
+   "B2.3 Lifestyle",
+   "R2: Stress Level fuera del dominio {Low,Moderate,High}",
+   "3000",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar codificacion si >0"
+  ],
+  [
+   "B2.3 Lifestyle",
+   "R3: Sleep Hours fuera de rango [0,24]",
+   "3000",
+   "0",
+   "0.0",
+   "OK",
+   "Recortar o excluir si >0"
+  ],
+  [
+   "B3.1 Dreaddit",
+   "R1: texto vacio o nulo (train)",
+   "2838",
+   "0",
+   "0.0",
+   "OK",
+   "Excluir del corpus NLP"
+  ],
+  [
+   "B3.1 Dreaddit",
+   "R2: label fuera del dominio {0,1} (train)",
+   "2838",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar etiquetado si >0"
+  ],
+  [
+   "B3.1 Dreaddit",
+   "R3: id duplicado (train)",
+   "2838",
+   "0",
+   "0.0",
+   "OK",
+   "Debe ser clave unica (PK)"
+  ],
+  [
+   "B3.1 Dreaddit",
+   "R4: solapamiento de ids entre train y test",
+   "715",
+   "0",
+   "0.0",
+   "OK",
+   "Garantiza evaluacion sin fuga de datos (data leakage)"
+  ],
+  [
+   "B3.1 Dreaddit",
+   "R5: train y test con distinto CONJUNTO de columnas",
+   "1",
+   "0",
+   "0.0",
+   "OK",
+   "Ambas particiones deben compartir esquema"
+  ],
+  [
+   "B3.1 Dreaddit",
+   "R6: train y test con distinto ORDEN de columnas",
+   "1",
+   "1",
+   "100.0",
+   "AVISO",
+   "Mismo conjunto, distinto orden: alinear por nombre (pandas) o reordenar test con tr.columns antes de modelar"
+  ],
+  [
+   "B3.1 Dreaddit",
+   "R7: texto = artefacto de Excel ('#NAME?', etc.) en train",
+   "2838",
+   "4",
+   "0.14",
+   "AVISO",
+   "Excluir del corpus NLP: son celdas corruptas de la fuente original"
+  ],
+  [
+   "B3.1 Dreaddit",
+   "R8: texto = artefacto de Excel en test",
+   "715",
+   "0",
+   "0.0",
+   "OK",
+   "Excluir del corpus NLP"
+  ],
+  [
+   "B3.2 DepressionStudent",
+   "R1: Depression fuera del dominio {Yes,No}",
+   "502",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar codificacion si >0"
+  ],
+  [
+   "B3.2 DepressionStudent",
+   "R2: Academic Pressure fuera de rango [1,5]",
+   "502",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar escala si >0"
+  ],
+  [
+   "B3.2 DepressionStudent",
+   "R3: Edad fuera de rango estudiantil [15,60]",
+   "502",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar registros fuera de rango"
+  ],
+  [
+   "B3.2 DepressionStudent",
+   "R4: registros duplicados completos",
+   "502",
+   "0",
+   "0.0",
+   "OK",
+   "Eliminar si aparecen"
+  ],
+  [
+   "B4.1 DASS",
+   "R1: edad fuera de rango plausible [13,90]",
+   "39775",
+   "8",
+   "0.02",
+   "AVISO",
+   "Filtrar (valores tipo '1998' son anos de nacimiento mal capturados)"
+  ],
+  [
+   "B4.1 DASS",
+   "R2: items DASS fuera de escala [1,4] (42 columnas)",
+   "39775",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar registro completo si >0"
+  ],
+  [
+   "B4.1 DASS",
+   "R3: marca palabras inexistentes (VCL6/9/12) - validez dudosa",
+   "39775",
+   "5192",
+   "13.05",
+   "AVISO",
+   "Opcional: excluir o sensibilizar el analisis (control del codebook)"
+  ],
+  [
+   "B4.1 DASS",
+   "R4: genero fuera del dominio {1,2,3}",
+   "39775",
+   "67",
+   "0.17",
+   "AVISO",
+   "Tratar como no informado"
+  ],
+  [
+   "B4.2 MentalHealth",
+   "R1: columna duplicada SocialWeakness.1 == SocialWeakness",
+   "1",
+   "0",
+   "0.0",
+   "OK",
+   "Eliminar SocialWeakness.1 (duplicado exacto verificado)"
+  ],
+  [
+   "B4.2 MentalHealth",
+   "R2: SelfEmployed nulo",
+   "261328",
+   "4356",
+   "1.67",
+   "AVISO",
+   "Imputar 'No' o categoria 'Desconocido'"
+  ],
+  [
+   "B4.2 MentalHealth",
+   "R3: Treatment fuera del dominio {Yes,No}",
+   "261328",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar si >0"
+  ],
+  [
+   "B4.2 MentalHealth",
+   "R4: Occupation fuera del dominio esperado",
+   "261328",
+   "0",
+   "0.0",
+   "OK",
+   "Revisar categorias nuevas si >0"
+  ]
+ ],
+ "modelos": [
+  [
+   "B3_DEPSTUDENT",
+   "Regresion Logistica",
+   "CV 5x3",
+   502,
+   0.9788,
+   0.9789,
+   0.9984,
+   0.0124,
+   0.502
+  ],
+  [
+   "B3_DREADDIT",
+   "Hibrido (TF-IDF + LIWC) + RegLog",
+   "Train/Test original",
+   3549,
+   0.7483,
+   0.7625,
+   0.8383,
+   0.0845,
+   0.5161
+  ],
+  [
+   "B2_SMMH",
+   "Random Forest",
+   "CV 5x3",
+   481,
+   0.7318,
+   0.7276,
+   0.7966,
+   0.237,
+   0.5405
+  ],
+  [
+   "B1_MHSURVEY",
+   "XGBoost",
+   "CV 5x3",
+   87,
+   0.6251,
+   0.5486,
+   0.7854,
+   0.3749,
+   0.4484
+  ],
+  [
+   "B4_MENTALHEALTH",
+   "XGBoost",
+   "Hold-out 80/20",
+   54207,
+   0.7177,
+   0.7285,
+   0.7696,
+   -0.0028,
+   0.5059
+  ],
+  [
+   "B1_ANXIETY",
+   "Regresion Logistica",
+   "Hold-out 80/20",
+   9302,
+   0.7297,
+   0.4527,
+   0.7645,
+   0.0045,
+   0.827
+  ],
+  [
+   "B4_DASS",
+   "XGBoost",
+   "Hold-out 80/20",
+   23039,
+   0.5779,
+   0.5836,
+   0.7628,
+   0.0316,
+   0.357
+  ],
+  [
+   "B1_ACADSTRESS",
+   "Random Forest",
+   "CV 5x3",
+   140,
+   0.381,
+   0.4109,
+   0.729,
+   0.3577,
+   0.4
+  ]
+ ]
+}
