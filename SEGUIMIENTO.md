@@ -88,7 +88,7 @@ El tutor criticó el diseño del informe y pidió centrar el tiro: las pestañas
 
 ## Pendiente
 
-- Decidir si Depression Student se mantiene en el modelado (excluirlo solo requiere un `UPDATE` sobre `dim_dataset`).
+- Depression Student: decidido el 05/12/2026 mantenerlo incluido con alerta (indicio, no prueba). No se usa como evidencia, el AUC medio y el rango ya se calculan sin él y el KPI 3 se presenta como indicador ilustrativo. Excluirlo, si se confirmara que es sintético, solo requiere un `UPDATE` sobre `dim_dataset`.
 - Las tildes y el «Sí» están corregidos en Supabase; el informe local con MySQL los mantiene como en origen.
 - Siguiente fase: memoria final (~50 páginas) y presentación de la defensa.
 - `b4_dass_item` existe en el modelo, pero está vacía: no se cargaron las respuestas por ítem del DASS-42.

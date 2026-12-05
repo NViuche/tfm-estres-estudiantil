@@ -97,7 +97,7 @@ const filas = [
   ["3.1", "Diseño metodológico", "Elección de métricas, prevención de fugas de datos, feature engineering y pipeline.", [M2 + " §1 a §3"], "Reutilizar", 1.5],
   ["3.2", "Modelos por dataset", "Resultados de los 7 modelos estructurados en una tabla comparativa con breve comentario.", [M2 + " §4", "Objetivo2\\resultados_modelado_resumen.csv"], "Reutilizar", 2.5],
   ["3.3", "NLP sobre Dreaddit", "Detección de estrés en texto.", [M2 + " §5"], "Reutilizar", 1],
-  ["3.4", "Alerta Depression Student", "El AUC de 0,998 y la decisión final del grupo (mantener con alerta o excluir).", [M2 + " §6", SEG + " (Pendiente)"], "Adaptar", 0.5],
+  ["3.4", "Alerta Depression Student", "El AUC de 0,998 y la decisión del grupo: se mantiene incluido con alerta y no se usa como evidencia; el KPI 3 se presenta como indicador ilustrativo.", [M2 + " §6", SEG + " (Pendiente)"], "Adaptar", 0.5],
   ["3.5", "Comparativa y limitaciones", "Qué modelo funciona mejor y por qué; límites de los resultados.", [M2 + " §7 y §8"], "Reutilizar", 1],
   ["sec", "E.3 DESARROLLO · FASE 4: EXPLOTACIÓN CON POWER BI (Entrega 3)"],
   ["4.1", "Modelo semántico y Power BI local", "Conexión, modelo semántico, medidas DAX y correcciones.", [S3 + " §2 y §3"], "Reutilizar", 1.5],
@@ -190,7 +190,7 @@ const doc = new Document({
       tablaAnexos,
 
       h1("4. Decisiones que hay que tomar antes de redactar"),
-      num([b("Depression Student: "), t("decidir si se mantiene en el modelado con una alerta (AUC 0,998, posible etiqueta generada por fórmula) o se excluye. Afecta a 3.4, 4.4 y a las conclusiones.")]),
+      num([b("Depression Student (decidido el 05/12/2026): "), t("se mantiene en el modelado con una alerta (AUC 0,998, posible etiqueta generada por fórmula); no se usa como evidencia y el KPI 3 se lee como indicador ilustrativo.")]),
       num([b("Tabla b4_dass_item: "), t("existe en el modelo pero está vacía. Cargar las respuestas por ítem del DASS-42 o explicar por qué se deja fuera.")]),
       num([b("67 respondentes del DASS clasificados como «Otro»: "), t("corregirlo a «No reportado» o documentarlo como limitación (efecto de 0,02 puntos).")]),
       num([b("Retroalimentación de la Entrega 3: "), t("recibida (7,5) y resuelta con el rediseño del informe; contarla en 4.3 y 4.6.")]),

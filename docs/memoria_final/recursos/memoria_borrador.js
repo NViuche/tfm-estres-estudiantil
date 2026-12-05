@@ -51,6 +51,13 @@ const pie = (tipo, texto) => new Paragraph({ style: "Caption", children: [t(`${t
 const fuente = (texto) => new Paragraph({ style: "Fuente", children: [t("Fuente: " + texto)] });
 const cita = (texto) => new Paragraph({ style: "Bibliografia", children: runs(texto) });
 
+// Numeración: el texto cita con F("id") y T("id"); figura() y tabla() comprueban que aparecen en el orden de borrador_orden.js
+const ORDEN = require("./borrador_orden.js");
+const numero = (lista, tipo) => (id) => { const k = lista.indexOf(id); if (k < 0) throw new Error(`${tipo} sin numerar: ${id}`); return `${tipo} ${k + 1}`; };
+const F = numero(ORDEN.figuras, "Figura"), T = numero(ORDEN.tablas, "Tabla");
+let nFig = 0, nTab = 0;
+const comprueba = (lista, n, id, tipo) => { if (lista[n] !== id) throw new Error(`${tipo} fuera de orden: «${id}» en la posición ${n + 1}, se esperaba «${lista[n]}»`); };
+
 const borde = { style: BorderStyle.SINGLE, size: 4, color: "BFBFBF" };
 const bordes = { top: borde, bottom: borde, left: borde, right: borde };
 const celda = (txt, ancho, cab, negrita) => new TableCell({
@@ -60,7 +67,8 @@ const celda = (txt, ancho, cab, negrita) => new TableCell({
   children: [new Paragraph({ style: "TextoTabla", children: runs(String(txt), cab ? { bold: true, color: "FFFFFF" } : negrita ? { bold: true } : {}) })],
 });
 // Tabla con su pie encima y su fuente debajo
-function tabla(titulo, cabecera, filas, cols, { origen = "elaboración propia.", primeraNegrita = false } = {}) {
+function tabla(titulo, cabecera, filas, cols, { origen = "elaboración propia.", primeraNegrita = false, id } = {}) {
+  comprueba(ORDEN.tablas, nTab++, id, "Tabla");
   const suma = cols.reduce((a, c) => a + c, 0);
   const anchos = suma > ANCHO ? cols.map((c) => Math.floor(c * ANCHO / suma)) : cols;
   return [pie("Tabla", titulo), new Table({
@@ -72,7 +80,8 @@ function tabla(titulo, cabecera, filas, cols, { origen = "elaboración propia.",
 
 const pngTam = (f) => { const x = fs.readFileSync(f); return { w: x.readUInt32BE(16), h: x.readUInt32BE(20) }; };
 // Figura centrada con su pie y su fuente debajo
-function figura(rel, ancho, titulo, origen = "elaboración propia.") {
+function figura(rel, ancho, titulo, origen = "elaboración propia.", id) {
+  comprueba(ORDEN.figuras, nFig++, id, "Figura");
   const f = path.join(ENTREGA, rel);
   if (!fs.existsSync(f)) return [pend(`falta la figura ${rel}`), pie("Figura", titulo), fuente(origen)];
   const { w, h } = pngTam(f);
@@ -89,13 +98,13 @@ const logo = (rel, alto) => {
   return new ImageRun({ type: "png", data: fs.readFileSync(f), transformation: { width: Math.round(alto * w / h), height: alto } });
 };
 
-const H = { p, h1, h2, h3, ind, pend, vi, num, pie, fuente, cita, tabla, figura, t, runs, INTEGRANTES, celda, ANCHO };
+const H = { p, h1, h2, h3, ind, pend, vi, num, pie, fuente, cita, tabla, figura, t, runs, INTEGRANTES, celda, ANCHO, F, T };
 
 // ------------------------------------------------------------------ nota inicial (se borra)
 const comoUsar = [
   new Paragraph({ style: "Instrucciones", spacing: { after: 160 }, children: [t("BORRADOR DE LA MEMORIA · BORRAR ESTA PÁGINA ANTES DE ENTREGAR", { bold: true, size: 26 })] }),
   ind("Este borrador lo redactó el equipo principal a partir de los documentos ya entregados (síntesis de las tres entregas, respuesta a la retroalimentación, síntesis del modelado, documento de insights v2 y guía de defensa). Las cifras son las de .memoria\\cifras.md."),
-  ind("Lo que falta por completar aparece en gris con la marca PENDIENTE: fechas de las entregas 1 y 2, horas de trabajo, reparto real de tareas, versiones del software, tutor, la decisión sobre Depression Student y la revisión de la bibliografía. Para encontrarlo: Ctrl + B → «PENDIENTE»."),
+  ind("Lo que falta por completar aparece en gris con la marca PENDIENTE: fechas de las entregas 1 y 2, horas de trabajo, reparto real de tareas, versiones de las librerías y la revisión de la bibliografía. La decisión sobre Depression Student ya está tomada (apartado 4.3.4). Para encontrarlo: Ctrl + B → «PENDIENTE»."),
   ind("Cada integrante revisa el capítulo de su parte de la defensa (1 Andrés, 2 Roberto, 3 Obed, 4 Raúl, 5 Nicolás) y propone cambios en una copia o con comentarios de Word. No editéis este archivo a la vez desde dos equipos."),
   ind("Antes de exportar a PDF: clic derecho sobre los índices → Actualizar campos → Actualizar toda la tabla."),
 ];
@@ -177,4 +186,5 @@ const doc = new Document({
   ],
 });
 
-Packer.toBuffer(doc).then((buf) => { fs.writeFileSync(SALIDA, buf); console.log("OK", SALIDA); });
+if (nFig !== ORDEN.figuras.length || nTab !== ORDEN.tablas.length) throw new Error(`Faltan figuras o tablas: ${nFig}/${ORDEN.figuras.length} figuras, ${nTab}/${ORDEN.tablas.length} tablas`);
+Packer.toBuffer(doc).then((buf) => { fs.writeFileSync(SALIDA, buf); console.log("OK", SALIDA, `${nFig} figuras, ${nTab} tablas`); });
