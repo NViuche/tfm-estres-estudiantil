@@ -133,24 +133,58 @@ const imagen = (rel, ancho, pie) => {
   ];
 };
 
+const imagenSi = (rel, ancho, pie) => (fs.existsSync(path.join(ENTREGA, rel)) ? imagen(rel, ancho, pie) : []);
+
 // Preguntas probables del tribunal: pregunta en negrita y respuesta debajo
 const preguntas = (lista) => lista.flatMap(([q, r]) => [
   new Paragraph({ keepNext: true, spacing: { before: 100, after: 30 }, children: [new TextRun({ text: "P. " + q, font: SANS, size: 20, bold: true, color: TEAL })] }),
   new Paragraph({ alignment: AlignmentType.JUSTIFIED, indent: { left: 280 }, spacing: { after: 80, line: 264 }, children: md("R. " + r) }),
 ]);
 
+// Reparto de las partes según el perfil de cada integrante (decidido el 04/12/2026; Raúl, pendiente de más detalle).
+// Solo la formación y el tipo de experiencia: la guía también está en el repositorio público.
+const REPARTO = {
+  1: { nombre: "Andrés Francisco García Grajales", corto: "Andrés", perfil: "Estrategia y Transformación de Negocios, con experiencia en marketing y análisis de mercado",
+    claves: [
+      "**La elección de los datos es un estudio de mercado:** cada fuente es un «canal» distinto del mismo fenómeno, y para comparar canales hace falta una referencia común. Esa referencia es el constructo Bajo / Moderado / Alto.",
+      "**Detectar los datos sintéticos es comprobar la fiabilidad de una fuente** antes de basar una estrategia en ella, como harías con un estudio de mercado de origen dudoso.",
+      "**Tú abres la defensa:** usa tu experiencia en comunicación para el «pitch» (problema → por qué importa → qué hicimos). La primera impresión del tribunal sale de aquí."] },
+  2: { nombre: "Roberto Mario Brochero López", corto: "Roberto", perfil: "Ingeniería Industrial, con experiencia en calidad, seguimiento de indicadores y mejora continua",
+    claves: [
+      "**Las 49 reglas son un plan de control de calidad:** cada una tiene un criterio de aceptación, una inspección automática, un resultado (OK, aviso o error) y una acción correctiva.",
+      "**La plantilla común de 5 pasos es estandarizar el proceso:** el mismo procedimiento en todas las fuentes hace que los resultados sean comparables.",
+      "**Los 10 avisos son como no conformidades menores** con su tratamiento definido; ningún error equivale a ningún lote rechazado."] },
+  3: { nombre: "Obed Isaí Alvarado Núñez", corto: "Obed", perfil: "Contabilidad, con experiencia en FP&A, control de costes, reporting financiero y datos maestros en SAP",
+    claves: [
+      "**Las dimensiones conformes son datos maestros:** igual que unos centros de coste comunes permiten consolidar varias unidades de negocio, un género, una edad y unos estudios comunes permiten consolidar las 12 fuentes.",
+      "**La respuesta al tutor es como una migración de datos maestros:** se rehízo la estructura (modelo v2) para que el informe consolidado funcionara.",
+      "**Los KPIs con histórico son como un cierre mensual,** con cada cálculo registrado y fechado, y comparar MySQL con Supabase es una conciliación."] },
+  4: { nombre: "Raúl Cervantes Iglesias", corto: "Raúl", perfil: "Ingeniería Biomédica, con experiencia en ingeniería clínica, equipos médicos y software de análisis de señales",
+    claves: [
+      "**El AUC y la curva ROC son la métrica de las pruebas diagnósticas:** explícalo como la capacidad de una prueba para distinguir casos con y sin la condición, que conoces del entorno clínico.",
+      "**El NLP es análisis de señales aplicado al texto:** igual que se extraen rasgos de una señal biomédica con ruido, LIWC y TF-IDF extraen del texto los rasgos que delatan el estrés. Las escalas GAD-7 y DASS-42 son instrumentos clínicos validados con puntos de corte oficiales.",
+      "**Como en el mantenimiento predictivo, un modelo anticipa, no garantiza:** la señal es moderada (AUC 0,73-0,84). Y con tu experiencia en normativa médica puedes defender que un resultado demasiado perfecto (AUC 0,998) es una alerta y que estos modelos son de investigación, no de diagnóstico."] },
+  5: { nombre: "Santiago Nicolas Viuche Pinilla", corto: "Nicolas", perfil: "Ingeniería de Telecomunicaciones, con experiencia en ciberseguridad, redes y automatización",
+    claves: [
+      "**La arquitectura es tu terreno:** conexiones cliente-servidor, cifrado SSL, la API y por qué el conector de MySQL no servía.",
+      "**La seguridad sigue el principio de mínimo privilegio:** usuario de solo lectura, credenciales fuera del repositorio y una API que solo expone vistas agregadas.",
+      "**GitHub Actions es un pipeline automatizado** y las validaciones entre bases son monitorización: así se garantiza que las cifras no cambian por el camino."] },
+};
+
 // Cabecera de cada parte: banda con número, título, integrante y tiempo
 const portadaParte = (n, titulo, entrega, minutos, objetivo) => [
   nuevaSeccion() || new Paragraph({ pageBreakBefore: true, heading: HeadingLevel.HEADING_1, spacing: { after: 60 },
     children: [new TextRun(`Parte ${n}. ${titulo}`)] }),
   new Table({ width: { size: ANCHO, type: WidthType.DXA }, columnWidths: [3023, 3023, 3024], rows: [new TableRow({ children:
-    [["Integrante", "______________________"], ["Corresponde a", entrega], ["Tiempo en la defensa", `${minutos} minutos`]].map(([k, v]) =>
+    [["Integrante", REPARTO[n].nombre], ["Corresponde a", entrega], ["Tiempo en la defensa", `${minutos} minutos`]].map(([k, v]) =>
       new TableCell({ width: { size: 3023, type: WidthType.DXA }, borders: bordes, shading: { type: ShadingType.CLEAR, color: "auto", fill: "F5F7FA" },
         margins: { top: 60, bottom: 60, left: 100, right: 100 },
         children: [new Paragraph({ spacing: { after: 0 }, children: [t(k, { size: 16, color: GRIS })] }),
           new Paragraph({ spacing: { after: 0 }, children: [b(v, { size: 20 })] })] })) })] }),
   espacio(),
   caja("Qué tiene que quedar claro al terminar esta parte", objetivo),
+  espacio(),
+  caja(`Por qué esta parte encaja con tu perfil (${REPARTO[n].perfil})`, REPARTO[n].claves, "F6F1E7", "9A6B1F"),
   espacio(),
 ];
 
@@ -199,11 +233,11 @@ const comoUsar = [
   h2("Guion de tiempos propuesto"),
   tabla(["Bloque", "Contenido", "Minutos", "Quién"], [
     ["Apertura", "Presentación del grupo, el problema y el recorrido de la exposición", "1", "Parte 1"],
-    ["Parte 1", "El problema, los objetivos y la elección de los datos", "4", "Integrante 1"],
-    ["Parte 2", "Análisis exploratorio y calidad del dato (Entrega 1)", "4", "Integrante 2"],
-    ["Parte 3", "Modelo de datos, retroalimentación del tutor, ETL y KPIs (Entregas 1 y 2)", "5", "Integrante 3"],
-    ["Parte 4", "Modelado predictivo y NLP (Objetivo 2)", "5", "Integrante 4"],
-    ["Parte 5", "Power BI, nube, servicio web e insights (Entrega 3)", "5", "Integrante 5"],
+    ["Parte 1", "El problema, los objetivos y la elección de los datos", "4", REPARTO[1].corto],
+    ["Parte 2", "Análisis exploratorio y calidad del dato (Entrega 1)", "4", REPARTO[2].corto],
+    ["Parte 3", "Modelo de datos, retroalimentación del tutor, ETL y KPIs (Entregas 1 y 2)", "5", REPARTO[3].corto],
+    ["Parte 4", "Modelado predictivo y NLP (Objetivo 2)", "5", REPARTO[4].corto],
+    ["Parte 5", "Power BI, nube, servicio web e insights (Entrega 3)", "5", REPARTO[5].corto],
     ["Cierre", "Conclusiones, limitaciones y trabajo futuro", "1", "Parte 5"],
     ["**Total**", "", "**25**", ""],
   ], [1500, 4870, 1100, 1600], { centrar: [2] }),
@@ -226,7 +260,7 @@ const resumen = [
   tabla(["Objetivo", "Qué se hizo", "Resultado principal"], [
     ["1. Análisis exploratorio y calidad", "EDA de los 12 ficheros, 49 reglas de calidad, diccionario de datos, modelo relacional en MySQL", "4 patrones transversales; 3 datasets detectados como sintéticos y excluidos del análisis"],
     ["2. Modelos de IA y NLP", "ETL y datawarehouse en estrella, 6 KPIs, 8 tareas de clasificación y NLP sobre texto de Reddit", "Señal real pero moderada: AUC de 0,73 a 0,84; el lenguaje delata el estrés"],
-    ["3. Dashboards de BI", "Informe de Power BI de 11 páginas en local y en la nube (Supabase), servicio web público", "9 insights documentados; mismas cifras en MySQL, Supabase, Power BI y web"],
+    ["3. Dashboards de BI", "Informe de Power BI de 4 páginas (rediseñado tras la Entrega 3) en local y en la nube (Supabase), servicio web público", "9 insights documentados; mismas cifras en MySQL, Supabase, Power BI y web"],
   ], [2300, 3700, 3070], { primeraNegrita: true }),
   ...imagen("docs/entrega3_objetivo3/sintesis/arquitectura.png", 590, "Figura 1. Recorrido de los datos: de los 12 CSV públicos a MySQL, y de ahí al Power BI local, a Supabase (Power BI en la nube y API) y al servicio web."),
   caja("Si solo pudiéramos decir una frase", "Combinando fuentes muy distintas en un mismo modelo de datos, mostramos que **la presión académica y el aislamiento** son el eje del estrés, que **el lenguaje lo delata**, y que **más estrés no lleva a pedir más ayuda**: lo que la mueve son los antecedentes familiares."),
@@ -247,6 +281,8 @@ const lineaTiempo = [
     ["Objetivo 2", "8 tareas de clasificación y NLP, serialización de modelos y carga de resultados al DWH", "Notebook 09, síntesis del modelado", "4"],
     ["Retroalimentación 2", "El tutor valora la entrega como sobresaliente", "—", "4"],
     ["Entrega 3", "Power BI local y en la nube, servicio web, 9 insights, calidad y gobierno del dato", "Dos .pbix, Word de insights, síntesis", "5"],
+    ["Retroalimentación 3", "Nota 7,5. El tutor pide menos pestañas, sin scroll y menos datos por página", "—", "5"],
+    ["Rediseño", "Power BI versión 2: de 11 pestañas a 4 páginas sin scroll, una por pregunta, con un Explorador versátil", "Dos .pbix nuevos", "5"],
   ], [1700, 4350, 2200, 820], { primeraNegrita: true, centrar: [3] }),
   nota("Todo el código, el SQL y la documentación están versionados en el repositorio público del proyecto en GitHub."),
 ];
@@ -317,7 +353,7 @@ const parte1 = [
   h2("Qué mostrar en pantalla"),
   vi("Diapositiva con los 4 bloques y sus datasets (tabla 1.4)."),
   vi("Diagrama de arquitectura (Figura 1) para anticipar el recorrido."),
-  vi("En el Power BI: página **9 Fuentes**, que muestra los 12 ficheros, su calidad, su uso y el criterio con que cada uno define Bajo / Moderado / Alto."),
+  vi("En el Power BI: en **Confianza**, clic derecho en un dataset → Obtener detalles. Su ficha muestra su calidad, su uso y el criterio con que define Bajo / Moderado / Alto."),
   h2("Preguntas probables del tribunal"),
   ...preguntas([
     ["¿Por qué tantos datasets y no uno solo, más completo?", "Porque no existe una fuente pública que mida a la vez lo académico, lo digital, lo emocional y lo clínico. Cada bloque aporta un ángulo distinto del mismo fenómeno, y el valor del proyecto está en contrastarlos. Además, varias fuentes permiten comprobar si un patrón se repite (por ejemplo, la brecha de género aparece en 5 de 6 fuentes)."],
@@ -402,7 +438,7 @@ const parte2 = [
   h2("Qué mostrar en pantalla"),
   vi("La figura de SMMH (Figura 2) o la de señales de Dreaddit, para ilustrar los patrones 2 y 3."),
   vi("La tabla de los cuatro patrones transversales."),
-  vi("En el Power BI: página **8 Calidad** (reglas por dimensión y estado, completitud por dataset)."),
+  vi("En el Power BI: página **Confianza** (reglas por dimensión y estado, completitud por dataset)."),
   h2("Preguntas probables del tribunal"),
   ...preguntas([
     ["¿Correlación implica causalidad? ¿Podéis decir que el aislamiento causa depresión?", "No. Son asociaciones en datos transversales, y así se presentan. Lo que sí podemos decir es que el patrón aparece de forma consistente en varias fuentes, lo que lo hace más robusto que un resultado aislado."],
@@ -489,7 +525,7 @@ const parte3 = [
   h2("Qué mostrar en pantalla"),
   vi("Antes y después: diagrama del modelo v1 junto al de la capa en estrella (Figura 3)."),
   vi("La tabla de criterios Bajo / Moderado / Alto."),
-  vi("En el Power BI: aplicar en vivo el filtro **Femenino + 18-25** con los segmentadores y ver cómo cambian todas las páginas; página **6 KPIs** con el histórico."),
+  vi("En el Power BI: en el **Explorador**, aplicar en vivo el filtro **Femenino + 18-25** y ver cómo cambian la gráfica y el árbol; en **Resumen**, pasar el ratón por un KPI para ver su histórico."),
   h2("Preguntas probables del tribunal"),
   ...preguntas([
     ["¿Qué es una dimensión conforme?", "Una dimensión que comparten varias tablas de hechos con el mismo significado y los mismos valores. Como todas las fuentes apuntan a la misma tabla de género, de edad y de nivel educativo, un filtro sobre ellas actúa a la vez sobre todas."],
@@ -571,7 +607,7 @@ const parte4 = [
   ], [2700, 6370], { primeraNegrita: true }),
   h2("Qué mostrar en pantalla"),
   vi("La tabla de resultados por fuente o la Figura 5."),
-  vi("En el Power BI: página **5 Modelos** (AUC por fuente, alertas y comparación de los tres algoritmos por AUC y sobreajuste)."),
+  vi("En el Power BI: página **Señales** (AUC del mejor modelo por fuente y alertas). La comparación de los tres algoritmos está en el Word de insights."),
   h2("Preguntas probables del tribunal"),
   ...preguntas([
     ["¿Por qué usáis el AUC y no el Accuracy?", "Porque el Accuracy engaña cuando una clase domina. En Anxiety, predecir siempre «no hay ansiedad alta» acierta el 83 % sin detectar ningún caso. El AUC mide si el modelo ordena bien los casos, independientemente del umbral."],
@@ -586,19 +622,19 @@ const parte4 = [
 
 // ---------------- PARTE 5
 const INSIGHTS = [
-  ["1", "Buscar ayuda depende de los antecedentes familiares, no del nivel de estrés", "≈ 72 % frente a ≈ 35 %, igual en los tres niveles", "4"],
-  ["2", "Las mujeres reportan más estrés que los hombres en casi todas las fuentes", "39,1 % frente a 32,0 %; 5 de 6 fuentes", "2, 4, 10"],
-  ["3", "El estrés Alto disminuye con la edad", "48,3 % (<18) → 18,0 % (>50)", "2, 10"],
-  ["4", "A más nivel educativo, menos estrés Alto y severo", "34,2 % → 29,8 % → 26,4 %", "2, 4"],
-  ["5", "El lenguaje delata el estrés, sobre todo fuera de los foros de ansiedad", "Ratio LIWC 2,58; 4,83 en r/stress", "3"],
-  ["6", "El porcentaje global lo marca una sola fuente: se comparan tendencias, no niveles", "Una fuente = 81,8 % de los registros", "1, 6, 9"],
-  ["7", "La señal predictiva es real pero moderada, y dos fuentes exigen cautela", "AUC medio 0,786; 2 con alerta", "5"],
-  ["8", "Los datos son de buena calidad, pero la completitud demográfica limita los cruces", "39 de 49 reglas, 0 errores; edad en el 20,7 %", "8"],
-  ["9", "Un modelo simple basta: la Regresión Logística iguala a los complejos", "A menos de 0,015 de AUC del mejor", "5"],
+  ["1", "Buscar ayuda depende de los antecedentes familiares, no del nivel de estrés", "≈ 72 % frente a ≈ 35 %, igual en los tres niveles", "Señales"],
+  ["2", "Las mujeres reportan más estrés que los hombres en casi todas las fuentes", "39,1 % frente a 32,0 %; 5 de 6 fuentes", "Explorador"],
+  ["3", "El estrés Alto disminuye con la edad", "48,3 % (<18) → 18,0 % (>50)", "Explorador"],
+  ["4", "A más nivel educativo, menos estrés Alto y severo", "34,2 % → 29,8 % → 26,4 %", "Explorador"],
+  ["5", "El lenguaje delata el estrés, sobre todo fuera de los foros de ansiedad", "Ratio LIWC 2,58; 4,83 en r/stress", "Señales"],
+  ["6", "El porcentaje global lo marca una sola fuente: se comparan tendencias, no niveles", "Una fuente = 81,8 % de los registros", "Resumen"],
+  ["7", "La señal predictiva es real pero moderada, y dos fuentes exigen cautela", "AUC medio 0,786; 2 con alerta", "Señales"],
+  ["8", "Los datos son de buena calidad, pero la completitud demográfica limita los cruces", "39 de 49 reglas, 0 errores; edad en el 20,7 %", "Confianza"],
+  ["9", "Un modelo simple basta: la Regresión Logística iguala a los complejos", "A menos de 0,015 de AUC del mejor", "Señales"],
 ];
 const parte5 = [
   ...portadaParte(5, "Power BI, nube, servicio web e insights", "Entrega 3 · Objetivo 3", 5 + 1,
-    ["Que el informe va **más allá de un Excel con filtros**: menú, segmentadores sincronizados, detalle por clic, inteligencia artificial de Power BI.",
+    ["Que el informe se **rediseñó tras la retroalimentación del tutor**: de 11 pestañas a **4 páginas sin scroll**, una por pregunta, con un **Explorador** que permite verlo todo desde una sola página.",
       "Que el mismo informe funciona **en local, en la nube (Supabase) y como web pública**, con **las mismas cifras** en todos.",
       "Los **9 insights** y cómo se encontraron, y las conclusiones del proyecto."]),
   h2("5.1 Arquitectura de la Entrega 3"),
@@ -607,14 +643,14 @@ const parte5 = [
     ["Origen", "12 ficheros públicos, 334.318 registros", "Sin cambios; los sintéticos se cargan pero las medidas los excluyen"],
     ["Base local", "MySQL (XAMPP): modelo v2, estrella y datawarehouse", "Fuente de verdad"],
     ["Base en la nube", "Supabase (PostgreSQL): 19 tablas y 8 vistas", "Fuente del Power BI entregado y del servicio web"],
-    ["Visualización", "Power BI Desktop (proyecto .pbip guardado como .pbix)", "Informe de 11 páginas, en local y en la nube"],
+    ["Visualización", "Power BI Desktop (proyecto .pbip guardado como .pbix)", "Informe de 4 páginas sin scroll, en local y en la nube"],
     ["Servicio web", "HTML único con los datos incrustados y API de solo lectura", "Acceso público sin instalar nada"],
     ["Código", "Repositorio público en GitHub, ramas por entrega, GitHub Actions", "Reproducibilidad y mantenimiento"],
   ], [1700, 3700, 3670], { primeraNegrita: true }),
   h2("5.2 Power BI en local"),
-  vi("Se construyó como **proyecto .pbip**: el modelo se guarda en TMDL y las páginas en PBIR, formatos de texto que se pueden versionar en git y generar con scripts (las 13 páginas, los iconos y el fondo se generan por código)."),
+  vi("Se construyó como **proyecto .pbip**: el modelo se guarda en TMDL y las páginas en PBIR, formatos de texto que se pueden versionar en git y generar con scripts (las páginas, los parámetros del Explorador, los iconos y el fondo se generan por código)."),
   vi("**Conexión:** el conector de Power BI no admite el MySQL de XAMPP sin cifrado (exige un modo SSL que ya no soporta). Solución: un script exporta **18 CSV** desde MySQL y el informe los lee. MySQL sigue siendo la fuente de verdad."),
-  vi("**Modelo semántico:** 18 tablas, 18 relaciones uno a varios, **53 medidas DAX** y 2 columnas calculadas. Todas las medidas de volumen filtran `uso_modelado = \"incluido\"`, así que los sintéticos nunca cuentan."),
+  vi("**Modelo semántico:** 20 tablas (18 de datos y 2 parámetros de campo), 18 relaciones uno a varios, **56 medidas DAX** y 2 columnas calculadas. Todas las medidas de volumen filtran `uso_modelado = \"incluido\"`, así que los sintéticos nunca cuentan."),
   vi("**Constelación:** la dimensión de dataset filtra a la vez registros, modelos, reglas de calidad y fuentes."),
   h2("5.3 Power BI en la nube (Supabase)"),
   vi("**Por qué:** para que el informe no dependa de un MySQL instalado en cada equipo. El entregable principal es **TFM_Estres_supabase.pbix**."),
@@ -624,39 +660,37 @@ const parte5 = [
   vi("**Seguridad:** Power BI se conecta con el usuario **tfm_lector**, que solo puede leer; las credenciales están en un fichero .env que nunca se sube al repositorio."),
   vi("**Siempre activo:** el plan gratuito pausa los proyectos inactivos; una tarea de GitHub Actions consulta la base dos veces por semana."),
   vi("El .pbix **se abre con los datos incluidos, sin credenciales**; solo hacen falta para pulsar «Actualizar»."),
-  h2("5.4 El informe: diseño y páginas"),
-  tabla(["Criterio de la rúbrica", "Cómo se cubre"], [
-    ["Diseño atractivo", "Página de Inicio como menú principal, con fondo propio, logos e icono por bloque; tema de colores propio «Bienestar»; banda de título y menú de 11 botones en todas las páginas"],
-    ["Capacidad de explotación", "Segmentadores de bloque, género, edad y estudios sincronizados entre páginas; jerarquía bloque → dataset; tooltip de página; ficha de cada dataset con clic derecho → Obtener detalles; filtros cruzados"],
-    ["Generación de insights", "Página Explorar con árbol de descomposición e influenciadores clave (inteligencia artificial de Power BI); notas de lectura y advertencias en cada página"],
-  ], [2500, 6570], { primeraNegrita: true }),
-  ...imagen("figuras/powerbi/p0_inicio.png", 560, "Figura 6. Página de Inicio: los 6 KPIs, los 4 bloques y el menú de navegación."),
-  tabla(["Página", "Contenido"], [
-    ["Inicio", "Qué analiza el informe, los 6 KPIs y un recuadro por bloque"],
-    ["1 Panorama", "Registros, % de estrés Alto, cobertura y fuentes; estrés Alto por bloque y por dataset"],
-    ["2 Demografía", "Estrés Alto por género, edad y estudios; matriz género × edad"],
-    ["3 Lenguaje", "Dreaddit: vocabulario de ansiedad con y sin estrés por subreddit; sentimiento"],
-    ["4 Validación", "Brecha de ansiedad, estrés severo DASS, búsqueda de tratamiento"],
-    ["5 Modelos", "AUC por fuente, alertas y comparación de algoritmos"],
-    ["6 KPIs", "Histórico de los 6 KPIs y su catálogo"],
-    ["7 Explorar", "Árbol de descomposición e influenciadores clave"],
-    ["8 Calidad", "Reglas por dimensión y estado, completitud, controles"],
-    ["9 Fuentes", "Catálogo de los 12 ficheros y criterio de cada uno"],
-    ["10 DASS-42", "Depresión, ansiedad y estrés por género y estudios"],
-  ], [1800, 7270], { primeraNegrita: true }),
+  h2("5.4 El informe: rediseño tras la retroalimentación"),
+  p("La primera versión tenía **11 pestañas**, y cuatro de ellas obligaban a hacer scroll. El tutor la calificó con un **7,5** y señaló tres problemas: pestañas con scroll, demasiados datos y demasiadas pestañas. Pidió «centrar el tiro» o hacer algo versátil que permitiera explorar sin pasar por tantas pestañas. La versión 2 responde a las dos cosas:"),
+  tabla(["Lo que pidió el tutor", "Cómo se resolvió"], [
+    ["Sin pestañas con scroll", "Las 4 páginas miden 1280 × 720 y caben enteras en pantalla"],
+    ["Menos pestañas", "De 11 a 4, una por pregunta. El detalle sale a demanda: la ficha del dataset (clic derecho → Obtener detalles) y los tooltips (pasar el ratón)"],
+    ["Menos datos", "Pocos gráficos por página, con títulos que dicen el hallazgo («Buscar ayuda depende de los antecedentes familiares, no del estrés»)"],
+    ["Algo versátil para explorar", "El Explorador: dos selectores (parámetros de campo) eligen qué ver (género, edad, estudios, bloque o fuente) y qué medir (% Alto, % Moderado o registros), sin cambiar de página"],
+    ["Un diseño mejor", "Menú lateral con icono por página, cabecera blanca con el título y la fuente de los datos, y paneles blancos sobre fondo gris liso. Los paneles van dibujados en la imagen de fondo, así que no hay bordes dobles y todo queda alineado"],
+  ], [2700, 6370], { primeraNegrita: true }),
+  espacio(),
+  tabla(["Página", "Pregunta", "Contenido"], [
+    ["Resumen", "¿Qué encontramos?", "Los 6 KPIs (al pasar el ratón, su definición y su histórico), los 4 hallazgos con un botón a su página y el nivel de estrés por bloque"],
+    ["Explorador", "¿Quién tiene más estrés?", "Los dos selectores, los filtros de bloque, género, edad y estudios, y el árbol de descomposición"],
+    ["Señales", "¿Qué lo explica y se puede detectar?", "El lenguaje (LIWC por foro), la búsqueda de ayuda frente a los antecedentes y el AUC de los modelos con sus alertas"],
+    ["Confianza", "¿Podemos fiarnos de los datos?", "Las reglas de calidad por dimensión, la completitud por dataset y cómo leerla"],
+  ], [1500, 2600, 4970], { primeraNegrita: true }),
+  p("La versión entregada se conserva como copia de seguridad, y las cifras no cambian: el rediseño solo afecta a la presentación."),
+  ...imagenSi("figuras/powerbi/v2/p0_resumen.png", 560, "Figura 6. Página Resumen: el menú lateral, los 6 KPIs y los 4 hallazgos."),
   h2("5.5 Los 9 insights"),
-  p("Todos se obtuvieron con el mismo método: **detectar** un patrón en un gráfico, **aislarlo** con los segmentadores y el árbol de descomposición, **descartar el efecto composición** (comprobarlo dentro de cada fuente, porque tienen tamaños muy distintos) y **contrastarlo** con el datawarehouse, los KPIs, los modelos y el SQL."),
-  tabla(["#", "Insight", "Dato clave", "Pág."], INSIGHTS, [400, 4500, 3270, 900], { centrar: [0, 3] }),
+  p("Todos se obtuvieron con el mismo método: **detectar** un patrón en un gráfico, **aislarlo** con los filtros y el árbol de descomposición, **descartar el efecto composición** (comprobarlo dentro de cada fuente, porque tienen tamaños muy distintos) y **contrastarlo** con el datawarehouse, los KPIs, los modelos y el SQL."),
+  tabla(["#", "Insight", "Dato clave", "Página"], INSIGHTS, [400, 4300, 3070, 1300], { centrar: [0] }),
   caja("Cómo leer las cifras (insight 6)", "Cada fuente define «Alto» con su propio criterio, y la mayor (Mental Health Dataset) es el **81,8 %** de los registros. Por eso el 33,7 % global no es una prevalencia: el informe **compara tendencias dentro de cada fuente**, no niveles absolutos entre fuentes. Decirlo antes de que lo pregunte el tribunal demuestra dominio."),
   espacio(),
-  ...imagen("figuras/powerbi/p7_explorar.png", 560, "Figura 7. Página Explorar: árbol de descomposición (Validación psicológica → Femenino → 18-25) e influenciadores clave."),
+  ...imagenSi("figuras/powerbi/v2/p1_explorador.png", 560, "Figura 7. Explorador: «Ver por» y «Medir» cambian la gráfica, y el árbol de descomposición desglosa el estrés Alto."),
   h2("5.6 Analítica avanzada (parte opcional de la rúbrica)"),
-  vi("Los modelos del Objetivo 2 se ven en la página 5, con sus alertas y la comparación de algoritmos por AUC y sobreajuste."),
-  vi("Los **influenciadores clave** estiman qué valores multiplican la probabilidad de estrés Alto (por ejemplo, tener menos de 18 años: 1,51 veces)."),
-  vi("El **árbol de descomposición** busca solo los cortes con más estrés."),
+  vi("Los modelos del Objetivo 2 se ven en la página Señales, con sus alertas."),
+  vi("Los **parámetros de campo** del Explorador dejan elegir el eje y la medida de la gráfica principal, en lugar de tener una página por cada combinación."),
+  vi("El **árbol de descomposición** (inteligencia artificial de Power BI) busca solo los cortes con más estrés."),
   h2("5.7 Servicio web y calidad del dato"),
-  p([...md("El informe se publicó como **servicio web público** ("), enlace(URL_WEB, URL_WEB), ...md("): un único HTML que reproduce las 11 páginas con los mismos datos, filtros y medidas, sin instalar Power BI ni tener credenciales. Incluye una pestaña Arquitectura con los diagramas y 4 consultas en vivo a la API de Supabase (catálogo 12 filas, KPIs 6, modelos 8, reglas 49), que solo permite leer vistas agregadas.")], { alignment: AlignmentType.LEFT }),
-  p("La **calidad y el gobierno del dato** se organizan según las áreas del marco **DAMA-DMBOK**: calidad (49 reglas y 17 controles), metadatos y linaje (página Fuentes, catálogo de KPIs), datos de referencia (dimensiones conformes, completitud medida: género 95,6 %, edad 20,7 %, estudios 15,3 %), seguridad (usuario de solo lectura, credenciales fuera del repositorio) y aptitud de uso (sintéticos excluidos, alertas visibles)."),
+  p([...md("El informe se publicó como **servicio web público** ("), enlace(URL_WEB, URL_WEB), ...md("): un único HTML que reproduce el informe con los mismos datos, filtros y medidas, sin instalar Power BI ni tener credenciales. Incluye una pestaña Arquitectura con los diagramas y 4 consultas en vivo a la API de Supabase (catálogo 12 filas, KPIs 6, modelos 8, reglas 49), que solo permite leer vistas agregadas.")], { alignment: AlignmentType.LEFT }),
+  p("La **calidad y el gobierno del dato** se organizan según las áreas del marco **DAMA-DMBOK**: calidad (49 reglas y 17 controles), metadatos y linaje (ficha de cada dataset y catálogo de KPIs), datos de referencia (dimensiones conformes, completitud medida: género 95,6 %, edad 20,7 %, estudios 15,3 %), seguridad (usuario de solo lectura, credenciales fuera del repositorio) y aptitud de uso (sintéticos excluidos, alertas visibles)."),
   h2("5.8 Cierre: conclusiones, limitaciones y trabajo futuro (1 minuto)"),
   h3("Conclusiones"),
   num("**La presión académica y el aislamiento** son el eje del estrés estudiantil, y en redes **importa el patrón de uso, no el tiempo**.", "concl"),
@@ -676,8 +710,9 @@ const parte5 = [
   vi("Deep learning para el texto y ajuste de umbrales; matriz de responsabilidades (RACI), glosario y monitorización automática de las reglas."),
   h2("Cifras para memorizar"),
   tabla(["Cifra", "Qué es"], [
-    ["11 + 2 páginas", "Páginas visibles y ocultas (detalle y tooltip)"],
-    ["18 tablas · 18 relaciones · 53 medidas", "Modelo semántico de Power BI"],
+    ["4 + 3 páginas", "Páginas visibles (antes 11) y ocultas (ficha del dataset y dos tooltips)"],
+    ["7,5", "Nota de la Entrega 3, que llevó al rediseño"],
+    ["20 tablas · 18 relaciones · 56 medidas", "Modelo semántico de Power BI (con los 2 parámetros del Explorador)"],
     ["18 CSV", "Exportados de MySQL para la versión local"],
     ["19 tablas · 8 vistas", "Esquema en Supabase"],
     ["7 de 7 · 20 de 20", "Cifras de control y tablas iguales entre MySQL y Supabase"],
@@ -685,11 +720,12 @@ const parte5 = [
     ["81,8 %", "Peso de la mayor fuente en los registros (por qué no comparar niveles)"],
   ], [3300, 5770], { primeraNegrita: true }),
   h2("Qué mostrar en pantalla"),
-  vi("**Demostración en vivo** del .pbix: Inicio → aplicar Femenino + 18-25 → página 7 Explorar → clic derecho en un dataset → Obtener detalles."),
+  vi("**Demostración en vivo** del .pbix: Resumen (pasar el ratón por un KPI) → botón «Explorar» → Ver por «Rango de edad» y filtro Femenino → clic derecho en un dataset → Obtener detalles."),
   vi("Plan B: el **servicio web** o el PDF del informe abiertos en otra pestaña."),
   h2("Preguntas probables del tribunal"),
   ...preguntas([
-    ["¿Qué aporta vuestro Power BI que no haga un Excel con filtros?", "Un modelo de datos en constelación con dimensiones compartidas, segmentadores sincronizados entre 11 páginas, jerarquías, detalle por clic, tooltips de página y visuales de inteligencia artificial (árbol de descomposición e influenciadores clave), sobre 319.318 registros de 9 fuentes."],
+    ["¿Qué aporta vuestro Power BI que no haga un Excel con filtros?", "Un modelo de datos en constelación con dimensiones compartidas, un Explorador con parámetros de campo para elegir qué ver y qué medir, detalle por clic, tooltips de página y el árbol de descomposición (inteligencia artificial de Power BI), sobre 319.318 registros de 9 fuentes."],
+    ["El tutor criticó el diseño. ¿Qué cambiasteis?", "Pasamos de 11 pestañas, algunas con scroll, a 4 páginas que caben en pantalla, una por pregunta. Lo que antes ocupaba varias pestañas (panorama, demografía, DASS y exploración) está ahora en un solo Explorador con dos selectores, y el detalle sale a demanda con la ficha del dataset y los tooltips. Además, cambiamos el aspecto: menú lateral, cabecera blanca y paneles limpios, con menos bordes y más aire. Las cifras no cambiaron: solo la forma de presentarlas."],
     ["¿Por qué Supabase y no publicar en Power BI Service?", "Para tener una base de datos real en la nube, independiente del equipo de cada persona, con un usuario de solo lectura y una API pública. El mismo modelo sirve al Power BI y al servicio web, y el plan gratuito basta para el proyecto."],
     ["¿Cómo garantizáis que las cifras son correctas?", "Con validaciones automáticas: 7 cifras de control y el número de filas de las 20 tablas y vistas coinciden entre MySQL y Supabase, y las mismas medidas dan los mismos valores en Power BI y en la web. Además, el histórico de KPIs muestra que el cálculo es reproducible."],
     ["¿Es seguro publicar los datos?", "El tutor accede con un usuario que solo puede leer; la API pública solo expone vistas agregadas, sin registros individuales; las credenciales nunca se suben al repositorio. Además, los datos de origen son públicos y anónimos."],
@@ -733,7 +769,7 @@ const chuleta = [
     ["EDA", "72,4 % frente a 35,1 %", "Tratamiento con y sin antecedentes familiares"],
     ["Modelos", "8 tareas · AUC 0,73-0,84 · media 0,786", "Rango y media sin las 2 alertas"],
     ["Modelos", "0,838 · 0,82 · 0,998", "NLP híbrido · NLP solo texto · Depression Student"],
-    ["Power BI", "11 + 2 páginas · 18 tablas · 53 medidas", "Informe y modelo semántico"],
+    ["Power BI", "4 + 3 páginas · 20 tablas · 56 medidas", "Informe (versión 2) y modelo semántico"],
     ["Insights", "9 · 81,8 %", "Insights · peso de la mayor fuente"],
   ], [1400, 3800, 3870], { primeraNegrita: true }),
 ];
