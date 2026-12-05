@@ -157,7 +157,7 @@ const REPARTO = {
   3: { nombre: "Obed Isaí Alvarado Núñez", corto: "Obed", perfil: "Contabilidad, con experiencia en FP&A, control de costes, reporting financiero y datos maestros en SAP",
     claves: [
       "**Las dimensiones conformes son datos maestros:** igual que unos centros de coste comunes permiten consolidar varias unidades de negocio, un género, una edad y unos estudios comunes permiten consolidar las 12 fuentes.",
-      "**La respuesta al tutor es como una migración de datos maestros:** se rehízo la estructura (modelo v2) para que el informe consolidado funcionara.",
+      "**La respuesta a la tutora es como una migración de datos maestros:** se rehízo la estructura (modelo v2) para que el informe consolidado funcionara.",
       "**Los KPIs con histórico son como un cierre mensual,** con cada cálculo registrado y fechado, y comparar MySQL con Supabase es una conciliación."] },
   4: { nombre: "Raúl Cervantes Iglesias", corto: "Raúl", perfil: "Ingeniería Biomédica, con experiencia en ingeniería clínica, equipos médicos y software de análisis de señales",
     claves: [
@@ -235,7 +235,7 @@ const comoUsar = [
     ["Apertura", "Presentación del grupo, el problema y el recorrido de la exposición", "1", "Parte 1"],
     ["Parte 1", "El problema, los objetivos y la elección de los datos", "4", REPARTO[1].corto],
     ["Parte 2", "Análisis exploratorio y calidad del dato (Entrega 1)", "4", REPARTO[2].corto],
-    ["Parte 3", "Modelo de datos, retroalimentación del tutor, ETL y KPIs (Entregas 1 y 2)", "5", REPARTO[3].corto],
+    ["Parte 3", "Modelo de datos, retroalimentación de la tutora, ETL y KPIs (Entregas 1 y 2)", "5", REPARTO[3].corto],
     ["Parte 4", "Modelado predictivo y NLP (Objetivo 2)", "5", REPARTO[4].corto],
     ["Parte 5", "Power BI, nube, servicio web e insights (Entrega 3)", "5", REPARTO[5].corto],
     ["Cierre", "Conclusiones, limitaciones y trabajo futuro", "1", "Parte 5"],
@@ -269,19 +269,19 @@ const resumen = [
 // ---------------- Línea de tiempo
 const lineaTiempo = [
   h1("Cómo se hizo: el recorrido completo", true, false),
-  p("El proyecto avanzó en fases que se apoyan unas en otras. Cada una tomó como base la anterior y se corrigió con la retroalimentación del tutor. Esta es la historia que cuentan, juntas, las cinco partes de la defensa:"),
+  p("El proyecto avanzó en fases que se apoyan unas en otras. Cada una tomó como base la anterior y se corrigió con la retroalimentación de la tutora. Esta es la historia que cuentan, juntas, las cinco partes de la defensa:"),
   tabla(["Fase", "Qué se hizo", "Entregable", "Parte"], [
     ["Propuesta", "Tema, objetivos y tres datasets iniciales (estrés académico, redes sociales y sueño, Dreaddit)", "Plantilla de propuesta", "1"],
     ["Selección de datos", "Ampliación a 11 datasets en 4 bloques para cubrir el fenómeno desde cuatro ángulos", "Inventario de fuentes", "1"],
     ["Entrega 1 (a)", "Perfilado y análisis exploratorio con una plantilla común de 5 pasos; 49 reglas de calidad; diccionario de datos", "Notebooks 01-05, diccionario en Excel, síntesis", "2"],
     ["Entrega 1 (b)", "Modelo relacional en MySQL (v1, 15 tablas)", "SQL y diagrama ERD", "3"],
-    ["Retroalimentación 1", "El tutor señala silos, claves poco legibles, falta de constructo común y riesgo de los sintéticos", "—", "3"],
+    ["Retroalimentación 1", "La tutora señala silos, claves poco legibles, falta de constructo común y riesgo de los sintéticos", "—", "3"],
     ["Corrección", "Modelo v2 (20 tablas), dimensiones conformes, constructo Bajo/Moderado/Alto, capa en estrella, carga de 334.318 registros", "Respuesta a la retroalimentación v3", "3"],
     ["Entrega 2", "ETL en Python (T1-T5), datawarehouse en estrella, 6 KPIs con histórico", "Notebook 08, KPIs en Word, síntesis", "3"],
     ["Objetivo 2", "8 tareas de clasificación y NLP, serialización de modelos y carga de resultados al DWH", "Notebook 09, síntesis del modelado", "4"],
-    ["Retroalimentación 2", "El tutor valora la entrega como sobresaliente", "—", "4"],
+    ["Retroalimentación 2", "La tutora valora la entrega como sobresaliente", "—", "4"],
     ["Entrega 3", "Power BI local y en la nube, servicio web, 9 insights, calidad y gobierno del dato", "Dos .pbix, Word de insights, síntesis", "5"],
-    ["Retroalimentación 3", "Nota 7,5. El tutor pide menos pestañas, sin scroll y menos datos por página", "—", "5"],
+    ["Retroalimentación 3", "Nota 7,5. La tutora pide menos pestañas, sin scroll y menos datos por página", "—", "5"],
     ["Rediseño", "Power BI versión 2: de 11 pestañas a 5 páginas sin scroll, una por pregunta, con un Explorador versátil", "Dos .pbix nuevos", "5"],
   ], [1700, 4350, 2200, 820], { primeraNegrita: true, centrar: [3] }),
   nota("Todo el código, el SQL y la documentación están versionados en el repositorio público del proyecto en GitHub."),
@@ -333,7 +333,7 @@ const parte1 = [
   vi("**Distribuciones uniformes perfectas:** la salud mental de Student Habits se reparte igual en los 10 valores; las cinco condiciones de Mental Health Lifestyle tienen casi la misma frecuencia (≈ 570-630 cada una)."),
   vi("**Clases exactamente equilibradas:** en Social Media / Sleep, los tres niveles de estrés tienen ≈ 33 % cada uno, algo que no ocurre en poblaciones reales."),
   vi("**Correlaciones nulas** (entre −0,02 y +0,02) donde la evidencia clínica espera relación, por ejemplo entre sueño y estrés."),
-  p("**Decisión:** se cargan en la base de datos (sirven como caso de estudio de calidad del dato y para la capa descriptiva), pero **se excluyen de todo el análisis y del modelado**. La política queda grabada en el propio modelo (columna `uso_modelado` = «excluido»), así que es auditable. Esta decisión responde además a una advertencia del tutor: entrenar modelos con datos sintéticos «resta validez científica»."),
+  p("**Decisión:** se cargan en la base de datos (sirven como caso de estudio de calidad del dato y para la capa descriptiva), pero **se excluyen de todo el análisis y del modelado**. La política queda grabada en el propio modelo (columna `uso_modelado` = «excluido»), así que es auditable. Esta decisión responde además a una advertencia de la tutora: entrenar modelos con datos sintéticos «resta validez científica»."),
   h2("1.7 Enfoque metodológico: análisis en paralelo con un constructo común"),
   p("Las fuentes **no comparten un identificador de persona**: no hay forma de saber que el autor de un post de Reddit es el mismo que respondió una encuesta. Por eso no se fusionan registros. En su lugar:"),
   vi("Cada dataset se analiza y se modela **por separado**, con su propia variable objetivo."),
@@ -447,21 +447,21 @@ const parte2 = [
     ["¿Cuál es el hallazgo más relevante del análisis exploratorio?", "La brecha entre malestar y ayuda: tener más estrés no hace que se busque más tratamiento, pero tener antecedentes familiares lo duplica. Sugiere una barrera de acceso o estigma, y tiene implicaciones prácticas directas."],
     ["Si había avisos, ¿por qué decís que la calidad es buena?", "Porque ninguna regla dio error, y los 10 avisos son incidencias conocidas con un tratamiento decidido (por ejemplo, nulos que se recodifican o registros que se excluyen). La limitación real es otra: la completitud demográfica, que se trata en la Parte 3."],
   ]),
-  caja("Transición a la Parte 3", "«Entender cada fuente por separado no basta: había que poder analizarlas juntas. Para eso diseñamos el modelo de datos, que además tuvimos que rehacer tras la retroalimentación del tutor.»", "EAF4F3", TEAL),
+  caja("Transición a la Parte 3", "«Entender cada fuente por separado no basta: había que poder analizarlas juntas. Para eso diseñamos el modelo de datos, que además tuvimos que rehacer tras la retroalimentación de la tutora.»", "EAF4F3", TEAL),
 ];
 
 // ---------------- PARTE 3
 const parte3 = [
   ...portadaParte(3, "Modelo de datos, retroalimentación, ETL y KPIs", "Entregas 1 y 2", 5,
-    ["Cómo la **retroalimentación del tutor** transformó un modelo de silos en un modelo **integrado con dimensiones conformes**.",
+    ["Cómo la **retroalimentación de la tutora** transformó un modelo de silos en un modelo **integrado con dimensiones conformes**.",
       "Que gracias a ello un filtro como **«mujeres de 18 a 25 años con estrés Alto»** funciona sobre todas las fuentes a la vez.",
       "Que el **datawarehouse** y los **6 KPIs** se calculan con un ETL reproducible y con histórico."]),
   h2("3.1 Primer modelo relacional (v1)"),
   p("En la Entrega 1 la base de datos se implementó en **MySQL** (XAMPP, MariaDB y phpMyAdmin) con **15 tablas**: tres dimensiones de metadatos (bloque, dataset y subreddit) y una tabla de hechos por dataset. Dos decisiones de diseño: Dreaddit entrenamiento y prueba comparten tabla (con un campo de partición) y el DASS-42 se normaliza en dos tablas, respondente e ítem, con relación 1 a N. Las reglas de calidad pasaron al modelo como restricciones (CHECK y ENUM)."),
   p("Siguiendo el enfoque en paralelo, las tablas de hechos **solo se relacionaban con las dimensiones de metadatos**."),
-  h2("3.2 La retroalimentación del tutor"),
-  p("El tutor valoró la ambición del proyecto, pero señaló problemas serios de arquitectura:"),
-  tabla(["Observación del tutor", "Qué significaba"], [
+  h2("3.2 La retroalimentación de la tutora"),
+  p("La tutora valoró la ambición del proyecto, pero señaló problemas serios de arquitectura:"),
+  tabla(["Observación de la tutora", "Qué significaba"], [
     ["Claves llamadas registro_id, poco legibles", "Los identificadores no decían qué entidad representaban"],
     ["Hechos vinculados solo a dimensiones de metadatos: «silos insalvables»", "Sin dimensiones comunes, «en Power BI será imposible aplicar un filtro global de Mujeres de 18 a 25 años»"],
     ["Riesgo de que el TFM se fragmente en 4 o 5 mini-proyectos", "Faltaba una arquitectura que explicara cómo conviven las fuentes"],
@@ -487,7 +487,7 @@ const parte3 = [
     ["DASS-42", "Estrés (14-56)", "14-28 · 29-39 · 40-56 (baremos DASS)"],
     ["Mental Health Dataset", "Estrés creciente", "No Bajo · Quizá Moderado · Sí Alto"],
   ], [2700, 2500, 3870], { primeraNegrita: true }),
-  h3("La prueba: el filtro que el tutor decía imposible"),
+  h3("La prueba: el filtro que la tutora decía imposible"),
   p("Con los datos cargados, una sola consulta sobre la vista de hechos devuelve las **mujeres de 18 a 25 años con estrés Alto en 7 fuentes de los 4 bloques: 7.446 casos** (6.799 de ellos del DASS-42). Las fuentes que faltan lo hacen por una razón documentada: Dreaddit es anónimo y el Mental Health Dataset no registra la edad."),
   ...imagen("figuras/diagramas/corregidos/esquema_estrella_powerbi_ERD.png", 560, "Figura 3. Capa de consumo en estrella: una tabla de hechos con los 12 ficheros y las dimensiones conformes compartidas."),
   h2("3.4 Ingesta: 334.318 registros"),
@@ -504,7 +504,7 @@ const parte3 = [
   p("El datawarehouse es un **esquema en estrella**: sus tablas de hechos solo guardan claves hacia las mismas dimensiones conformes y sus medidas. Las claves foráneas son restricciones reales de MySQL, así que no puede haber registros huérfanos (el notebook comprueba **14 relaciones con 0 huérfanos**)."),
   ...imagen("figuras/diagramas/corregidos/dwh_estrella_ERD.png", 590, "Figura 4. Datawarehouse en estrella de la Entrega 2."),
   h2("3.6 Los 6 KPIs"),
-  p("Se calculan en Python y se guardan en `dwh_kpi_resultados` con su fecha: **cada ejecución añade una fila por KPI, nunca se sobrescribe**. Así hay histórico y trazabilidad (el tutor lo valoró en la Entrega 2). La definición de cada uno está en `dwh_kpi_catalogo` y en el Word de KPIs."),
+  p("Se calculan en Python y se guardan en `dwh_kpi_resultados` con su fecha: **cada ejecución añade una fila por KPI, nunca se sobrescribe**. Así hay histórico y trazabilidad (la tutora lo valoró en la Entrega 2). La definición de cada uno está en `dwh_kpi_catalogo` y en el Word de KPIs."),
   tabla(["KPI", "Valor", "Lectura"], [
     ["1. Tasa de estrés Alto global", "33,68 %", "Uno de cada tres registros está en estrés Alto"],
     ["2. Brecha de género en ansiedad (DASS, 18-25)", "2,89 puntos", "Mujeres 31,0 frente a hombres 28,1"],
@@ -590,7 +590,7 @@ const parte4 = [
   vi("**Despliegue:** LIWC es un diccionario con licencia, así que el mejor modelo no puede usarse sobre texto nuevo. Por eso se guardó también un modelo **solo con el texto** (TF-IDF + Regresión Logística, AUC 0,82)."),
   h2("4.6 La alerta: un resultado demasiado perfecto"),
   p("En Depression Student la Regresión Logística obtiene **AUC 0,998** y 98 % de acierto, algo no creíble en datos de encuesta. Para distinguir entre una fuga de datos y otra causa, se midió el AUC de cada variable por separado: **ninguna pasa de 0,77** (la presión académica), un árbol de profundidad 2 llega a 0,83 y uno de profundidad 4 a 0,90. Es decir, ninguna columna delata la etiqueta, pero **una combinación lineal la reproduce casi sin error**: el patrón típico de una etiqueta generada por una fórmula."),
-  p("**Decisión:** no se afirma que el dataset sea sintético, pero se reporta **con cautela** y no se usa como evidencia sustantiva; queda marcado como alerta en el informe. Excluirlo solo requiere un cambio en la base de datos (uso_modelado = «excluido»), que se propaga a la estrella, a Power BI y al notebook. **Esta decisión está pendiente de cerrar con el tutor; revisad qué se decidió antes de la defensa.**"),
+  p("**Decisión:** no se afirma que el dataset sea sintético, pero se reporta **con cautela** y no se usa como evidencia sustantiva; queda marcado como alerta en el informe. Excluirlo solo requiere un cambio en la base de datos (uso_modelado = «excluido»), que se propaga a la estrella, a Power BI y al notebook. **Esta decisión está pendiente de cerrar con la tutora; revisad qué se decidió antes de la defensa.**"),
   h2("4.7 Conclusiones del modelado"),
   vi("**Señal real pero moderada:** AUC entre 0,73 y 0,84 en las fuentes fiables. Se puede anticipar el estrés mejor que el azar, no predecirlo con precisión individual."),
   vi("**Ningún algoritmo domina:** XGBoost gana 3 tareas, la Regresión Logística 3 y Random Forest 2, muchas veces dentro del ruido. La Regresión Logística queda a menos de 0,015 de AUC del mejor en todas y es la que menos sobreajusta en 7 de 8."),
@@ -614,7 +614,7 @@ const parte4 = [
     ["¿Qué es una fuga de datos y cómo la evitasteis?", "Usar como predictor algo que contiene la respuesta. Por ejemplo, el total GAD-7 es la suma de sus ítems: si los ítems entran como variables, el modelo acierta trivialmente. Excluimos las variables que construyen el objetivo en cada fuente."],
     ["¿Por qué no usasteis deep learning?", "Con datos tabulares de 87 a 54.000 filas, la regresión y los árboles son el punto de partida estándar y, de hecho, el modelo más simple igualó a los complejos. El deep learning queda como línea futura, sobre todo para el texto."],
     ["¿Por qué validación cruzada en unas fuentes y hold-out en otras?", "Por el tamaño. Con menos de 1.000 filas, una única partición da resultados muy variables, así que repetimos 5 particiones 3 veces (15 evaluaciones). Con muchas filas, una partición 80/20 es estable."],
-    ["Si Depression Student es sospechoso, ¿por qué no lo excluisteis?", "Porque tenemos un indicio, no una prueba: no podemos afirmar que sea sintético. Lo marcamos como alerta, no lo usamos como evidencia y propusimos al tutor decidir. Excluirlo es un único cambio en la base de datos que se propaga a todo."],
+    ["Si Depression Student es sospechoso, ¿por qué no lo excluisteis?", "Porque tenemos un indicio, no una prueba: no podemos afirmar que sea sintético. Lo marcamos como alerta, no lo usamos como evidencia y propusimos a la tutora decidir. Excluirlo es un único cambio en la base de datos que se propaga a todo."],
     ["¿Se podrían usar estos modelos para diagnosticar?", "No. Son modelos de investigación con señal moderada, sobre poblaciones no siempre estudiantiles y con datos autorreportados. Sirven para entender qué factores pesan y para priorizar, no para decidir sobre una persona."],
   ]),
   caja("Transición a la Parte 5", "«Todo este trabajo solo es útil si alguien puede explorarlo. La última fase fue convertirlo en un informe de Power BI accesible en local, en la nube y desde el navegador.»", "EAF4F3", TEAL),
@@ -634,7 +634,7 @@ const INSIGHTS = [
 ];
 const parte5 = [
   ...portadaParte(5, "Power BI, nube, servicio web e insights", "Entrega 3 · Objetivo 3", 5 + 1,
-    ["Que el informe se **rediseñó tras la retroalimentación del tutor**: de 11 pestañas a **5 páginas sin scroll**, una por pregunta, con un **Explorador** que permite verlo todo desde una sola página.",
+    ["Que el informe se **rediseñó tras la retroalimentación de la tutora**: de 11 pestañas a **5 páginas sin scroll**, una por pregunta, con un **Explorador** que permite verlo todo desde una sola página.",
       "Que el mismo informe funciona **en local, en la nube (Supabase) y como web pública**, con **las mismas cifras** en todos.",
       "Los **9 insights** y cómo se encontraron, y las conclusiones del proyecto."]),
   h2("5.1 Arquitectura de la Entrega 3"),
@@ -661,8 +661,8 @@ const parte5 = [
   vi("**Siempre activo:** el plan gratuito pausa los proyectos inactivos; una tarea de GitHub Actions consulta la base dos veces por semana."),
   vi("El .pbix **se abre con los datos incluidos, sin credenciales**; solo hacen falta para pulsar «Actualizar»."),
   h2("5.4 El informe: rediseño tras la retroalimentación"),
-  p("La primera versión tenía **11 pestañas**, y cuatro de ellas obligaban a hacer scroll. El tutor la calificó con un **7,5** y señaló tres problemas: pestañas con scroll, demasiados datos y demasiadas pestañas. Pidió «centrar el tiro» o hacer algo versátil que permitiera explorar sin pasar por tantas pestañas. La versión 2 responde a las dos cosas:"),
-  tabla(["Lo que pidió el tutor", "Cómo se resolvió"], [
+  p("La primera versión tenía **11 pestañas**, y cuatro de ellas obligaban a hacer scroll. La tutora la calificó con un **7,5** y señaló tres problemas: pestañas con scroll, demasiados datos y demasiadas pestañas. Pidió «centrar el tiro» o hacer algo versátil que permitiera explorar sin pasar por tantas pestañas. La versión 2 responde a las dos cosas:"),
+  tabla(["Lo que pidió la tutora", "Cómo se resolvió"], [
     ["Sin pestañas con scroll", "Las 5 páginas miden 1280 × 720 y caben enteras en pantalla"],
     ["Menos pestañas", "De 11 a 5, una por pregunta. El detalle sale a demanda: la ficha del dataset (clic derecho → Obtener detalles) y los tooltips (pasar el ratón)"],
     ["Menos datos", "Pocos gráficos por página, con títulos que dicen el hallazgo («Buscar ayuda depende de los antecedentes familiares, no del estrés»)"],
@@ -727,10 +727,10 @@ const parte5 = [
   h2("Preguntas probables del tribunal"),
   ...preguntas([
     ["¿Qué aporta vuestro Power BI que no haga un Excel con filtros?", "Un modelo de datos en constelación con dimensiones compartidas, un Explorador con parámetros de campo para elegir qué ver y qué medir, detalle por clic, tooltips de página, el árbol de descomposición y los influenciadores clave (los dos visuales de inteligencia artificial de Power BI), sobre 319.318 registros de 9 fuentes."],
-    ["El tutor criticó el diseño. ¿Qué cambiasteis?", "Pasamos de 11 pestañas, algunas con scroll, a 5 páginas que caben en pantalla, una por pregunta. Lo que antes ocupaba varias pestañas (panorama, demografía, DASS y exploración) está ahora en un solo Explorador con dos selectores, y el detalle sale a demanda con la ficha del dataset y los tooltips. Además, cambiamos el aspecto: menú lateral, cabecera blanca y paneles limpios, con menos bordes y más aire. Las cifras no cambiaron: solo la forma de presentarlas."],
+    ["La tutora criticó el diseño. ¿Qué cambiasteis?", "Pasamos de 11 pestañas, algunas con scroll, a 5 páginas que caben en pantalla, una por pregunta. Lo que antes ocupaba varias pestañas (panorama, demografía, DASS y exploración) está ahora en un solo Explorador con dos selectores, y el detalle sale a demanda con la ficha del dataset y los tooltips. Además, cambiamos el aspecto: menú lateral, cabecera blanca y paneles limpios, con menos bordes y más aire. Las cifras no cambiaron: solo la forma de presentarlas."],
     ["¿Por qué Supabase y no publicar en Power BI Service?", "Para tener una base de datos real en la nube, independiente del equipo de cada persona, con un usuario de solo lectura y una API pública. El mismo modelo sirve al Power BI y al servicio web, y el plan gratuito basta para el proyecto."],
     ["¿Cómo garantizáis que las cifras son correctas?", "Con validaciones automáticas: 7 cifras de control y el número de filas de las 20 tablas y vistas coinciden entre MySQL y Supabase, y las mismas medidas dan los mismos valores en Power BI y en la web. Además, el histórico de KPIs muestra que el cálculo es reproducible."],
-    ["¿Es seguro publicar los datos?", "El tutor accede con un usuario que solo puede leer; la API pública solo expone vistas agregadas, sin registros individuales; las credenciales nunca se suben al repositorio. Además, los datos de origen son públicos y anónimos."],
+    ["¿Es seguro publicar los datos?", "La tutora accede con un usuario que solo puede leer; la API pública solo expone vistas agregadas, sin registros individuales; las credenciales nunca se suben al repositorio. Además, los datos de origen son públicos y anónimos."],
     ["¿Por qué el 33,7 % de estrés Alto no es la prevalencia real?", "Porque cada fuente define «Alto» con su propio criterio y una sola fuente aporta el 81,8 % de los registros. Por eso comparamos tendencias dentro de cada fuente (insight 6)."],
     ["¿Qué recomendaríais a una universidad?", "Priorizar a los colectivos con más estrés (mujeres, menores de 18, menos estudios), trabajar el aislamiento y el uso ansioso de redes, y acercar la ayuda a quien no tiene antecedentes familiares, porque es quien menos la pide aunque la necesite."],
   ]),
@@ -743,7 +743,7 @@ const transversales = [
   ...preguntas([
     ["¿Qué es lo más original del proyecto?", "La integración de fuentes heterogéneas sin identificador común mediante dimensiones conformes y un constructo común, el tratamiento de la calidad del dato como resultado (detectar sintéticos y un dataset sospechoso) y la arquitectura completa: de MySQL local a la nube, al Power BI y a un servicio web, con las mismas cifras y todo versionado en GitHub."],
     ["¿Qué haríais diferente si empezarais de nuevo?", "Buscar o recoger datos con un identificador común y longitudinales, para estudiar causas y evolución; diseñar las dimensiones conformes desde el principio (llegaron tras la retroalimentación); y priorizar fuentes estrictamente estudiantiles."],
-    ["¿Qué aprendisteis de la retroalimentación del tutor?", "Que sin dimensiones comunes un proyecto con muchas fuentes se fragmenta. La corrección (modelo v2, constructo común, política de sintéticos) es lo que permitió el informe unificado de la Entrega 3."],
+    ["¿Qué aprendisteis de la retroalimentación de la tutora?", "Que sin dimensiones comunes un proyecto con muchas fuentes se fragmenta. La corrección (modelo v2, constructo común, política de sintéticos) es lo que permitió el informe unificado de la Entrega 3."],
     ["¿Cómo os organizasteis como grupo?", "Acordadlo antes y respondedlo con hechos: quién hizo qué parte, cómo se repartieron las entregas, cómo se revisó el trabajo y cómo se usó el repositorio."],
     ["¿Cuál es la utilidad práctica?", "Ayudar a servicios de bienestar universitarios a priorizar colectivos y factores, y apoyar la detección temprana por vías indirectas, como el lenguaje, justo donde la persona no pide ayuda."],
     ["¿Qué limitación os preocupa más?", "La comparabilidad entre fuentes: cada una mide el estrés a su manera y con poblaciones distintas. Lo mitigamos comparando tendencias dentro de cada fuente y documentando el criterio de cada una."],

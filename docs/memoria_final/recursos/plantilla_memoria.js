@@ -10,7 +10,7 @@ const {
 } = require("docx");
 
 const [, , SALIDA] = process.argv;
-// En el repositorio, los logos se leen desde la raíz (3 niveles por encima de esta carpeta).
+// En el repositorio, las figuras se leen desde la raíz (3 niveles por encima de esta carpeta).
 const ENTREGA = path.resolve(__dirname, "..", "..", "..");
 const AZUL = "1F5C99", GRIS = "6B6B6B", TINTA = "222222", NOTA_FONDO = "F3F3F3";
 const SERIF = "Times New Roman", SANS = "Arial";
@@ -66,7 +66,7 @@ const comoUsar = [
   ind("Citas en APA 7: en el texto, (Autor, año) o Autor (año); con dos autores, (Lovibond y Lovibond, 1995). Cada cita del texto debe estar en la bibliografía y al revés. Los datasets se citan también."),
   ind("Índices: el índice general, el de figuras y el de tablas se rellenan solos. Si aparecen vacíos o desactualizados: clic derecho sobre ellos → Actualizar campos → Actualizar toda la tabla. Hacedlo siempre justo antes de exportar a PDF."),
   ind("Trabajo en grupo: cada integrante redacta su capítulo en una copia de esta plantilla (por ejemplo, Memoria_Fase2_Nombre.docx) y el coordinador lo pega en el documento principal con «Pegar → Combinar formato». Así se evitan conflictos de OneDrive al editar el mismo archivo a la vez. Anotad cada versión en el registro de .memoria."),
-  ind("Entrega: Archivo → Exportar → Crear PDF. El tutor debe aprobar la memoria antes de la defensa."),
+  ind("Entrega: Archivo → Exportar → Crear PDF. La tutora debe aprobar la memoria antes de la defensa."),
 ];
 
 // ------------------------------------------------------------------ A. Portada
@@ -80,7 +80,7 @@ const portada = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 500, after: 60 }, children: [t("Grupo: ", { bold: true }), t("Grupo LUHN")] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [t("Programa: ", { bold: true }), t("Máster en Business Analytics e Inteligencia Artificial")] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [t("INESDI Business Techschool · UNIE Universidad")] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [t("Tutor académico: ", { bold: true }), t("________________")] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [t("Tutora académica: ", { bold: true }), t("Laila El Qadi Cueto")] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [t("Fecha de entrega: ", { bold: true }), t("__ de ________ de 2026")] }),
 ];
 
@@ -172,7 +172,7 @@ const desarrollo = [
   guia("resumen del EDA por bloque y los 4 hallazgos transversales.", "Objetivo1_Desarrollo_Completo §1 a §6; Síntesis Objetivo 1; figurasObje1", "4 páginas"),
   h3("4.1.3 Calidad del dato"),
   guia("las 49 reglas de calidad, sus resultados (39 OK, 10 avisos, 0 errores) y las decisiones de preprocesamiento. Incluir como limitación la regla B1.3.", "Reglas de Calidad; .memoria\\memoria-final-y-defensa.md (Limitaciones)", "2 páginas"),
-  h3("4.1.4 Modelo relacional y respuesta al tutor"),
+  h3("4.1.4 Modelo relacional y respuesta a la tutora"),
   guia("modelo MySQL v2 (20 tablas): claves renombradas, dimensiones conformes y capa en estrella, como respuesta a la retroalimentación de la Entrega 1.", "Respuesta_Retroalimentacion_EntregaI_v3 §1 a §6; Modelo MySQL", "3 páginas"),
   h3("4.1.5 Armonización"),
   guia("cómo se unifican edad, género y nivel educativo entre fuentes.", "Objetivo1\\Armonizacion; notebook 06", "1 página"),
@@ -208,7 +208,7 @@ const desarrollo = [
   h3("4.4.5 Analítica avanzada"),
   guia("modelos y visuales de IA integrados en el informe (parte opcional de la rúbrica).", "Síntesis Entrega 3 §7", "0,5 páginas"),
   h3("4.4.6 Gobierno del dato y retroalimentación"),
-  guia("gobierno del dato (DAMA-DMBOK) y cómo se atendió cada retroalimentación del tutor, incluida la de la Entrega 3.", "Síntesis Entrega 3 §9 y §10; Insights §4; retroalimentación de la Entrega 3 (Retroalimentacion.txt y SEGUIMIENTO.md)", "1 página"),
+  guia("gobierno del dato (DAMA-DMBOK) y cómo se atendió cada retroalimentación de la tutora, incluida la de la Entrega 3.", "Síntesis Entrega 3 §9 y §10; Insights §4; retroalimentación de la Entrega 3 (Retroalimentacion.txt y SEGUIMIENTO.md)", "1 página"),
 ];
 
 // ------------------------------------------------------------------ F, G y H
