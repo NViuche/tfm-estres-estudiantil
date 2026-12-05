@@ -1,12 +1,12 @@
 # Seguimiento del proyecto
 
-Retroalimentación del tutor en cada entrega, cómo se resolvió, y limitaciones y pendientes.
+Retroalimentación de la tutora en cada entrega, cómo se resolvió, y limitaciones y pendientes.
 
 ## Entrega 1: análisis, perfilado y modelo de datos
 
-El tutor valoró el reto de combinar fuentes tan distintas (datos clínicos, encuestas académicas y texto de redes sociales) y la fase de diagnóstico y gobernanza del dato. Señaló cinco aspectos a mejorar, que se resolvieron así:
+Enviada el 09/07/2026 y calificada con un **7,5**. La tutora valoró el reto de combinar fuentes tan distintas (datos clínicos, encuestas académicas y texto de redes sociales) y la fase de diagnóstico y gobernanza del dato. Señaló cinco aspectos a mejorar, que se resolvieron así:
 
-| Observación del tutor | Cómo se resolvió |
+| Observación de la tutora | Cómo se resolvió |
 |---|---|
 | El modelo entidad-relación queda por debajo del nivel de un máster y las claves genéricas `registro_id` son poco legibles | Modelo v2 con claves semánticas (p. ej. `id_encuesta_estres`, `id_respondente_dass`): 7 dimensiones y tablas de hechos por fuente ([`sql/modelo_datos_mysql.sql`](sql/modelo_datos_mysql.sql)). La v1 criticada se conserva en el historial (rama `entrega1/modelo-datos`) |
 | Sin un identificador común, el TFM corre el riesgo de fragmentarse en 4 o 5 mini-proyectos | Arquitectura hub-and-spoke: 11 tablas de hechos unificadas en la vista `vw_hechos_estres` (UNION ALL) |
@@ -18,7 +18,7 @@ El detalle está en la respuesta a la retroalimentación ([`docs/entrega1_objeti
 
 ## Entrega 2: ETL, KPIs y modelado
 
-Valoración del tutor: **calidad sobresaliente**. Destacó:
+Enviada el 08/10/2026 y calificada con un **9,7**. Valoración de la tutora: **calidad sobresaliente**. Destacó:
 
 - el rigor técnico y la estructura del proceso ETL;
 - el diseño del Data Warehouse orientado al análisis multidimensional;
@@ -33,7 +33,7 @@ No pidió correcciones.
 
 ## Entrega 3: Power BI e insights
 
-Enviada el 20/11/2026 y calificada con un **7,5**. Lo que se entregó:
+Enviada el 19/11/2026 y calificada con un **7,5**. Lo que se entregó:
 
 - **Informe de Power BI** ([`powerbi/`](powerbi/)) con 11 páginas en el menú: inicio (menú principal), panorama, demografía, lenguaje (Dreaddit), validación psicológica, modelos predictivos, KPIs, Explorar, Calidad, Fuentes y DASS-42. El fichero entregado es el `.pbix` de la versión Supabase (se entrega aparte: lleva los datos dentro).
   - Tiene segmentadores por bloque, género, edad y nivel educativo, sincronizados entre Panorama, Demografía y Explorar, y menú de navegación entre páginas.
@@ -49,13 +49,13 @@ Enviada el 20/11/2026 y calificada con un **7,5**. Lo que se entregó:
 - **Calidad y gobierno del dato** (refuerzo previo a la memoria): las 49 reglas del notebook 05 y un registro de 17 controles (carga, ETL, migración, seguridad e informe) pasan a tablas del DWH (`dwh_calidad_reglas` y `dwh_calidad_controles`, en MySQL y Supabase), cargadas por `scripts/cargar_calidad_dato.py`. La página **8 Calidad** del informe las muestra por dimensión de calidad (DAMA) junto con la completitud de cada dataset; el Word suma el insight 8 (la edad solo está informada en el 20,7 % de los registros) y una sección que relaciona cada área de gobierno del dato con su evidencia. Quedan como trabajo futuro los roles formales (responsable y custodio de cada fuente), un glosario de negocio único y la monitorización periódica de las reglas.
 - **Fuentes, perfil DASS-42 y comparación de modelos** (ampliación previa a la memoria): la vista `vw_fuentes` (en MySQL y Supabase) une el catálogo de datasets con el criterio con que cada variable nativa se lleva a Bajo / Moderado / Alto. El informe suma la página **9 Fuentes** (catálogo y criterios, metadatos del gobierno del dato), la página **10 DASS-42** (depresión, ansiedad y estrés por género, estudios y edad) y, en Modelos, la comparación de los tres algoritmos por AUC y sobreajuste. El Word suma el insight 9: la Regresión Logística queda a menos de 0,015 de AUC del mejor modelo en las 8 fuentes y es la que menos sobreajusta. El repositorio tiene además un archivo de cita (`CITATION.cff`) y una tarea de GitHub Actions que consulta Supabase dos veces por semana para que el plan gratuito no pause el proyecto.
 
-- **Síntesis de la Entrega 3** ([`docs/entrega3_objetivo3/`](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md)): PDF de 11 páginas con el formato de las síntesis anteriores. Explica la arquitectura, los modelos SQL, el Power BI local y en la nube, el diseño del informe, los insights, la analítica avanzada, el servicio web, la calidad y el gobierno del dato, cómo se atiende cada retroalimentación del tutor y la verificación. Aclara que el `.pbix` de la nube se abre sin credenciales y que las del usuario de solo lectura se dan al tutor por un canal privado.
+- **Síntesis de la Entrega 3** ([`docs/entrega3_objetivo3/`](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md)): PDF de 11 páginas con el formato de las síntesis anteriores. Explica la arquitectura, los modelos SQL, el Power BI local y en la nube, el diseño del informe, los insights, la analítica avanzada, el servicio web, la calidad y el gobierno del dato, cómo se atiende cada retroalimentación de la tutora y la verificación. Aclara que el `.pbix` de la nube se abre sin credenciales y que las del usuario de solo lectura se dan a la tutora por un canal privado.
 
 ### Retroalimentación de la Entrega 3 y rediseño del informe (diciembre de 2026)
 
-El tutor criticó el diseño del informe y pidió centrar el tiro: las pestañas con scroll no eran una buena decisión visual, se veían demasiados datos y había demasiadas pestañas. Propuso dos salidas: enfocar el informe o hacer algo versátil que permitiera explorar sin pasar por tantas pestañas. Se resolvió así:
+La tutora criticó el diseño del informe y pidió centrar el tiro: las pestañas con scroll no eran una buena decisión visual, se veían demasiados datos y había demasiadas pestañas. Propuso dos salidas: enfocar el informe o hacer algo versátil que permitiera explorar sin pasar por tantas pestañas. Se resolvió así:
 
-| Observación del tutor | Cómo se resolvió |
+| Observación de la tutora | Cómo se resolvió |
 |---|---|
 | Pestañas en las que hay que hacer scroll | Las 5 páginas miden 1280 × 720 y caben enteras en pantalla |
 | Demasiadas pestañas | De 11 a 5, una por pregunta: **Resumen**, **Explorador**, **Señales**, **Factores** y **Confianza**. El detalle sale a demanda: la ficha del dataset (*Obtener detalles*), el tooltip del dataset y un tooltip nuevo con la definición y el histórico de cada KPI, que sustituye a la página KPIs |

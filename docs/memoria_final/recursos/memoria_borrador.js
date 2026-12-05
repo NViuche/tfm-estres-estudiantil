@@ -104,7 +104,7 @@ const H = { p, h1, h2, h3, ind, pend, vi, num, pie, fuente, cita, tabla, figura,
 const comoUsar = [
   new Paragraph({ style: "Instrucciones", spacing: { after: 160 }, children: [t("BORRADOR DE LA MEMORIA · BORRAR ESTA PÁGINA ANTES DE ENTREGAR", { bold: true, size: 26 })] }),
   ind("Este borrador lo redactó el equipo principal a partir de los documentos ya entregados (síntesis de las tres entregas, respuesta a la retroalimentación, síntesis del modelado, documento de insights v2 y guía de defensa). Las cifras son las de .memoria\\cifras.md."),
-  ind("Lo que falta por completar aparece en gris con la marca PENDIENTE: fechas de las entregas 1 y 2, horas de trabajo, reparto real de tareas, versiones de las librerías y la revisión de la bibliografía. La decisión sobre Depression Student ya está tomada (apartado 4.3.4). Para encontrarlo: Ctrl + B → «PENDIENTE»."),
+  ind("Lo que falta por completar aparece en gris con la marca PENDIENTE: horas de trabajo, tarifa de referencia y, de forma opcional, la valoración personal del grupo. La bibliografía está verificada. Para encontrarlo: Ctrl + B → «PENDIENTE»."),
   ind("Cada integrante revisa el capítulo de su parte de la defensa (1 Andrés, 2 Roberto, 3 Obed, 4 Raúl, 5 Nicolás) y propone cambios en una copia o con comentarios de Word. No editéis este archivo a la vez desde dos equipos."),
   ind("Antes de exportar a PDF: clic derecho sobre los índices → Actualizar campos → Actualizar toda la tabla."),
 ];

@@ -4,7 +4,7 @@ Trabajo Final de Máster en Business Analytics e Inteligencia Artificial (UNIE /
 
 **Equipo:** Obed Isaí Alvarado Núñez, Roberto Mario Brochero López, Raúl Cervantes Iglesias, Andrés Francisco García Grajales, Santiago Nicolas Viuche Pinilla.
 
-El problema, el enfoque, los objetivos y los hallazgos principales están en [`investigacion/problema.md`](investigacion/problema.md). La retroalimentación del tutor y los pendientes, en [`SEGUIMIENTO.md`](SEGUIMIENTO.md); las pruebas y validaciones, en [`tests/pruebas.md`](tests/pruebas.md); las métricas de los modelos, en [`resultados/`](resultados/README.md).
+El problema, el enfoque, los objetivos y los hallazgos principales están en [`investigacion/problema.md`](investigacion/problema.md). La retroalimentación de la tutora y los pendientes, en [`SEGUIMIENTO.md`](SEGUIMIENTO.md); las pruebas y validaciones, en [`tests/pruebas.md`](tests/pruebas.md); las métricas de los modelos, en [`resultados/`](resultados/README.md).
 
 ## Estructura
 
@@ -14,7 +14,7 @@ tfm-estres-estudiantil/
 ├── LICENSE                 MIT para el código; CC BY 4.0 para documentación y figuras
 ├── CITATION.cff            cómo citar el trabajo (GitHub muestra «Cite this repository»)
 ├── .github/workflows/      tarea programada que mantiene activo el proyecto de Supabase
-├── SEGUIMIENTO.md          retroalimentación del tutor por entrega, limitaciones y pendientes
+├── SEGUIMIENTO.md          retroalimentación de la tutora por entrega, limitaciones y pendientes
 ├── investigacion/
 │   └── problema.md         problema, enfoque, objetivos y hallazgos
 ├── data/
@@ -38,7 +38,7 @@ tfm-estres-estudiantil/
 |---|---|
 | `notebooks/` | `TFM_Notebook_Entrega1_y_Entrega2.ipynb` (notebook integrado de las entregas 1 y 2), EDA 01–04, reglas de calidad 05, armonización 06, ingesta 07, validación de la carga 07b, ETL/KPIs 08 y modelado 09 |
 | `sql/` | `modelo_datos_mysql.sql` (modelo v2), `esquema_estrella_powerbi.sql` (capa estrella definitiva), `dwh_estrella.sql` y `vw_fuentes_mysql.sql` (metadatos de las fuentes para la página Fuentes del informe). Sus diagramas están en [`figuras/diagramas/`](figuras/diagramas/README.md): `corregidos/` (versión vigente) y `entregados/` (tal como se presentaron). Los documentos entregados citan los dos primeros con sus nombres de entonces: `modelo_datos_mysql_v2.sql` y `esquema_estrella_powerbi_DEFINITIVO.sql` |
-| `docs/entrega1_objetivo1/` | [Síntesis del Objetivo 1](docs/entrega1_objetivo1/01_sintesis_objetivo1_final.md), [diccionario de datos](docs/entrega1_objetivo1/03_diccionario_de_datos.md) (Excel y Markdown), [respuesta a la retroalimentación del tutor](docs/entrega1_objetivo1/02_respuesta_retroalimentacion_entrega1_v3.md) |
+| `docs/entrega1_objetivo1/` | [Síntesis del Objetivo 1](docs/entrega1_objetivo1/01_sintesis_objetivo1_final.md), [diccionario de datos](docs/entrega1_objetivo1/03_diccionario_de_datos.md) (Excel y Markdown), [respuesta a la retroalimentación de la tutora](docs/entrega1_objetivo1/02_respuesta_retroalimentacion_entrega1_v3.md) |
 | `docs/entrega2_objetivo2/` | [Síntesis de ETL y KPIs](docs/entrega2_objetivo2/02_sintesis_entrega2_etl_kpis.md), [definición de KPIs](docs/entrega2_objetivo2/03_kpis_definicion.md), [síntesis del modelado](docs/entrega2_objetivo2/01_sintesis_objetivo2_modelado.md) |
 | `powerbi/` | `TFM_Estres.pbip` con el modelo semántico (20 tablas, 56 medidas y las columnas calculadas `nivel_estres` y `familia`; Power BI Desktop cuenta además 3 tablas de fechas automáticas) y, desde diciembre de 2026, 5 páginas: **Resumen**, **Explorador** (con los parámetros de campo «Ver por» y «Medir» y el árbol de descomposición), **Señales**, **Factores** (influenciadores clave) y **Confianza**. Tres páginas ocultas: la ficha de cada dataset (*Obtener detalles*), el tooltip del dataset y el tooltip del KPI (definición e histórico). Tema de colores «Bienestar» e imágenes en `powerbi/imagenes/`: fondos de página con el menú lateral y los paneles, botones, iconos y logos |
 | `scripts/` | `exportar_mysql_cli.py` (MySQL → 18 CSV para Power BI), `cargar_calidad_dato.py` (tablas de calidad del dato: reglas y controles), `generar_imagenes.py` (iconos, logos, botones y el dibujo de los fondos de página) y `generar_paginas_pbir.py` (define las páginas y sus paneles, dibuja los fondos, registra las imágenes y ajusta el modelo, con los parámetros de campo del Explorador) |
@@ -79,7 +79,7 @@ Los tres diagramas del modelo (modelo v2 en MySQL, capa de consumo y DWH), con s
 
 ## Informe de Power BI
 
-**Versión vigente (diciembre de 2026).** El informe se rediseñó tras la retroalimentación de la Entrega 3 (nota 7,5). El tutor pidió tres cosas: menos pestañas, ninguna con scroll y algo más versátil para explorar. Ahora tiene 5 páginas que caben en pantalla, una por pregunta:
+**Versión vigente (diciembre de 2026).** El informe se rediseñó tras la retroalimentación de la Entrega 3 (nota 7,5). La tutora pidió tres cosas: menos pestañas, ninguna con scroll y algo más versátil para explorar. Ahora tiene 5 páginas que caben en pantalla, una por pregunta:
 - **Resumen:** ¿qué encontramos?
 - **Explorador:** ¿quién tiene más estrés?
 - **Señales:** ¿qué lo explica y se puede detectar?
@@ -100,7 +100,7 @@ Las cifras no cambian. El informe completo está en PDF: [informe rediseñado](d
 | **Señales**: el lenguaje (LIWC por foro), la búsqueda de ayuda frente a los antecedentes familiares y el AUC del mejor modelo por fuente, con sus alertas ![Señales](figuras/powerbi/v2/p2_senales.png) | **Factores**: los influenciadores clave (IA de Power BI) muestran qué valores de género, edad, estudios y bloque elevan la probabilidad de estrés Alto ![Factores](figuras/powerbi/v2/p4_factores.png) |
 | **Confianza**: las 49 reglas de calidad por dimensión (39 superadas, 10 avisos, ningún error) y la completitud de cada dataset ![Confianza](figuras/powerbi/v2/p3_confianza.png) | |
 
-**Versión entregada (Entrega 3, 20/11/2026).** Tenía 11 páginas: Inicio, Panorama, Demografía, Lenguaje, Validación, Modelos, KPIs, Explorar, Calidad, Fuentes y DASS-42. Se conserva en el historial de git (rama `entrega3/fuentes-dass-modelos`), en sus capturas ([`figuras/powerbi/`](figuras/powerbi/)) y en su [PDF](docs/entrega3_objetivo3/informe_powerbi_TFM_Estres.pdf).
+**Versión entregada (Entrega 3, 19/11/2026).** Tenía 11 páginas: Inicio, Panorama, Demografía, Lenguaje, Validación, Modelos, KPIs, Explorar, Calidad, Fuentes y DASS-42. Se conserva en el historial de git (rama `entrega3/fuentes-dass-modelos`), en sus capturas ([`figuras/powerbi/`](figuras/powerbi/)) y en su [PDF](docs/entrega3_objetivo3/informe_powerbi_TFM_Estres.pdf).
 
 Los insights que salen del informe, y cómo se llegó a cada uno, están en el [documento de insights](docs/entrega3_objetivo3/insights/README.md). Hay dos versiones: la entregada y la v2, con las rutas del informe rediseñado.
 
@@ -159,7 +159,7 @@ Los notebooks y scripts SQL que pasaron por varias versiones se guardan con un �
 | `entrega1/eda-calidad` | `01`–`04` EDA y `05_reglas_calidad_dato.ipynb` | inicial → final |
 | `entrega2/etl-kpis` | `08_etl_transformaciones_kpis.ipynb` | v1 (reconstruida) → v2 → v3 → v4 |
 | `notebook-integrado` | `TFM_Notebook_Entrega1_y_Entrega2.ipynb` | EDA de la Entrega 1 → Entregas 1 y 2 → versión final |
-| `entrega1/modelo-datos` | `sql/modelo_datos_mysql.sql` y `figuras/diagramas/entregados/modelo_datos_ERD.png` | v1 (Entrega 1) → v2 (tras la retroalimentación del tutor) |
+| `entrega1/modelo-datos` | `sql/modelo_datos_mysql.sql` y `figuras/diagramas/entregados/modelo_datos_ERD.png` | v1 (Entrega 1) → v2 (tras la retroalimentación de la tutora) |
 | `entrega1/modelo-datos` | `sql/esquema_estrella_powerbi.sql` y su diagrama | primera versión → definitiva (base `_2` y `COLLATE`) |
 | `entrega3/powerbi` | `powerbi/`, `scripts/` y guía de la Entrega 3 | informe de Power BI → documentación → capturas |
 | `entrega3/supabase-prototipo` | `figuras/diagramas/`, `supabase/`, `prototipo/` | diagramas corregidos → base de datos en Supabase → prototipo web con arquitectura → documentación |
@@ -180,7 +180,7 @@ Para ver una versión anterior: `git log --oneline -- notebooks/<archivo>` y `gi
 ## Estado
 
 - **Entrega 1 (EDA, calidad, modelo de datos) y Entrega 2 (ingesta, ETL, KPIs, modelado):** completadas. Se cargaron 334.318 filas; 319.318 pertenecen a las 9 fuentes incluidas en el modelado.
-- **Entrega 3 (Power BI e insights):** completada. Informe de Power BI (11 páginas, con calidad y gobierno del dato, fuentes, perfil DASS-42 y comparación de algoritmos; cifras validadas contra MySQL) con imágenes, obtener detalles, tooltips, filtros sincronizados, árbol de descomposición e influenciadores clave; documento de insights en Word (9 insights); base de datos migrada a Supabase y validada (19 tablas y la vista de fuentes con las mismas filas que MySQL, 7/7 cifras de control), con el informe conectado a la nube; prototipo web (versión final v12, con enlaces a los datos en vivo de Supabase, al repositorio y a las fuentes); [síntesis de la entrega](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md) en PDF. Enviada el 20/11/2026.
+- **Entrega 3 (Power BI e insights):** completada. Informe de Power BI (11 páginas, con calidad y gobierno del dato, fuentes, perfil DASS-42 y comparación de algoritmos; cifras validadas contra MySQL) con imágenes, obtener detalles, tooltips, filtros sincronizados, árbol de descomposición e influenciadores clave; documento de insights en Word (9 insights); base de datos migrada a Supabase y validada (19 tablas y la vista de fuentes con las mismas filas que MySQL, 7/7 cifras de control), con el informe conectado a la nube; prototipo web (versión final v12, con enlaces a los datos en vivo de Supabase, al repositorio y a las fuentes); [síntesis de la entrega](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md) en PDF. Enviada el 19/11/2026.
 - **Retroalimentación de la Entrega 3 (7,5) y rediseño del informe:** hecho en diciembre de 2026. Se pasó de 11 pestañas a 5 páginas sin scroll, con menú lateral y paneles (la quinta, Factores, recupera los influenciadores clave), y se hicieron versiones nuevas del prototipo web (v13 a v15) y del documento de insights (v2).
 - **Memoria final y defensa:** en curso. [Índice de trabajo de la memoria y guía de la defensa](docs/memoria_final/README.md).
 
