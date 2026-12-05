@@ -4,10 +4,11 @@
     "p0_inicio",
     "p1_explorador",
     "p2_senales",
+    "p4_factores",
     "p3_confianza",
     "p8_detalle_dataset",
     "p9_tooltip_dataset",
     "p13_tooltip_kpi"
   ],
-  "activePageName": "p1_explorador"
+  "activePageName": "p0_inicio"
 }

@@ -4,10 +4,10 @@
   "position": {
     "x": 100,
     "y": 114,
-    "z": 0,
+    "z": 10,
     "height": 144,
     "width": 204,
-    "tabOrder": 0
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "slicer",
@@ -128,7 +128,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''vw_dim_dataset''[dataset]'"
+                                "Value": "'''vw_dim_genero''[nombre]'"
                               }
                             }
                           ]
@@ -156,7 +156,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'''vw_dim_dataset''[dataset]'"
+                                      "Value": "'''vw_dim_genero''[nombre]'"
                                     }
                                   }
                                 ]
@@ -180,7 +180,7 @@
                         },
                         "valueMap": [
                           {
-                            "0": "Fuente"
+                            "0": "Género"
                           }
                         ]
                       }

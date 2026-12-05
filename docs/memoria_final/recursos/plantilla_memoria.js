@@ -202,13 +202,13 @@ const desarrollo = [
   h3("4.4.2 Nube y servicio web"),
   guia("Supabase (PostgreSQL), usuario de solo lectura, API pública y prototipo web.", "Síntesis Entrega 3 §4 y §8; Objetivo3\\supabase\\README.md", "1 página"),
   h3("4.4.3 Diseño del informe"),
-  guia("menú, tema y las 11 páginas visibles, con 3 o 4 capturas (el resto, en los anexos).", "Síntesis Entrega 3 §5; capturas p0–p10", "2 páginas"),
+  guia("el rediseño tras la retroalimentación de la Entrega 3: de 11 pestañas a 5 páginas sin scroll (Resumen, Explorador, Señales, Factores y Confianza), menú lateral y paneles, con las 5 capturas; la versión entregada, como punto de partida.", "Guía de defensa §5.4; capturas_v2; Síntesis Entrega 3 §5", "2 páginas"),
   h3("4.4.4 Insights"),
   guia("los 9 insights: qué se observa, cómo se encontró y cautelas.", "Insights_PowerBI_TFM_Estres.docx §2 y §3", "3 páginas"),
   h3("4.4.5 Analítica avanzada"),
   guia("modelos y visuales de IA integrados en el informe (parte opcional de la rúbrica).", "Síntesis Entrega 3 §7", "0,5 páginas"),
   h3("4.4.6 Gobierno del dato y retroalimentación"),
-  guia("gobierno del dato (DAMA-DMBOK) y cómo se atendió cada retroalimentación del tutor, incluida la de la Entrega 3.", "Síntesis Entrega 3 §9 y §10; Insights §4; retroalimentación de la Entrega 3 (pendiente)", "1 página"),
+  guia("gobierno del dato (DAMA-DMBOK) y cómo se atendió cada retroalimentación del tutor, incluida la de la Entrega 3.", "Síntesis Entrega 3 §9 y §10; Insights §4; retroalimentación de la Entrega 3 (Retroalimentacion.txt y SEGUIMIENTO.md)", "1 página"),
 ];
 
 // ------------------------------------------------------------------ F, G y H
@@ -236,7 +236,7 @@ const ANEXOS = [
   ["Anexo C. Fichas de los 6 KPIs", "Objetivo2\\KPIs_TFM.docx"],
   ["Anexo D. Resultados completos del modelado", "Objetivo2\\resultados_modelado_completo.csv"],
   ["Anexo E. Diagramas del modelo relacional y de la estrella", "Objetivo1\\Modelo MySQL; Objetivo2\\dwh_estrella_ERD.png"],
-  ["Anexo F. Capturas de las 11 páginas del informe", "Objetivo3\\insights\\capturas"],
+  ["Anexo F. Capturas del informe: las 5 páginas rediseñadas y las 11 de la versión entregada", "Objetivo3\\insights\\capturas_v2 y capturas"],
   ["Anexo G. Reproducibilidad: repositorio, orden de ejecución y guía de Power BI", "Respuesta a la retroalimentación §8; guia_power_bi.md; Repo: README.md"],
   ["Anexo H. Respuestas completas a las retroalimentaciones", "Respuesta_Retroalimentacion_EntregaI_v3; Síntesis Entrega 3 §10"],
 ];

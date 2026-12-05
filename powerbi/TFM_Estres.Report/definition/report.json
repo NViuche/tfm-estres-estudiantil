@@ -97,6 +97,11 @@
           "type": "Image"
         },
         {
+          "name": "fondo_p4_factores.png",
+          "path": "fondo_p4_factores.png",
+          "type": "Image"
+        },
+        {
           "name": "fondo_p8_detalle_dataset.png",
           "path": "fondo_p8_detalle_dataset.png",
           "type": "Image"

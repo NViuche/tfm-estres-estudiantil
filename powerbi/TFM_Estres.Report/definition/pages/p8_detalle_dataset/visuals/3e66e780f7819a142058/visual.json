@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "3e66e780f7819a142058",
   "position": {
     "x": 92,
     "y": 120,
-    "z": 1000,
+    "z": 10,
     "height": 100,
     "width": 1168,
-    "tabOrder": 1000
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "tableEx",
@@ -129,7 +129,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -158,6 +158,9 @@
       ],
       "columnWidth": [
         {
+          "selector": {
+            "metadata": "vw_dim_dataset.dataset"
+          },
           "properties": {
             "value": {
               "expr": {
@@ -166,12 +169,12 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "vw_dim_dataset.dataset"
           }
         },
         {
+          "selector": {
+            "metadata": "vw_dim_dataset.bloque"
+          },
           "properties": {
             "value": {
               "expr": {
@@ -180,12 +183,12 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "vw_dim_dataset.bloque"
           }
         },
         {
+          "selector": {
+            "metadata": "vw_dim_dataset.calidad"
+          },
           "properties": {
             "value": {
               "expr": {
@@ -194,12 +197,12 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "vw_dim_dataset.calidad"
           }
         },
         {
+          "selector": {
+            "metadata": "vw_dim_dataset.uso_modelado"
+          },
           "properties": {
             "value": {
               "expr": {
@@ -208,12 +211,12 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "vw_dim_dataset.uso_modelado"
           }
         },
         {
+          "selector": {
+            "metadata": "vw_fuentes.variable_nativa"
+          },
           "properties": {
             "value": {
               "expr": {
@@ -222,12 +225,12 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "vw_fuentes.variable_nativa"
           }
         },
         {
+          "selector": {
+            "metadata": "vw_fuentes.criterio"
+          },
           "properties": {
             "value": {
               "expr": {
@@ -236,9 +239,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "vw_fuentes.criterio"
           }
         }
       ]

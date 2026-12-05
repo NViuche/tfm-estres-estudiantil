@@ -4,7 +4,7 @@
 |---|---|
 | `Insights_PowerBI_TFM_Estres.docx` | **Entregable de la Entrega 3**: el documento Word con los insights que pide la rúbrica. Contiene: resumen, método de exploración (con la página Explorar del informe), 9 insights (qué muestran, cómo se encontraron, comprobación, implicación y cautela, con capturas del informe), una sección de calidad y gobierno del dato, limitaciones y un anexo para reproducirlos. Enlaza la versión web interactiva del informe (https://claude.ai/artifact/7DuVNnNh38qLgELbcKAG8b) |
 | `generar_insights.js` | Genera el `.docx` con la librería `docx` de Node. Solo hace falta si cambian las cifras o el texto |
-| [`v2/Insights_PowerBI_TFM_Estres_v2.docx`](v2/Insights_PowerBI_TFM_Estres_v2.docx) | **Versión 2** (diciembre de 2026), con el informe rediseñado tras la retroalimentación de la Entrega 3: los mismos 9 insights y las mismas cifras, con las capturas y las rutas de las 4 páginas nuevas (Resumen, Explorador, Señales y Confianza). La versión entregada no se modifica |
+| [`v2/Insights_PowerBI_TFM_Estres_v2.docx`](v2/Insights_PowerBI_TFM_Estres_v2.docx) | **Versión 2** (diciembre de 2026), con el informe rediseñado tras la retroalimentación de la Entrega 3: los mismos 9 insights y las mismas cifras, con las capturas y las rutas de las 5 páginas nuevas (Resumen, Explorador, Señales, Factores y Confianza). Los insights 2, 3 y 6 citan los influenciadores clave de la página Factores. La versión entregada no se modifica |
 | [`v2/generar_insights.js`](v2/generar_insights.js) | Genera la versión 2 |
 
 Los 9 insights:

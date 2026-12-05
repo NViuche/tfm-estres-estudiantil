@@ -57,16 +57,17 @@ El tutor criticó el diseño del informe y pidió centrar el tiro: las pestañas
 
 | Observación del tutor | Cómo se resolvió |
 |---|---|
-| Pestañas en las que hay que hacer scroll | Las 4 páginas miden 1280 × 720 y caben enteras en pantalla |
-| Demasiadas pestañas | De 11 a 4, una por pregunta: **Resumen**, **Explorador**, **Señales** y **Confianza**. El detalle sale a demanda: la ficha del dataset (*Obtener detalles*), el tooltip del dataset y un tooltip nuevo con la definición y el histórico de cada KPI, que sustituye a la página KPIs |
+| Pestañas en las que hay que hacer scroll | Las 5 páginas miden 1280 × 720 y caben enteras en pantalla |
+| Demasiadas pestañas | De 11 a 5, una por pregunta: **Resumen**, **Explorador**, **Señales**, **Factores** y **Confianza**. El detalle sale a demanda: la ficha del dataset (*Obtener detalles*), el tooltip del dataset y un tooltip nuevo con la definición y el histórico de cada KPI, que sustituye a la página KPIs |
 | Demasiados datos | Pocos objetos por página, con títulos que dicen el hallazgo. El Resumen abre con los 6 KPIs y los 4 hallazgos, cada uno con un botón a la página donde se ve |
 | Algo versátil para explorar | El **Explorador**: dos parámetros de campo, «Ver por» (género, edad, estudios, bloque o fuente) y «Medir» (% Alto, % Moderado o registros), cambian la gráfica sin cambiar de página. Debajo, el árbol de descomposición sin «No reportado». Sustituye a Panorama, Demografía y Explorar |
 | El diseño no es el mejor | Diseño nuevo: menú lateral con icono por página, cabecera blanca con los logos y la fuente de los datos, y paneles blancos sobre fondo gris liso. Los paneles van dibujados en la imagen de fondo de cada página (`scripts/generar_imagenes.py`), así que no hay bordes dobles |
 
 - **Qué no cambia:** las cifras.
-- **Qué quedó fuera del informe:** los influenciadores clave, la matriz género × edad, la página DASS-42, el catálogo de fuentes, la tabla de controles y la comparación de algoritmos. Siguen en el DWH, en el notebook 09 y en el historial de git (rama `entrega3/fuentes-dass-modelos`).
+- **Influenciadores clave:** se probaron dentro de Señales, pero allí solo se veían 1 o 2 factores. Tienen página propia, **Factores**, donde se ven 6 sin bajar.
+- **Qué quedó fuera del informe:** la matriz género × edad, la página DASS-42, el catálogo de fuentes, la tabla de controles y la comparación de algoritmos. Siguen en el DWH, en el notebook 09 y en el historial de git (rama `entrega3/fuentes-dass-modelos`).
 - **En cascada:**
-  - prototipo web **v13** con el mismo diseño, publicado en el mismo enlace;
+  - prototipo web **v13** con el mismo diseño, **v14** con la página Factores y **v15** con Factores interactivo (pestañas «Elementos influyentes clave» y «Segmentos principales», como en Power BI), publicados en el mismo enlace;
   - documento de insights **v2**, con las rutas y las capturas de las páginas nuevas ([`figuras/powerbi/v2/`](figuras/powerbi/v2/)); el entregado no se modifica;
   - el PDF del [informe rediseñado](docs/entrega3_objetivo3/informe_powerbi_TFM_Estres_v2.pdf);
   - la guía de defensa, con el apartado del rediseño.

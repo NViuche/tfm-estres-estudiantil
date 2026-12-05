@@ -1,7 +1,7 @@
 """Genera las páginas del informe (formato PBIR: visuals, page.json y pages.json) y ajusta el modelo.
 
-Versión 2 (diciembre de 2026, tras la retroalimentación de la Entrega 3): 4 páginas visibles sin desplazamiento
-(Resumen, Explorador, Señales y Confianza) y 3 ocultas: «Ficha del dataset» (obtención de detalles), «Tooltip del
+Versión 2 (diciembre de 2026, tras la retroalimentación de la Entrega 3): 5 páginas visibles sin desplazamiento
+(Resumen, Explorador, Señales, Factores y Confianza) y 3 ocultas: «Ficha del dataset» (obtención de detalles), «Tooltip del
 dataset» y «Tooltip del KPI». El Explorador usa dos parámetros de campo («Ver por» y «Medir») que el generador crea
 en el modelo. La versión entregada (11 páginas) está en ../../version_entrega3.
 Diseño 3: cada página lleva de fondo una imagen (generar_imagenes.fondo_pagina) con el menú lateral, la cabecera blanca
@@ -394,6 +394,7 @@ KPIS = [("KPI_ESTRES_ALTO", "Estrés Alto (%)"), ("KPI_BRECHA_GENERO", "Brecha M
 # más estrés?, con parámetros de campo), Señales (¿qué lo explica y se puede detectar?) y Confianza (¿podemos
 # fiarnos de los datos?). El detalle va a demanda: ficha del dataset (Obtener detalles) y tooltips.
 RESUMEN, EXPLORADOR, SENALES, CONFIANZA = "p0_inicio", "p1_explorador", "p2_senales", "p3_confianza"
+FACTORES = "p4_factores"           # influenciadores clave (página añadida tras el rediseño)
 DETALLE, TOOLTIP, TOOLTIP_KPI = "p8_detalle_dataset", "p9_tooltip_dataset", "p13_tooltip_kpi"
 TOOLTIP_KPI_TAM = (400, 300)       # ancho y alto del tooltip del KPI (el del dataset sigue en 320 × 240)
 FILTRO_DETALLE = "filtro_detalle_dataset"
@@ -489,7 +490,7 @@ def enlace(imagen_png, pagina=None, atras=False):
 
 def menu(pid, activa):
     """Zonas transparentes con enlace sobre los 4 iconos del menú lateral dibujado en el fondo."""
-    destinos = [RESUMEN, EXPLORADOR, SENALES, CONFIANZA]
+    destinos = [RESUMEN, EXPLORADOR, SENALES, FACTORES, CONFIANZA]
     return [contenedor(_id(pid, "menu", d), 0, 96 + i * 76, 72, 68, 90 + i, enlace("enlace.png", d))
             for i, d in enumerate(destinos) if i != activa]
 
@@ -662,8 +663,8 @@ def pagina_explorador():
     for i, (m, n) in enumerate([("Registros", "Registros"), ("% Estrés Alto", "% estrés Alto"),
                                  ("Fuentes en la selección", "Fuentes")]):
         tarjeta_cifra(ops, v, p, X1 - wc, Y0 + i * 88, wc, 80, n, (med(H, m), n), acento=[TEAL, CORAL, TINTA][i], z=12 + i)
-    yc = panel(ops, x0, 348, X1 - x0, Y1 - 348, "¿Dónde se concentra el estrés Alto?",
-               "Árbol de descomposición: pulsa «+» para desglosar por cualquier campo")
+    # Sin subtítulo (la cabecera ya dice «pulsa «+»»): con 18 px más, la flecha inferior del árbol no se recorta
+    yc = panel(ops, x0, 348, X1 - x0, Y1 - 348, "¿Dónde se concentra el estrés Alto? (árbol de descomposición)")
     v.append(contenedor(_id(p, "arbol"), x0 + 8, yc, X1 - x0 - 16, Y1 - yc - 6, 31,
                         # «Explorar % estrés Alto» deja en blanco las ramas «No reportado», que el árbol no muestra
                         invisible(arbol((med(H, "Explorar % estrés Alto"), "% estrés Alto"),
@@ -717,10 +718,44 @@ def pagina_senales():
     return v
 
 
+def pagina_factores():
+    """Influenciadores clave a toda la altura: con el detalle del factor elegido a la derecha caben 5 o 6 factores
+    sin desplazarse. Recuperados de la versión entregada (estaban en Explorar) y, tras probarlos dentro de Señales,
+    con página propia porque allí solo se veían 1 o 2 factores."""
+    p = "p4"
+    ops = fondo(FACTORES, "Factores: ¿qué eleva la probabilidad de estrés Alto?",
+                "Influenciadores clave (IA de Power BI) sobre los registros de las 9 fuentes incluidas", 3)
+    v = menu(p, 3)
+    wn = 300
+    wi = X1 - X0 - wn - HUECO
+    yc = panel(ops, X0, Y0, wi, Y1 - Y0, "Qué eleva la probabilidad de cada nivel de estrés",
+               "Elige el nivel arriba («Alto» para el estrés Alto). Analiza género, edad, estudios y bloque")
+    # Analiza por registro la columna calculada vw_hechos_estres[nivel_estres], con Bajo / Moderado / Alto y las
+    # 9 fuentes incluidas
+    v.append(contenedor(_id(p, "influ"), X0 + 8, yc, wi - 16, Y1 - yc - 8, 30,
+                        invisible(influenciadores((col(H, "nivel_estres"), "Nivel de estrés"),
+                                                  [(col(G, "nombre"), "Género"), (col(E, "rango"), "Rango de edad"),
+                                                   (col(ED, "nivel"), "Nivel educativo"), (col(DS, "bloque"), "Bloque")])),
+                        filtros=[incluir(H, "nivel_estres", ["Bajo", "Moderado", "Alto"]), INCLUIDOS]))
+    xn = X0 + wi + HUECO
+    tarjeta_cifra(ops, v, p, xn, Y0, wn, 104, "% estrés Alto (referencia)", (med(H, "% Estrés Alto"), "% estrés Alto"),
+                  acento=CORAL, nota="cada factor se compara con el resto", z=40)
+    yc = panel(ops, xn, Y0 + 104 + HUECO, wn, Y1 - Y0 - 104 - HUECO, "Cómo leer esta página")
+    # iconos: información, cursor (pulsar), aviso (efecto de la fuente) y personas (grupos)
+    nota_con_iconos(ops, xn + 16, yc + 6, wn - 32, [
+        ('\ue946', "«1,70x» quiere decir que, con ese valor, el estrés Alto es 1,70 veces más probable que en el resto."),
+        ('\ue8b0', "Pulsa un factor para ver, a la derecha, su gráfica frente a la media."),
+        ('\ue7ba', "«No reportado» en género o edad señala fuentes que no recogen ese dato: es un efecto de la fuente, "
+               "no de las personas."),
+        ('\ue716', "«Segmentos principales» muestra grupos con varios factores a la vez. Es asociación, no causa.")],
+        pt=9, separacion=8)
+    return v
+
+
 def pagina_confianza():
     p = "p3"
-    ops = fondo(CONFIANZA, "Confianza: ¿podemos fiarnos de los datos?", "Reglas de calidad, completitud y fuentes", 3)
-    v = menu(p, 3)
+    ops = fondo(CONFIANZA, "Confianza: ¿podemos fiarnos de los datos?", "Reglas de calidad, completitud y fuentes", 4)
+    v = menu(p, 4)
     w = (X1 - X0 - 5 * HUECO) / 6
     cifras = [((med(CR, "Reglas"), "Reglas"), "Reglas evaluadas", TEAL, None),
               ((med(CR, "% reglas superadas"), "% superadas"), "% superadas", TEAL, None),
@@ -1126,10 +1161,11 @@ ESQUEMA_PAGINA = "https://developer.microsoft.com/json-schemas/fabric/item/repor
 ESQUEMA_PAGINAS = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json"
 # (carpeta, nombre en el menú, función). Las tres últimas están ocultas: el menú no las muestra
 PAGINAS_INFORME = [(RESUMEN, "Resumen", pagina_resumen), (EXPLORADOR, "Explorador", pagina_explorador),
-                   (SENALES, "Señales", pagina_senales), (CONFIANZA, "Confianza", pagina_confianza),
+                   (SENALES, "Señales", pagina_senales), (FACTORES, "Factores", pagina_factores),
+                   (CONFIANZA, "Confianza", pagina_confianza),
                    (DETALLE, "Ficha del dataset", pagina_detalle), (TOOLTIP, "Tooltip del dataset", pagina_tooltip),
                    (TOOLTIP_KPI, "Tooltip del KPI", pagina_tooltip_kpi)]
-VISIBLES = (RESUMEN, EXPLORADOR, SENALES, CONFIANZA)
+VISIBLES = (RESUMEN, EXPLORADOR, SENALES, FACTORES, CONFIANZA)
 
 IMAGENES = os.path.normpath(os.path.join(RAIZ, "imagenes"))
 RECURSOS = os.path.join(RAIZ, "TFM_Estres.Report", "StaticResources", "RegisteredResources")

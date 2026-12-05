@@ -4,10 +4,10 @@
   "position": {
     "x": 332,
     "y": 86,
-    "z": 9000,
+    "z": 30,
     "height": 244,
     "width": 728,
-    "tabOrder": 9000
+    "tabOrder": 30
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -59,12 +59,12 @@
                       "Entity": "vw_hechos_estres"
                     }
                   },
-                  "Property": "Explorar registros"
+                  "Property": "Explorar % estrés Alto"
                 }
               },
-              "queryRef": "vw_hechos_estres.Explorar registros",
-              "nativeQueryRef": "Registros",
-              "displayName": "Registros"
+              "queryRef": "vw_hechos_estres.Explorar % estrés Alto",
+              "nativeQueryRef": "% estrés Alto",
+              "displayName": "% estrés Alto"
             }
           ],
           "fieldParameters": [
@@ -95,7 +95,7 @@
                     "Entity": "vw_hechos_estres"
                   }
                 },
-                "Property": "Explorar registros"
+                "Property": "Explorar % estrés Alto"
               }
             },
             "direction": "Descending"
