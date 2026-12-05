@@ -658,7 +658,7 @@ const parte5 = [
   vi("**Validación:** compara las filas de cada tabla y **7 cifras de control** con MySQL: 7 de 7, y 20 de 20 tablas y vistas con las mismas filas."),
   vi("**Textos corregidos:** en Supabase se añadieron las tildes y «Sí» en lugar de «Yes»; por eso el entregable es la versión de la nube."),
   vi("**Seguridad:** Power BI se conecta con el usuario **tfm_lector**, que solo puede leer; las credenciales están en un fichero .env que nunca se sube al repositorio."),
-  vi("**Siempre activo:** el plan gratuito pausa los proyectos inactivos; una tarea de GitHub Actions consulta la base dos veces por semana."),
+  vi("**Siempre activo:** el plan gratuito pausa los proyectos inactivos; una tarea de GitHub Actions consulta la base cada día (las cuatro vistas públicas, con su recuento)."),
   vi("El .pbix **se abre con los datos incluidos, sin credenciales**; solo hacen falta para pulsar «Actualizar»."),
   h2("5.4 El informe: rediseño tras la retroalimentación"),
   p("La primera versión tenía **11 pestañas**, y cuatro de ellas obligaban a hacer scroll. La tutora la calificó con un **7,5** y señaló tres problemas: pestañas con scroll, demasiados datos y demasiadas pestañas. Pidió «centrar el tiro» o hacer algo versátil que permitiera explorar sin pasar por tantas pestañas. La versión 2 responde a las dos cosas:"),

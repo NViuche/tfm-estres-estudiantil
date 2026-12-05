@@ -1,12 +1,14 @@
-# Mantiene activo el proyecto de Supabase (el plan gratuito lo pausa tras unos 7 días sin actividad).
-# Una vez por semana lee una fila de una vista pública de solo lectura (supabase/sql/04_api_lectura_publica.sql)
-# con la clave pública anon. No escribe nada. También se puede lanzar a mano desde la pestaña Actions.
+# Mantiene activo el proyecto de Supabase (el plan gratuito lo pausa tras unos 7 días con poca actividad).
+# Cada día lee las cuatro vistas públicas de solo lectura (supabase/sql/04_api_lectura_publica.sql) con la clave
+# pública anon y pide el recuento de filas de cada una, para que haya consultas reales a la base de datos.
+# No escribe nada. GitHub puede retrasar las ejecuciones programadas varias horas: con una ejecución diaria nunca pasan
+# más de un par de días sin actividad. También se puede lanzar a mano desde la pestaña Actions.
 # Secretos del repositorio: SUPABASE_URL y SUPABASE_ANON_KEY.
 name: Supabase activo
 
 on:
   schedule:
-    - cron: "17 6 * * 1,4"   # lunes y jueves, 06:17 UTC
+    - cron: "17 6 * * *"   # todos los días, 06:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -16,17 +18,22 @@ jobs:
   consulta:
     runs-on: ubuntu-latest
     steps:
-      - name: Leer una fila de tfm_datasets
+      - name: Leer las cuatro vistas públicas con su recuento
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          estado=$(curl -s -o respuesta.json -w "%{http_code}" \
-            "$SUPABASE_URL/rest/v1/tfm_datasets?select=codigo&limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY")
-          echo "Respuesta HTTP: $estado"
-          cat respuesta.json; echo
-          if [ "$estado" != "200" ]; then
-            echo "::error::Supabase no respondió 200: puede estar pausado. Restáuralo desde el panel (Restore project)."
+          fallos=0
+          for vista in tfm_datasets tfm_kpis tfm_modelos tfm_calidad; do
+            estado=$(curl -s -o respuesta.json -D cabeceras.txt -w "%{http_code}" \
+              "$SUPABASE_URL/rest/v1/$vista?select=*" \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Prefer: count=exact")
+            filas=$(grep -i "^content-range" cabeceras.txt | sed 's/.*\///' | tr -d '\r')
+            echo "$vista: HTTP $estado, $filas filas"
+            if [ "$estado" != "200" ]; then fallos=$((fallos + 1)); fi
+          done
+          if [ "$fallos" -gt 0 ]; then
+            echo "::error::Supabase no respondió 200 en $fallos vistas: puede estar pausado. Restáuralo desde el panel (Restore project)."
             exit 1
           fi
