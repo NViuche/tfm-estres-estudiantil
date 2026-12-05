@@ -1,5 +1,5 @@
 // Borrador de la memoria: capítulo 5 (conclusiones), bibliografía y anexos.
-module.exports = ({ p, h1, h2, h3, ind, pend, vi, num, tabla, figura, cita }) => {
+module.exports = ({ p, h1, h2, h3, ind, pend, vi, num, tabla, figura, cita, F, T }) => {
   // Datos de los anexos: anexos_datos.json (diccionario, 49 reglas y resultados del modelado), generado desde los
   // ficheros del proyecto con Python
   const D = require("./anexos_datos.json");
@@ -79,12 +79,12 @@ module.exports = ({ p, h1, h2, h3, ind, pend, vi, num, tabla, figura, cita }) =>
     p("El diccionario de datos (Objetivo1\\Diccionario de datos.xlsx) tiene 13 hojas: este índice y una hoja por fichero con cada columna, su tipo, nulos, valores únicos, mínimo, máximo, media, valores más frecuentes, significado y la regla de calidad que la vigila. La tabla reproduce el índice, con las cifras de los ficheros de origen antes de cualquier limpieza."),
     ...tabla("Índice del diccionario de datos.", ["Hoja", "Dataset (fuente)", "Filas", "Columnas", "Nulos", "Dupl.", "Descripción"],
       D.dicc.map((r) => [r[0], r[2], miles(r[3]), miles(r[4]), miles(r[5]), miles(r[6]), r[7]]),
-      [1500, 1800, 800, 800, 800, 600, 2770], { origen: "diccionario de datos del proyecto (Entrega 1)." }),
+      [1500, 1800, 800, 800, 800, 600, 2770], { origen: "diccionario de datos del proyecto (Entrega 1).", id: "anexo_dicc" }),
     anexo("Anexo B. Catálogo de las 49 reglas de calidad"),
     p("Las 49 reglas se ejecutan en el notebook 05 y su resultado se carga en la tabla dwh_calidad_reglas del datawarehouse. La tabla las reproduce tal como las genera el notebook. Resultado: 39 reglas OK, 10 avisos y ningún error. Sobre la regla de la nota media de MH Survey, véase la limitación de la regla B1.3 (apartado 4.1.3)."),
     ...tabla("Resultado de las 49 reglas de calidad.", ["Dataset", "Regla", "Evaluados", "Incumplen", "%", "Estado", "Acción"],
       D.reglas.map((r) => [r[0], r[1], miles(Number(r[2])), miles(Number(r[3])), dec(r[4], 1), r[5], r[6]]),
-      [1400, 2400, 900, 900, 600, 800, 2070], { origen: "notebook 05 (reglas de calidad), resultado_reglas_calidad.csv." }),
+      [1400, 2400, 900, 900, 600, 800, 2070], { origen: "notebook 05 (reglas de calidad), resultado_reglas_calidad.csv.", id: "anexo_reglas" }),
     anexo("Anexo C. Fichas de los 6 KPIs"),
     p("Los KPIs se calculan en el notebook 08 y se guardan en dwh_kpi_resultados, relacionada con dwh_kpi_catalogo, que contiene su definición. Cada ejecución del ETL inserta una fila nueva por KPI con su fecha, de modo que el valor nunca se sobrescribe. Los valores son los de la última ejecución."),
     ...tabla("Fichas de los 6 KPIs.", ["KPI", "Definición", "Fórmula", "Fuente de cálculo", "Valor"], [
@@ -94,20 +94,18 @@ module.exports = ({ p, h1, h2, h3, ind, pend, vi, num, tabla, figura, cita }) =>
       ["4. Tasa de búsqueda de tratamiento", "Porcentaje de estudiantes que han buscado tratamiento, con desglose por antecedentes familiares", "Con tratamiento / total de estudiantes × 100", "dwh_brecha_tratamiento", "49,41 %"],
       ["5. Poder discriminante LIWC", "Cociente entre la densidad media de palabras de ansiedad en los textos con estrés y en los textos sin estrés (Dreaddit)", "LIWC ansiedad (estrés) / LIWC ansiedad (sin estrés)", "b3_dreaddit_post", "2,58"],
       ["6. Cobertura demográfica", "Porcentaje de registros con género y edad informados a la vez", "Registros con género y edad / total × 100", "dwh_hechos_estres_unificado", "17,01 %"],
-    ], [1700, 2700, 2200, 1500, 970], { primeraNegrita: true, origen: "documento de KPIs de la Entrega 2 y tabla dwh_kpi_resultados." }),
+    ], [1700, 2700, 2200, 1500, 970], { primeraNegrita: true, origen: "documento de KPIs de la Entrega 2 y tabla dwh_kpi_resultados.", id: "anexo_kpis" }),
     p("**Interpretación.** El KPI 1 es la línea base para comparar segmentos. El KPI 2 cuantifica la brecha de género en ansiedad y orienta una atención diferenciada. El KPI 3 es el indicador de alerta temprana, pero se lee con cautela porque Depression Student tiene una alerta de validez (apartado 4.3.4). El KPI 4 mide el acceso real a la ayuda: 35,1 % sin antecedentes familiares frente a 72,4 % con ellos. El KPI 5 justifica la detección de estrés en el texto. El KPI 6 es un indicador de calidad que advierte del alcance de los filtros demográficos."),
     anexo("Anexo D. Resultados completos del modelado"),
     p("Mejor modelo de cada fuente, con su protocolo de evaluación, el número de registros, la exactitud, el F1, el AUC, la brecha entre entrenamiento y prueba y la exactitud del baseline. Son los resultados guardados en dwh_modelo_resultados, que muestra el informe de Power BI. La comparación de los tres algoritmos en todas las fuentes está en el notebook 09."),
     ...tabla("Resultados del mejor modelo por fuente.", ["Fuente", "Modelo", "Protocolo", "n", "Exactitud", "F1", "AUC", "Brecha", "Baseline"],
       D.modelos.map((m) => [NOMBRE[m[0]] || m[0], m[1].replace("Regresion Logistica", "Regresión Logística").replace("Hibrido", "Híbrido").replace(" + RegLog", ""),
         m[2].replace("Train/Test original", "Partición original"), miles(m[3]), dec(m[4]), dec(m[5]), dec(m[6]), dec(m[7]), dec(m[8])]),
-      [1500, 1600, 1200, 800, 800, 700, 700, 800, 970], { origen: "notebook 09 (modelado), resultados_modelado_resumen.csv." }),
+      [1500, 1600, 1200, 800, 800, 700, 700, 800, 970], { origen: "notebook 09 (modelado), resultados_modelado_resumen.csv.", id: "anexo_modelos" }),
     anexo("Anexo E. Diagramas del modelo relacional y del datawarehouse"),
-    ...figura("figuras/diagramas/corregidos/modelo_datos_ERD.png", 600, "Modelo relacional v2 (20 tablas) tras la retroalimentación de la Entrega 1."),
+    ...figura("figuras/diagramas/corregidos/modelo_datos_ERD.png", 600, "Modelo relacional v2 (20 tablas) tras la retroalimentación de la Entrega 1.", undefined, "modelo_v2"),
     anexo("Anexo F. Capturas del informe"),
-    p("Capturas de las cinco páginas del informe rediseñado, en su versión en la nube (Supabase). Las 11 páginas de la versión entregada en la Entrega 3 se conservan en el repositorio (figuras/powerbi)."),
-    ...figura("figuras/powerbi/v2/p2_senales.png", 600, "Página Señales."),
-    ...figura("figuras/powerbi/v2/p3_confianza.png", 600, "Página Confianza."),
+    p("Las capturas de las cinco páginas del informe rediseñado, en su versión en la nube (Supabase), están en el capítulo 4: Resumen (" + F("resumen") + "), Explorador (" + F("explorador") + "), Señales (" + F("senales") + "), Factores (" + F("factores") + ") y Confianza (" + F("confianza") + "). El PDF completo del informe y las 11 páginas de la versión entregada en la Entrega 3 se conservan en el repositorio (docs/entrega3_objetivo3 y figuras/powerbi)."),
     anexo("Anexo G. Reproducibilidad"),
     p("Todo el proyecto está versionado en el repositorio público https://github.com/NViuche/tfm-estres-estudiantil, con ramas por entrega y una rama principal protegida. No se suben datos ni credenciales: los ficheros de origen se descargan de sus fuentes y las credenciales van en un fichero .env local. El orden de ejecución es:"),
     num("`01_eda_bloque1_factores_internos` a `04_eda_bloque4_validacion_psicologica`: análisis exploratorio por bloque; `05_reglas_calidad_dato`: las 49 reglas.", "reproducir"),
