@@ -2,18 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
     "p0_inicio",
-    "p1_panorama",
-    "p2_demografia",
-    "p3_lenguaje",
-    "p4_validacion",
-    "p5_modelos",
-    "p6_kpis",
-    "p7_explorar",
-    "p10_calidad",
-    "p11_fuentes",
-    "p12_dass",
+    "p1_explorador",
+    "p2_senales",
+    "p3_confianza",
     "p8_detalle_dataset",
-    "p9_tooltip_dataset"
+    "p9_tooltip_dataset",
+    "p13_tooltip_kpi"
   ],
   "activePageName": "p0_inicio"
 }

@@ -81,6 +81,21 @@ table vw_hechos_estres
 		displayFolder: 6 Calidad del dato
 		lineageTag: db99c5e5-50cf-504a-82fd-74b7f4265e9b
 
+	measure 'Explorar % estrés Alto' = VAR nr = SELECTEDVALUE ( vw_dim_genero[nombre] ) = "No reportado" || SELECTEDVALUE ( vw_dim_rango_edad[rango] ) = "No reportado" || SELECTEDVALUE ( vw_dim_nivel_educativo[nivel] ) = "No reportado" RETURN IF ( nr, BLANK (), [% Estrés Alto] )
+		formatString: 0.0%
+		displayFolder: Explorador
+		lineageTag: 134d8011-fc34-5c9e-ae51-e1ba78559782
+
+	measure 'Explorar % estrés Moderado' = VAR nr = SELECTEDVALUE ( vw_dim_genero[nombre] ) = "No reportado" || SELECTEDVALUE ( vw_dim_rango_edad[rango] ) = "No reportado" || SELECTEDVALUE ( vw_dim_nivel_educativo[nivel] ) = "No reportado" RETURN IF ( nr, BLANK (), [% Estrés Moderado] )
+		formatString: 0.0%
+		displayFolder: Explorador
+		lineageTag: e70b9c94-6494-5813-89d9-fe288e7358c7
+
+	measure 'Explorar registros' = VAR nr = SELECTEDVALUE ( vw_dim_genero[nombre] ) = "No reportado" || SELECTEDVALUE ( vw_dim_rango_edad[rango] ) = "No reportado" || SELECTEDVALUE ( vw_dim_nivel_educativo[nivel] ) = "No reportado" RETURN IF ( nr, BLANK (), [Registros] )
+		formatString: #,0
+		displayFolder: Explorador
+		lineageTag: a48703a9-1461-5928-896b-d3d5629fe777
+
 	column id_registro
 		dataType: double
 		isHidden

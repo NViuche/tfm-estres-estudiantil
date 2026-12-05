@@ -1,0 +1,51 @@
+table 'Ver por'
+	lineageTag: 38f0432d-3321-5b08-999c-7836c99bcf70
+
+	column 'Ver por'
+		lineageTag: 1884085f-e803-5819-9ac1-ed6e948d4c80
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Ver por Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Ver por Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ver por Campos'
+		isHidden
+		lineageTag: 0d79905c-1fd6-519f-8f05-74296c305fa7
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Ver por Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ver por Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 3e9c1314-8eca-5991-b9b0-ec8adf085a33
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ver por' = calculated
+		mode: import
+		source =
+				{
+				    ("Género", NAMEOF ( 'vw_dim_genero'[nombre] ), 0),
+				    ("Rango de edad", NAMEOF ( 'vw_dim_rango_edad'[rango] ), 1),
+				    ("Nivel educativo", NAMEOF ( 'vw_dim_nivel_educativo'[nivel] ), 2),
+				    ("Bloque", NAMEOF ( 'vw_dim_dataset'[bloque] ), 3),
+				    ("Fuente", NAMEOF ( 'vw_dim_dataset'[dataset] ), 4)
+				}
+
+	annotation PBI_Id = c5f05f58ef2856aaad60296f244af48b
+

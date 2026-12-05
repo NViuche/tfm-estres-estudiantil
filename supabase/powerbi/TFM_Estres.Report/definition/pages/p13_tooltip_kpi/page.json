@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p13_tooltip_kpi",
+  "displayName": "Tooltip del KPI",
+  "displayOption": "FitToPage",
+  "height": 300,
+  "width": 400,
+  "pageBinding": {
+    "name": "tooltip_kpi",
+    "type": "Tooltip",
+    "parameters": []
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

@@ -1,15 +1,18 @@
 """Genera las páginas del informe (formato PBIR: visuals, page.json y pages.json) y ajusta el modelo.
 
-8 páginas visibles (Inicio, 1 Panorama … 6 KPIs, 7 Explorar) y 2 ocultas: «Detalle del dataset» (drill-through)
-y «Tooltip del dataset» (tooltip de página). Registra en report.json las imágenes de ../powerbi/imagenes
-(generadas por generar_imagenes.py): iconos de los bloques y fondo de Inicio.
+Versión 2 (diciembre de 2026, tras la retroalimentación de la Entrega 3): 4 páginas visibles sin desplazamiento
+(Resumen, Explorador, Señales y Confianza) y 3 ocultas: «Ficha del dataset» (obtención de detalles), «Tooltip del
+dataset» y «Tooltip del KPI». El Explorador usa dos parámetros de campo («Ver por» y «Medir») que el generador crea
+en el modelo. La versión entregada (11 páginas) está en ../../version_entrega3.
+Diseño 3: cada página lleva de fondo una imagen (generar_imagenes.fondo_pagina) con el menú lateral, la cabecera blanca
+y los paneles con sus títulos; los objetos visuales van encima, transparentes.
 
 Uso (con Power BI Desktop CERRADO):
     python generar_paginas_pbir.py
 
-Reescribe la carpeta visuals/ de cada página de TFM_Estres.Report y, en el modelo,
-fija el orden de rango de edad / niveles y desactiva la suma automática de las
-métricas de los modelos. Después se abre TFM_Estres.pbip y se revisa en Desktop.
+Reescribe las páginas de TFM_Estres.Report (borra las que ya no existen) y, en el modelo, fija el orden de las
+categorías, las tablas de calidad del dato, las medidas y los parámetros del Explorador. Después se abre
+TFM_Estres.pbip en Desktop, se revisa y se guarda como .pbix en Entrega/.
 """
 import hashlib
 import json
@@ -385,442 +388,504 @@ KPIS = [("KPI_ESTRES_ALTO", "Estrés Alto (%)"), ("KPI_BRECHA_GENERO", "Brecha M
         ("KPI_RIESGO_CRITICO", "Riesgo crítico (%)"), ("KPI_TASA_TRATAMIENTO", "Tratamiento (%)"),
         ("KPI_DISCRIMINANTE_LIWC", "Ratio LIWC"), ("KPI_COBERTURA_DEMO", "Cobertura (%)")]
 
-
-def pagina0():
-    p = "p0"
-    # Título corto: con 8 botones el menú empieza en x = 400
-    # Subtítulo corto: no llega bajo los logos, que ya identifican a UNIE e INESDI
-    v = cabecera(p, "Estrés estudiantil", "TFM · Business Analytics e IA")
-    # Logos en blanco sobre la banda, centrados en su alto (generar_imagenes.py los crea desde recursos/logos).
-    # Caben entre el título (~200 px) y el menú (x = 370); el subtítulo corto no llega hasta ellos
-    hay = lambda f: os.path.exists(os.path.join(RAIZ, "imagenes", f))
-    if hay("logo_inesdi_blanco.png") and hay("logo_unie_blanco.png"):
-        # Con el menú en x = 370, los logos terminan en 364 (UNIE algo más pequeño, misma proporción)
-        v.append(contenedor(_id(p, "logo"), 196, 26, 102, 17, 2, imagen("logo_inesdi_blanco.png")))
-        v.append(contenedor(_id(p, "logo_sep"), 304, 16, 3, 36, 2, imagen("separador_blanco.png")))
-        v.append(contenedor(_id(p, "logo_unie"), 312, 19, 52, 29, 2, imagen("logo_unie_blanco.png")))
-    elif hay("logo_inesdi_blanco.png"):
-        v.append(contenedor(_id(p, "logo"), 216, 12, 150, 25, 2, imagen("logo_inesdi_blanco.png")))
-    v.append(contenedor(_id(p, "intro"), M, 84, 600, 212, 10, texto([
-        ("Qué analiza este informe", 13, True),
-        ("12 datasets públicos organizados en 4 bloques analíticos. Cada fuente se estudia por separado y se "
-         "compara con las demás mediante un nivel de estrés común (Bajo / Moderado / Alto) y dimensiones "
-         "conformes de género, edad y nivel educativo.", 10, False),
-        ("319.318 registros en las 9 fuentes con señal real; los 3 datasets sintéticos quedan fuera de las medidas.",
-         10, False),
-        ("Navega con el menú superior. Las tarjetas de la derecha son los 6 KPIs guardados en el DWH "
-         "(última ejecución).", 10, False)])))
-    w = (632 - 2 * 12) / 3
-    for i, (codigo, nombre) in enumerate(KPIS):
-        x, y = 648 + (i % 3) * (w + 12), 84 + (i // 3) * 112
-        v.append(contenedor(_id(p, "kpi", codigo), x, y, w, 100, 20 + i,
-                            tarjetas([(med(KPI, "Valor KPI (última ejecución)"), nombre)]),
-                            filtros=[incluir(KPIC, "codigo", [codigo])]))
-    bloques = [
-        ("1 · Factores internos", "Academic Stress, Student Anxiety (GAD-7), Student Mental Health Survey. "
-         "Student Habits es sintético.", "Panorama y Demografía", "icono_factores_internos.png"),
-        ("2 · Hábitos digitales", "Social Media and Mental Health. Social Media vs Sleep y Mental Health "
-         "Lifestyle son sintéticos.", "Panorama y Demografía", "icono_habitos_digitales.png"),
-        ("3 · Percepción emocional", "Dreaddit (train y test), texto de Reddit con NLP; Depression Student.",
-         "Lenguaje", "icono_percepcion_emocional.png"),
-        ("4 · Validación psicológica", "DASS-42 y Mental Health Dataset (búsqueda de tratamiento).",
-         "Validación", "icono_validacion_psicologica.png")]
-    wb = (ANCHO - 2 * M - 3 * 12) / 4
-    for i, (titulo, fuentes, pagina, icono) in enumerate(bloques):
-        x = M + i * (wb + 12)
-        # Icono arriba y texto debajo: así el icono nunca tapa el título del bloque
-        v.append(contenedor(_id(p, "bloque", titulo), x, 312, wb, 200, 30 + i, texto([
-            (" ", 26, False), (titulo, 12, True), (fuentes, 10, False), ("Página principal: " + pagina, 10, True)])))
-        v.append(contenedor(_id(p, "icono", titulo), x + 10, 318, 44, 44, 35 + i, imagen(icono)))
-    v.append(contenedor(_id(p, "nota"), M, 528, ANCHO - 2 * M, 138, 40, texto([
-        ("Cómo leer el informe", 12, True),
-        ("Cada fuente define «Alto» con su propio criterio nativo, mapeado a un constructo común (GAD-7 y DASS con "
-         "baremos clínicos): compara tendencias, no niveles absolutos entre fuentes.", 10, False),
-        ("Los segmentadores de Panorama, Demografía y Explorar están sincronizados: la selección se mantiene al cambiar "
-         "de página. Explorar desglosa el estrés Alto con un árbol de descomposición y los influenciadores clave. Clic "
-         "derecho sobre un dataset → Obtener detalles abre su ficha; al pasar el ratón por las barras de Panorama se ve "
-         "su resumen. Solo el 17 % de los registros informa a la vez género y edad.", 10, False),
-        ("Advertencias: Depression Student (AUC ≈ 1, posible etiqueta generada por fórmula) y Academic Stress "
-         "(n = 140) se leen con cautela.", 10, False)])))
-    return v
-
-
-def pagina6():
-    p = "p6"
-    # La nota de reproducibilidad va en el subtítulo de la banda: así las barras ganan alto y no se desplazan
-    # Subtítulo corto: el navegador tapa todo lo que pase de ~380 px
-    v = cabecera(p, "KPIs y niveles de estrés", "3 ejecuciones con valores idénticos: cálculo reproducible")
-    w_h = 560                         # nombre del KPI (~210 px) + 3 ejecuciones de 100 px
-    w_c = ANCHO - 2 * M - 16 - w_h    # 672 px
-    alto = 298                        # 6 filas de 2 líneas en el catálogo sin barra vertical
-    v.append(contenedor(_id(p, "historico"), M, 84, w_h, alto, 20,
-                        matriz((col(KPIC, "nombre"), "KPI"), (col(KPI, "fecha_ejecucion"), "Ejecución"),
-                               [(med(KPI, "Valor KPI (última ejecución)"), "Valor")],
-                               totales=False, ancho_valor=100),
-                        titulo="Histórico de los KPIs por ejecución"))
-    v.append(contenedor(_id(p, "catalogo"), M + w_h + 16, 84, w_c, alto, 21,
-                        tabla([(col(KPIC, "nombre"), "KPI"), (col(KPIC, "unidad"), "Unidad"),
-                               (col(KPIC, "descripcion"), "Definición")],
-                              anchos=[(col(KPIC, "nombre"), 168), (col(KPIC, "unidad"), 64),
-                                      (col(KPIC, "descripcion"), 395)]),
-                        titulo="Catálogo de KPIs"))
-    v.append(contenedor(_id(p, "niveles"), M, 84 + alto + 12, ANCHO - 2 * M, 704 - (84 + alto + 12), 30,
-                        barras100(col(DS, "dataset"), "Dataset", (med(H, "Registros"), "Registros"),
-                                  (col(NE, "nivel"), "Nivel de estrés"),
-                                  {"Bajo": "#2A9D8F", "Moderado": "#E9C46A", "Alto": "#E76F51"}),
-                        filtros=[incluir(NE, "nivel", ["Bajo", "Moderado", "Alto"])],
-                        titulo="Distribución del nivel de estrés por dataset (% de registros)"))
-    return v
-
-
-EXPLORAR, DETALLE, TOOLTIP = "p7_explorar", "p8_detalle_dataset", "p9_tooltip_dataset"
-CALIDAD, FUENTES, DASS_P = "p10_calidad", "p11_fuentes", "p12_dass"
-ALTO_EXPLORAR = 1000
-ALTO_CALIDAD = 1450
-ALTO_MODELOS = 1230    # página 5 con la comparación de algoritmos
-ALTO_FUENTES = 990
+# ================================================================ VERSIÓN 2 (rediseño tras la Entrega 3)
+# El tutor pidió menos pestañas, nada de scroll y menos datos por página. El informe pasa de 11 páginas a 4,
+# todas de 1280 × 720 sin desplazamiento, una por pregunta: Resumen (¿qué encontramos?), Explorador (¿quién tiene
+# más estrés?, con parámetros de campo), Señales (¿qué lo explica y se puede detectar?) y Confianza (¿podemos
+# fiarnos de los datos?). El detalle va a demanda: ficha del dataset (Obtener detalles) y tooltips.
+RESUMEN, EXPLORADOR, SENALES, CONFIANZA = "p0_inicio", "p1_explorador", "p2_senales", "p3_confianza"
+DETALLE, TOOLTIP, TOOLTIP_KPI = "p8_detalle_dataset", "p9_tooltip_dataset", "p13_tooltip_kpi"
+TOOLTIP_KPI_TAM = (400, 300)       # ancho y alto del tooltip del KPI (el del dataset sigue en 320 × 240)
 FILTRO_DETALLE = "filtro_detalle_dataset"
 NIVELES = incluir(NE, "nivel", ["Bajo", "Moderado", "Alto"])
 INCLUIDOS = incluir(DS, "uso_modelado", ["incluido"])
+MEJORES = [incluir(MOD, "es_mejor_modelo", [1], tipo="num")]
+FU = "vw_fuentes"
+VP, MD = "Ver por", "Medir"        # parámetros de campo del Explorador (tablas calculadas del modelo)
+BLANCO = "#FFFFFF"
+X_NAV = 744                        # 4 botones de 130 px a la derecha de la banda
 
 
-def pagina7():
-    """Explorar: árbol de descomposición e influenciadores clave (visuales de IA de Power BI).
-    El árbol ocupa todo el ancho: en 1248 px caben la raíz y los 5 campos de desglose (cada nivel mide ~137 px)."""
-    p = "p7"
-    v = cabecera(p, "Explorar el estrés Alto", "Árbol: «+» para desglosar · Influenciadores: elige «Alto»")
-    v += segmentadores(p)
-    # Página más alta (1000 px, «Ajustar al ancho»): el árbol y los influenciadores se ven completos con desplazamiento vertical
-    v.append(contenedor(_id(p, "arbol"), M, 164, ANCHO - 2 * M, 400, 30,
-                        arbol((med(H, "% Estrés Alto"), "% estrés Alto"),
-                              [(col(DS, "bloque"), "Bloque"), (col(DS, "dataset"), "Dataset"), (col(G, "nombre"), "Género"),
-                               (col(E, "rango"), "Rango de edad"), (col(ED, "nivel"), "Nivel educativo")]),
-                        titulo="Árbol de descomposición: % de estrés Alto"))
-    v.append(contenedor(_id(p, "influ"), M, 576, ANCHO - 2 * M, 410, 31,
-                        influenciadores((col(H, "nivel_estres"), "Nivel de estrés"),
-                                        [(col(G, "nombre"), "Género"), (col(E, "rango"), "Rango de edad"),
-                                         (col(ED, "nivel"), "Nivel educativo"), (col(DS, "bloque"), "Bloque")]),
-                        filtros=[incluir(H, "nivel_estres", ["Bajo", "Moderado", "Alto"]), INCLUIDOS],
-                        titulo="Influenciadores clave del nivel de estrés"))
+def cabecera(pid, titulo, subtitulo):
+    # Banda de 68 px con el título a la izquierda (hasta ~720 px) y el menú de 4 páginas a la derecha
+    return [
+        contenedor(_id(pid, "titulo"), 0, 0, ANCHO, 68, 0,
+                   banda(texto([(titulo, 16, True), (subtitulo, 9, False)], color="#FFFFFF"), BANDA)),
+        contenedor(_id(pid, "nav"), X_NAV, 11, ANCHO - X_NAV - M, 46, 1, banda(navegador())),
+    ]
+
+
+def navegador():
+    # Solo las 4 páginas visibles: el detalle y los tooltips no salen en el menú
+    return {"visualType": "pageNavigator",
+            "objects": {"pages": [{"properties": {"showHiddenPages": lit("false"), "showTooltipPages": lit("false")}}],
+                        "text": [{"selector": {"id": estado}, "properties": {"fontSize": lit("11D")}}
+                                 for estado in ("default", "hover", "selected")]}}
+
+
+def blanco(visual):
+    """Fondo blanco sin borde: los objetos destacan sobre el fondo suave de la página."""
+    return banda(visual, BLANCO)
+
+
+def boton_ir(imagen_boton, pagina):
+    """Imagen de botón (generar_imagenes.py) que lleva a otra página del informe. El botón nativo
+    (actionButton) no aplicaba el relleno ni el texto generados y salía como un recuadro vacío."""
+    v = imagen(imagen_boton)
+    v["visualContainerObjects"]["visualLink"] = [{"properties": {
+        "show": lit("true"), "type": txt("PageNavigation"), "navigationSection": txt(pagina)}}]
     return v
 
 
-def pagina8():
-    """Detalle del dataset: página de obtención de detalles (drill-through) sobre vw_dim_dataset[dataset]."""
+# ---------------------------------------------------------------- diseño 3: menú lateral, cabecera blanca y paneles
+# El fondo de cada página (generar_imagenes.fondo_pagina) lleva el menú lateral, la cabecera, los paneles blancos y
+# los textos fijos (títulos, etiquetas de las cifras, hallazgos y notas). Aquí se define dónde va cada panel y se
+# colocan encima los objetos visuales, transparentes y sin título.
+X0, Y0, X1, Y1 = 92, 80, ANCHO - 20, ALTO - 20   # zona de contenido: a la izquierda el menú, arriba la cabecera
+HUECO = 12
+TINTA, GRIS_T, TEXTO_T = "#264653", "#6B7C85", "#3D4F57"
+TEAL, CORAL, ARENA, VERDE = "#2A9D8F", "#E76F51", "#E9C46A", "#8AB17D"
+FONDOS = {}                                      # carpeta -> (archivo, título, subtítulo, menú activo, ops)
+
+
+def fondo(pagina, titulo, subtitulo, activa):
+    """Registra el fondo de una página y devuelve su lista de operaciones de dibujo."""
+    ops = []
+    FONDOS[pagina] = ("fondo_" + pagina + ".png", titulo, subtitulo, activa, ops)
+    return ops
+
+
+def panel(ops, x, y, w, h, titulo=None, subtitulo=None):
+    """Panel blanco con título y subtítulo opcionales. Devuelve la «y» donde empieza el contenido."""
+    ops.append({"op": "panel", "x": x, "y": y, "w": w, "h": h})
+    yc = y + 10
+    if titulo:
+        ops.append({"op": "texto", "x": x + 16, "y": y + 10, "texto": titulo, "pt": 11, "estilo": "negrita"})
+        yc = y + 34
+    if subtitulo:
+        ops.append({"op": "texto", "x": x + 16, "y": y + 31, "texto": subtitulo, "pt": 8.5, "color": GRIS_T})
+        yc = y + 52
+    return yc
+
+
+def invisible(visual, titulo_auto=False):
+    """Sin fondo, borde ni sombra (el panel ya está en la imagen) y, salvo que se pida, sin título."""
+    banda(visual)
+    if not titulo_auto:
+        visual["visualContainerObjects"]["title"] = [{"properties": {"show": lit("false")}}]
+    return visual
+
+
+def enlace(imagen_png, pagina=None, atras=False):
+    """Imagen con enlace: a una página (PageNavigation) o a la anterior (Back)."""
+    v = imagen(imagen_png)
+    props = {"show": lit("true"), "type": txt("Back" if atras else "PageNavigation")}
+    if not atras:
+        props["navigationSection"] = txt(pagina)
+    v["visualContainerObjects"]["visualLink"] = [{"properties": props}]
+    v["visualContainerObjects"]["title"] = [{"properties": {"show": lit("false")}}]
+    return v
+
+
+def menu(pid, activa):
+    """Zonas transparentes con enlace sobre los 4 iconos del menú lateral dibujado en el fondo."""
+    destinos = [RESUMEN, EXPLORADOR, SENALES, CONFIANZA]
+    return [contenedor(_id(pid, "menu", d), 0, 96 + i * 76, 72, 68, 90 + i, enlace("enlace.png", d))
+            for i, d in enumerate(destinos) if i != activa]
+
+
+def cifra(medida, pt=22, color_valor=TINTA):
+    """Tarjeta clásica con solo el valor (la etiqueta está dibujada en el fondo), centrada y sin abreviar."""
+    return invisible({"visualType": "card",
+                      "query": {"queryState": {"Values": {"projections": [proy(*medida)]}}},
+                      "objects": {"labels": [{"properties": {"fontSize": lit(f"{pt}D"), "color": color(color_valor),
+                                                             "labelDisplayUnits": lit("1D")}}],
+                                  "categoryLabels": [{"properties": {"show": lit("false")}}]}})
+
+
+def tarjeta_cifra(ops, v, pid, x, y, w, h, etiqueta, medida, acento=None, nota=None, z=20, tooltip=None,
+                  filtros=None, color_valor=TINTA):
+    """Panel con etiqueta arriba, valor en el centro y nota opcional abajo; barra de color a la izquierda."""
+    panel(ops, x, y, w, h)
+    if acento:
+        ops.append({"op": "barra", "x": x, "y": y + 14, "w": 4, "h": h - 28, "color": acento})
+    ops.append({"op": "texto", "x": x + w / 2, "y": y + 9, "texto": etiqueta, "pt": 9, "estilo": "semi",
+                "color": GRIS_T, "anchor": "ma"})
+    if nota:
+        ops.append({"op": "texto", "x": x + w / 2, "y": y + h - 21, "texto": nota, "pt": 8, "color": GRIS_T, "anchor": "ma"})
+    visual = cifra(medida, color_valor=color_valor)
+    if tooltip:
+        con_tooltip(visual, tooltip)
+    v.append(contenedor(_id(pid, "cifra", etiqueta), x + 8, y + 26, w - 16, h - (52 if nota else 34), z, visual,
+                        filtros=filtros))
+
+
+def segmentador_parametro(tabla, valor_inicial):
+    """Segmentador de un parámetro de campo: lista de una sola opción, con una opción elegida al abrir."""
+    filtro = {"Version": 2, "From": [{"Name": "p", "Entity": tabla, "Type": 0}],
+              "Where": [{"Condition": {"In": {
+                  "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "p"}}, "Property": tabla}}],
+                  "Values": [[{"Literal": {"Value": f"'{valor_inicial}'"}}]]}}}]}
+    return {"visualType": "slicer",
+            "query": {"queryState": {"Values": {"projections": [proy(col(tabla, tabla), tabla)]}}},
+            "objects": {"data": [{"properties": {"mode": txt("Basic")}}],
+                        # sin encabezado: el título del panel ya dice «Ver por» o «Medir»
+                        "header": [{"properties": {"show": lit("false")}}],
+                        # letra de 10 pt: con la del tema, las 5 opciones de «Ver por» pedían scroll
+                        "items": [{"properties": {"textSize": lit("10D")}}],
+                        "selection": [{"properties": {"singleSelect": lit("true"), "strictSingleSelect": lit("true")}}],
+                        "general": [{"properties": {"filter": {"filter": filtro}}}]}}
+
+
+def barras_parametro():
+    """Barras cuyo eje («Ver por») y cuyo valor («Medir») los elige el usuario con los parámetros de campo."""
+    def rol(tabla, activo):
+        p = proy(col(tabla, tabla))
+        if activo:
+            p["active"] = True
+        return {"projections": [p], "fieldParameters": [{"parameterExpr": col(tabla, tabla), "index": 0, "length": 1}]}
+    v = {"visualType": "clusteredBarChart",
+         "query": {"queryState": {"Category": rol(VP, True), "Y": rol(MD, False)}},
+         # sin eje de valores: cada barra lleva su etiqueta, con el número completo (140, no «0 mil»)
+         "objects": {"labels": [{"properties": {"show": lit("true"), "labelDisplayUnits": lit("1D")}}],
+                     "valueAxis": [{"properties": {"show": lit("false"), "showAxisTitle": lit("false")}}]}}
+    eje_largo(v["objects"], 35)
+    return v
+
+
+KPIS = [("KPI_ESTRES_ALTO", "Estrés Alto (%)", CORAL, "de los registros"),
+        ("KPI_BRECHA_GENERO", "Brecha M − H (pts)", ARENA, "ansiedad DASS-42, 18-25"),
+        ("KPI_RIESGO_CRITICO", "Riesgo crítico (%)", CORAL, "ideación + depresión"),
+        ("KPI_TASA_TRATAMIENTO", "Tratamiento (%)", TEAL, "busca tratamiento"),
+        ("KPI_DISCRIMINANTE_LIWC", "Ratio LIWC", TINTA, "ansiedad: con / sin estrés"),
+        ("KPI_COBERTURA_DEMO", "Cobertura (%)", VERDE, "con datos demográficos")]
+
+HALLAZGOS = [
+    ("1", "Las mujeres y los menores de 18 concentran más estrés Alto",
+     "39,1 % en mujeres frente a 32,0 % en hombres (5 de 6 fuentes). 48,3 % en menores de 18 frente a 18,0 % en mayores de 50.",
+     "boton_explorar.png", EXPLORADOR, CORAL),
+    ("2", "Buscar ayuda depende de los antecedentes familiares, no del estrés",
+     "≈ 72 % busca tratamiento con antecedentes frente a ≈ 35 % sin ellos, igual en los tres niveles de estrés.",
+     "boton_senales.png", SENALES, TEAL),
+    ("3", "El lenguaje delata el estrés y los modelos lo detectan",
+     "2,58 veces más vocabulario de ansiedad en los textos con estrés. AUC de 0,73 a 0,84: señal real pero moderada.",
+     "boton_senales.png", SENALES, TINTA),
+    ("4", "Datos fiables, con límites conocidos",
+     "49 reglas de calidad y 0 errores; 3 datasets sintéticos excluidos. La edad solo consta en el 20,7 % de los registros.",
+     "boton_calidad.png", CONFIANZA, VERDE),
+]
+
+
+def limpio(visual):
+    """Sin títulos de eje ni eje de valores (las barras llevan su etiqueta y el panel ya dice qué se mide)."""
+    o = visual.setdefault("objects", {})
+    cat = o.setdefault("categoryAxis", [{"properties": {}}])
+    cat[0]["properties"]["showAxisTitle"] = lit("false")
+    o["valueAxis"] = [{"properties": {"show": lit("false"), "showAxisTitle": lit("false")}}]
+    return visual
+
+
+def nota_con_iconos(ops, x, y, ancho, filas, pt=9.5, separacion=10):
+    """Lista de frases con un icono teal delante (paneles «Cómo leer»); la dibuja generar_imagenes.py."""
+    ops.append({"op": "lista", "x": x, "y": y, "ancho": ancho, "filas": filas, "color": TEAL, "pt": pt,
+                "separacion": separacion})
+
+
+def pagina_resumen():
+    p = "p0"
+    ops = fondo(RESUMEN, "Estrés estudiantil: qué encontramos", "Resumen del TFM · Business Analytics e IA", 0)
+    v = menu(p, 0)
+    # Fila 1: los 6 KPIs del DWH (al pasar el ratón, su definición y su histórico de ejecuciones)
+    w = (X1 - X0 - 5 * HUECO) / 6
+    for i, (codigo, nombre, acento, nota) in enumerate(KPIS):
+        tarjeta_cifra(ops, v, p, X0 + i * (w + HUECO), Y0, w, 92, nombre,
+                      (med(KPI, "Valor KPI (última ejecución)"), nombre), acento=acento, nota=nota, z=20 + i,
+                      tooltip=TOOLTIP_KPI, filtros=[incluir(KPIC, "codigo", [codigo])])
+    # Fila 2: los 4 hallazgos (texto en el fondo), cada uno con un botón a la página donde se ve
+    wh = (X1 - X0 - 3 * HUECO) / 4
+    for i, (n, titulo, dato, boton, destino, acento) in enumerate(HALLAZGOS):
+        x = X0 + i * (wh + HUECO)
+        panel(ops, x, 188, wh, 188)
+        ops.append({"op": "circulo", "x": x + 28, "y": 214, "r": 12, "color": acento, "texto": n})
+        ops.append({"op": "texto", "x": x + 48, "y": 207, "texto": "HALLAZGO", "pt": 7.5, "estilo": "semi", "color": GRIS_T})
+        ops.append({"op": "parrafos", "x": x + 16, "y": 232, "ancho": wh - 32,
+                    "parrafos": [(titulo, 10.5, "negrita", TINTA, 4), (dato, 8.5, "normal", TEXTO_T, 0)]})
+        v.append(contenedor(_id(p, "ir", n), x + 16, 340, 120, 28, 40 + i, boton_ir(boton, destino)))
+    # Fila 3: el nivel de estrés por bloque y cómo leer el informe
+    wg = 760
+    yc = panel(ops, X0, 392, wg, Y1 - 392, "Nivel de estrés en cada bloque", "% de registros de las 9 fuentes reales")
+    v.append(contenedor(_id(p, "niveles"), X0 + 8, yc, wg - 16, Y1 - yc - 8, 50,
+                        invisible(barras100(col(DS, "bloque"), "Bloque", (med(H, "Registros"), "Registros"),
+                                            (col(NE, "nivel"), "Nivel de estrés"),
+                                            {"Bajo": "#2A9D8F", "Moderado": "#E9C46A", "Alto": "#E76F51"})),
+                        filtros=[NIVELES]))
+    xl = X0 + wg + HUECO
+    yc = panel(ops, xl, 392, X1 - xl, Y1 - 392, "Cómo leer este informe")
+    nota_con_iconos(ops, xl + 16, yc + 6, X1 - xl - 32, [
+        ("", "319.318 registros de 9 fuentes públicas reales, en 4 bloques. Los 3 datasets sintéticos no cuentan."),
+        ("", "Cada fuente define «Alto» a su manera y la mayor aporta el 81,8 % de los registros: compara tendencias, "
+                   "no niveles entre fuentes."),
+        ("", "Pasa el ratón por un KPI para ver qué mide y su histórico."),
+        ("", "Clic derecho en un dataset → Obtener detalles abre su ficha.")])
+    return v
+
+
+def pagina_explorador():
+    p = "p1"
+    ops = fondo(EXPLORADOR, "Explorador: ¿quién tiene más estrés?",
+                "Elige «Ver por» y «Medir»; en el árbol, pulsa «+» para desglosar. «No reportado» no se muestra", 1)
+    v = menu(p, 1)
+    # Columna izquierda: los dos parámetros de campo y los 4 filtros de la página
+    wi = 220
+    yc = panel(ops, X0, Y0, wi, 184, "Ver por")
+    v.append(contenedor(_id(p, "verpor"), X0 + 8, yc, wi - 16, Y0 + 184 - yc - 6, 10,
+                        invisible(segmentador_parametro(VP, "Género"))))
+    yc = panel(ops, X0, 276, wi, 124, "Medir")
+    v.append(contenedor(_id(p, "medir"), X0 + 8, yc, wi - 16, 400 - yc - 6, 11,
+                        invisible(segmentador_parametro(MD, "% estrés Alto"))))
+    yc = panel(ops, X0, 412, wi, Y1 - 412, "Filtros", "Afectan a toda la página")
+    campos = [(col(DS, "bloque"), "Bloque"), (col(G, "nombre"), "Género"),
+              (col(E, "rango"), "Rango de edad"), (col(ED, "nivel"), "Nivel educativo")]
+    for i, (c, n) in enumerate(campos):
+        seg = segmentador(c, n)
+        # encabezado a 10 pt: con el del tema (más grande) se montaba sobre el desplegable
+        seg["objects"]["header"] = [{"properties": {"textSize": lit("10D")}}]
+        v.append(contenedor(_id(p, "seg", n), X0 + 8, yc + i * 58, wi - 16, 56, 15 + i, invisible(seg)))
+    # Zona principal: la gráfica que cambia con los parámetros (con su título automático, que dice qué se ve),
+    # las 3 cifras de la selección y, debajo, el árbol de descomposición
+    x0 = X0 + wi + HUECO
+    wc = 180
+    wb = X1 - x0 - wc - HUECO
+    panel(ops, x0, Y0, wb, 256)
+    v.append(contenedor(_id(p, "principal"), x0 + 8, Y0 + 6, wb - 16, 244, 30,
+                        con_tooltip(invisible(barras_parametro(), titulo_auto=True), TOOLTIP)))
+    for i, (m, n) in enumerate([("Registros", "Registros"), ("% Estrés Alto", "% estrés Alto"),
+                                 ("Fuentes en la selección", "Fuentes")]):
+        tarjeta_cifra(ops, v, p, X1 - wc, Y0 + i * 88, wc, 80, n, (med(H, m), n), acento=[TEAL, CORAL, TINTA][i], z=12 + i)
+    yc = panel(ops, x0, 348, X1 - x0, Y1 - 348, "¿Dónde se concentra el estrés Alto?",
+               "Árbol de descomposición: pulsa «+» para desglosar por cualquier campo")
+    v.append(contenedor(_id(p, "arbol"), x0 + 8, yc, X1 - x0 - 16, Y1 - yc - 6, 31,
+                        # «Explorar % estrés Alto» deja en blanco las ramas «No reportado», que el árbol no muestra
+                        invisible(arbol((med(H, "Explorar % estrés Alto"), "% estrés Alto"),
+                                        [(col(DS, "bloque"), "Bloque"), (col(DS, "dataset"), "Dataset"),
+                                         (col(G, "nombre"), "Género"), (col(E, "rango"), "Rango de edad"),
+                                         (col(ED, "nivel"), "Nivel educativo")]))))
+    return v
+
+
+def pagina_senales():
+    p = "p2"
+    ops = fondo(SENALES, "Señales: qué explica el estrés y cómo se detecta",
+                "Lenguaje, búsqueda de ayuda y modelos predictivos", 2)
+    v = menu(p, 2)
+    w = (X1 - X0 - HUECO) / 2
+    xd = X0 + w + HUECO
+    ALTO_SUP = 330
+    yc = panel(ops, X0, Y0, w, ALTO_SUP, "El lenguaje delata el estrés",
+               "Vocabulario de ansiedad (LIWC) en los 10 foros: textos con estrés frente a sin estrés")
+    v.append(contenedor(_id(p, "liwc"), X0 + 8, yc, w - 16, Y0 + ALTO_SUP - yc - 6, 30,
+                        invisible(limpio(barras(col(SUB, "nombre"), "Subreddit",
+                                                [(med(NLP, "LIWC ansiedad (estrés Alto)"), "Con estrés"),
+                                                 (med(NLP, "LIWC ansiedad (estrés Bajo)"), "Sin estrés")])))))
+    yc = panel(ops, xd, Y0, w, ALTO_SUP, "Buscar ayuda depende de los antecedentes, no del estrés",
+               "% que busca tratamiento por nivel de estrés y antecedentes familiares")
+    v.append(contenedor(_id(p, "trat"), xd + 8, yc, w - 16, Y0 + ALTO_SUP - yc - 6, 31,
+                        invisible(limpio(barras(col(NE, "nivel"), "Nivel de estrés",
+                                                [(med(TRAT, "% Búsqueda de tratamiento"), "% busca tratamiento")],
+                                                serie=(col(TRAT, "antecedentes_familiares"), "Antecedentes familiares"),
+                                                tipo="clusteredColumnChart", orden=col(NE, "nivel")))),
+                        filtros=[NIVELES]))
+    y2 = Y0 + ALTO_SUP + HUECO
+    yc = panel(ops, X0, y2, w, Y1 - y2, "Los modelos detectan el estrés",
+               "AUC del mejor modelo por fuente (0,5 = azar; 1 = perfecto)")
+    v.append(contenedor(_id(p, "auc"), X0 + 8, yc, w - 16, Y1 - yc - 6, 32,
+                        con_tooltip(invisible(limpio(barras(col(MOD, "dataset"), "Dataset", [(med(MOD, "AUC medio"), "AUC")],
+                                                            largo=55))), TOOLTIP),
+                        filtros=MEJORES))
+    wk = (w - 2 * HUECO) / 3
+    for i, (m, n, acento) in enumerate([((med(NLP, "Ratio discriminante LIWC"), "Ratio LIWC ansiedad"), "Ratio LIWC ansiedad", TINTA),
+                                         ((med(TRAT, "% Búsqueda de tratamiento"), "% busca tratamiento"), "% busca tratamiento", TEAL),
+                                         ((med(MOD, "AUC medio sin alertas"), "AUC medio"), "AUC medio (sin alertas)", CORAL)]):
+        tarjeta_cifra(ops, v, p, xd + i * (wk + HUECO), y2, wk, 92, n, m, acento=acento, z=33 + i)
+    yc = panel(ops, xd, y2 + 104, w, Y1 - y2 - 104, "Lectura y cautelas")
+    nota_con_iconos(ops, xd + 16, yc + 4, w - 32, [
+        ("", "Con estrés se usan más palabras de ansiedad y un tono más negativo, en todos los foros."),
+        ("", "Más estrés no lleva a pedir más ayuda: la brecha la marcan los antecedentes familiares."),
+        ("", "Basta un modelo simple: la Regresión Logística queda a menos de 0,015 de AUC del mejor."),
+        ("", "Alertas: Depression Student (AUC ≈ 1, posible etiqueta por fórmula) y Academic Stress (n = 140).")],
+        pt=9, separacion=7)
+    return v
+
+
+def pagina_confianza():
+    p = "p3"
+    ops = fondo(CONFIANZA, "Confianza: ¿podemos fiarnos de los datos?", "Reglas de calidad, completitud y fuentes", 3)
+    v = menu(p, 3)
+    w = (X1 - X0 - 5 * HUECO) / 6
+    cifras = [((med(CR, "Reglas"), "Reglas"), "Reglas evaluadas", TEAL, None),
+              ((med(CR, "% reglas superadas"), "% superadas"), "% superadas", TEAL, None),
+              ((med(CR, "Reglas con aviso"), "Con aviso"), "Con aviso", ARENA, "#C9A227"),
+              ((med(CR, "Reglas con error"), "Con error"), "Con error", CORAL, None),
+              ((med(FU, "Datasets incluidos"), "Datasets incluidos"), "Datasets incluidos", TINTA, None),
+              ((med(FU, "Datasets sintéticos"), "Sintéticos excluidos"), "Sintéticos excluidos", VERDE, None)]
+    for i, (m, n, acento, color_valor) in enumerate(cifras):
+        tarjeta_cifra(ops, v, p, X0 + i * (w + HUECO), Y0, w, 92, n, m, acento=acento, z=20 + i,
+                      color_valor=color_valor or TINTA)
+    wd = 400
+    yc = panel(ops, X0, 188, wd, Y1 - 188, "Reglas por dimensión de calidad", "Ningún error: los avisos tienen tratamiento")
+    v.append(contenedor(_id(p, "dimension"), X0 + 8, yc, wd - 16, Y1 - yc - 6, 30,
+                        invisible(limpio(barras_apiladas(col(CR, "dimension"), "Dimensión", (med(CR, "Reglas"), "Reglas"),
+                                                         (col(CR, "estado"), "Estado"), COLORES_ESTADO)))))
+    x1, w1 = X0 + wd + HUECO, X1 - X0 - wd - HUECO
+    yc = panel(ops, x1, 188, w1, 372, "Completitud por dataset",
+               "% de registros con cada dato · pasa el ratón por un dataset para ver su resumen")
+    v.append(contenedor(_id(p, "completitud"), x1 + 8, yc, w1 - 16, 560 - yc - 6, 31,
+                        con_tooltip(invisible(tabla([(col(DS, "dataset"), "Dataset"), (med(H, "Registros (12 fuentes)"), "Registros"),
+                                                     (med(H, "% género informado"), "Género"), (med(H, "% edad informada"), "Edad"),
+                                                     (med(H, "% nivel educativo informado"), "Estudios"),
+                                                     (med(H, "% nivel de estrés asignado"), "Nivel de estrés")], totales=True,
+                                                    anchos=[(col(DS, "dataset"), 230), (med(H, "Registros (12 fuentes)"), 95),
+                                                            (med(H, "% género informado"), 85), (med(H, "% edad informada"), 85),
+                                                            (med(H, "% nivel educativo informado"), 85),
+                                                            (med(H, "% nivel de estrés asignado"), 110)])), TOOLTIP)))
+    yc = panel(ops, x1, 572, w1, Y1 - 572, "Cómo leer esta página")
+    ops.append({"op": "parrafos", "x": x1 + 16, "y": yc + 2, "ancho": w1 - 32, "parrafos": [
+        ("Los 10 avisos son incidencias conocidas con su tratamiento (nulos recodificados, registros excluidos). La "
+         "limitación real es la completitud: la edad solo consta en el 20,7 % de los registros.", 9, "normal", TEXTO_T, 4),
+        ("Clic derecho en un dataset → Obtener detalles: su ficha, cómo mide el estrés y su mejor modelo.",
+         9, "normal", TEXTO_T, 0)]})
+    return v
+
+
+def pagina_detalle():
+    """Ficha del dataset: página de obtención de detalles (drill-through) sobre vw_dim_dataset[dataset]."""
     p = "p8"
-    v = cabecera(p, "Detalle del dataset", "Ficha del dataset · «Volver» regresa a la página anterior")
-    v.append(contenedor(_id(p, "volver"), M, 80, 120, 34, 5, boton_volver()))
-    v.append(contenedor(_id(p, "ficha"), M, 124, 560, 112, 10,
-                        tabla([(col(DS, "dataset"), "Dataset"), (col(DS, "bloque"), "Bloque"),
-                               (col(DS, "calidad"), "Calidad"), (col(DS, "uso_modelado"), "Modelado")],
-                              anchos=[(col(DS, "dataset"), 220), (col(DS, "bloque"), 150),
-                                      (col(DS, "calidad"), 75), (col(DS, "uso_modelado"), 75)]),
-                        titulo="Ficha"))
-    v.append(contenedor(_id(p, "kpis"), M + 576, 80, ANCHO - 2 * M - 576, 156, 11, tarjetas([
+    ops = fondo(DETALLE, "Ficha del dataset", "Clic derecho en un dataset → Obtener detalles. «Volver» regresa a la página anterior", None)
+    v = menu(p, None)
+    ws = X1 - X0
+    v.append(contenedor(_id(p, "volver"), X0, Y0, 120, 30, 5, enlace("boton_volver.png", atras=True)))
+    v.append(contenedor(_id(p, "ficha"), X0, 120, ws, 100, 10, blanco(
+        tabla([(col(DS, "dataset"), "Dataset"), (col(DS, "bloque"), "Bloque"), (col(DS, "calidad"), "Calidad"),
+               (col(DS, "uso_modelado"), "Modelado"), (col(FU, "variable_nativa"), "Cómo mide el estrés"),
+               (col(FU, "criterio"), "Criterio Bajo / Moderado / Alto")],
+              anchos=[(col(DS, "dataset"), 190), (col(DS, "bloque"), 140), (col(DS, "calidad"), 75),
+                      (col(DS, "uso_modelado"), 80), (col(FU, "variable_nativa"), 250), (col(FU, "criterio"), 390)]))))
+    v.append(contenedor(_id(p, "kpis"), X0, 232, ws, 88, 11, blanco(tarjetas([
         (med(H, "Registros"), "Registros"), (med(H, "% Estrés Alto"), "% estrés Alto"),
-        (med(H, "% Estrés Moderado"), "% Moderado"), (med(H, "Cobertura demográfica"), "Cobertura")])))
-    w = (ANCHO - 2 * M - 2 * 12) / 3
-    v.append(contenedor(_id(p, "anillo"), M, 248, w, 220, 20,
-                        anillo(col(NE, "nivel"), "Nivel de estrés", (med(H, "Registros"), "Registros")),
+        (med(H, "% Estrés Moderado"), "% Moderado"), (med(H, "Cobertura demográfica"), "Cobertura")]))))
+    w = (ws - 2 * HUECO) / 3
+    v.append(contenedor(_id(p, "anillo"), X0, 332, w, 176, 20,
+                        blanco(anillo(col(NE, "nivel"), "Nivel de estrés", (med(H, "Registros"), "Registros"))),
                         filtros=[NIVELES], titulo="Distribución por nivel de estrés"))
     for i, (c, n, t) in enumerate([(col(G, "nombre"), "Género", G), (col(E, "rango"), "Rango de edad", E)]):
         prop = c["Column"]["Property"]
-        v.append(contenedor(_id(p, "barra", n), M + (i + 1) * (w + 12), 248, w, 220, 21 + i,
-                            barras(c, n, [(med(H, "% Estrés Alto"), "% estrés Alto")], tipo="clusteredColumnChart", orden=c),
+        v.append(contenedor(_id(p, "barra", n), X0 + (i + 1) * (w + HUECO), 332, w, 176, 21 + i,
+                            blanco(barras(c, n, [(med(H, "% Estrés Alto"), "% estrés Alto")], tipo="clusteredColumnChart", orden=c)),
                             filtros=[excluir(t, prop, ["No reportado"])], titulo=f"% de estrés Alto por {n.lower()}"))
-    v.append(contenedor(_id(p, "educ"), M, 480, w, 224, 24,
-                        barras(col(ED, "nivel"), "Nivel educativo", [(med(H, "% Estrés Alto"), "% estrés Alto")],
-                               tipo="clusteredColumnChart", orden=col(ED, "nivel")),
-                        filtros=[excluir(ED, "nivel", ["No reportado"])], titulo="% de estrés Alto por nivel educativo"))
-    v.append(contenedor(_id(p, "modelo"), M + w + 12, 480, ANCHO - 2 * M - w - 12, 224, 25,
-                        tabla([(col(MOD, "modelo"), "Modelo"), (col(MOD, "protocolo"), "Protocolo"),
-                               (col(MOD, "n_registros"), "n"), (col(MOD, "auc"), "AUC"), (col(MOD, "f1"), "F1"),
-                               (col(MOD, "accuracy"), "Accuracy"), (col(MOD, "alerta"), "Alerta")],
-                              anchos=[(col(MOD, "modelo"), 200), (col(MOD, "protocolo"), 110), (col(MOD, "n_registros"), 60),
-                                      (col(MOD, "auc"), 50), (col(MOD, "f1"), 50), (col(MOD, "accuracy"), 65),
-                                      (col(MOD, "alerta"), 250)]),
-                        filtros=[incluir(MOD, "es_mejor_modelo", [1], tipo="num")],
-                        titulo="Mejor modelo del dataset (Objetivo 2)"))
+    v.append(contenedor(_id(p, "modelo"), X0, 520, ws, Y1 - 520, 25, blanco(
+        tabla([(col(MOD, "modelo"), "Mejor modelo"), (col(MOD, "protocolo"), "Protocolo"),
+               (col(MOD, "n_registros"), "n"), (col(MOD, "auc"), "AUC"), (col(MOD, "f1"), "F1"),
+               (col(MOD, "accuracy"), "Accuracy"), (col(MOD, "alerta"), "Alerta")],
+              anchos=[(col(MOD, "modelo"), 250), (col(MOD, "protocolo"), 120), (col(MOD, "n_registros"), 70),
+                      (col(MOD, "auc"), 60), (col(MOD, "f1"), 60), (col(MOD, "accuracy"), 75),
+                      (col(MOD, "alerta"), 470)])),
+                        filtros=MEJORES, titulo="Mejor modelo del dataset (Objetivo 2)"))
+    # Como en las páginas visibles: el panel blanco va dibujado en el fondo y el objeto visual, transparente encima
+    for c in v:
+        if c["visual"]["visualType"] != "image":
+            pos = c["position"]
+            panel(ops, pos["x"], pos["y"], pos["width"], pos["height"])
+            banda(c["visual"])
     return v
 
 
-def pagina9():
-    """Tooltip del dataset (320 × 240): aparece al pasar el ratón por las barras de dataset y bloque."""
+def generar_fondos():
+    """Dibuja los fondos de las páginas definidas (hay que llamar antes a las funciones de página)."""
+    import importlib.util
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "generar_imagenes.py")
+    spec = importlib.util.spec_from_file_location("generar_imagenes", ruta)
+    gi = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gi)
+    for archivo, titulo, subtitulo, activa, ops in FONDOS.values():
+        gi.fondo_pagina(archivo, titulo, subtitulo, activa, ops)
+    print(f"  fondos dibujados: {len(FONDOS)}")
+
+
+def pagina_tooltip():
+    """Tooltip del dataset (320 × 240): aparece al pasar el ratón por un dataset."""
     p = "p9"
-    v = [contenedor(_id(p, "kpis"), 6, 6, 308, 72, 1, tarjetas([
-             (med(H, "Registros"), "Registros"), (med(H, "% Estrés Alto"), "% estrés Alto")], tam=16)),
-         contenedor(_id(p, "anillo"), 6, 84, 308, 150, 2,
-                    anillo(col(NE, "nivel"), "Nivel", (med(H, "Registros"), "Registros")), filtros=[NIVELES],
-                    titulo="Nivel de estrés")]
-    return v
+    return [contenedor(_id(p, "kpis"), 6, 6, 308, 72, 1, tarjetas([
+                (med(H, "Registros"), "Registros"), (med(H, "% Estrés Alto"), "% estrés Alto")], tam=16)),
+            contenedor(_id(p, "anillo"), 6, 84, 308, 150, 2,
+                       anillo(col(NE, "nivel"), "Nivel", (med(H, "Registros"), "Registros")), filtros=[NIVELES],
+                       titulo="Nivel de estrés")]
 
 
-def pagina10():
-    """Calidad del dato: reglas del notebook 05, completitud por dataset y registro de controles (gobierno del dato).
-    Página alta (1450 px, «Ajustar al ancho»): las tablas se ven completas, sin barra de desplazamiento propia."""
-    p = "p10"
-    v = cabecera(p, "Calidad del dato", "49 reglas de calidad y 17 controles de validación")
-    v.append(contenedor(_id(p, "kpis"), M, 72, ANCHO - 2 * M, 100, 20, tarjetas([
-        (med(CR, "Reglas"), "Reglas evaluadas"), (med(CR, "% reglas superadas"), "% reglas superadas"),
-        (med(CR, "Reglas con aviso"), "Reglas con aviso"), (med(CR, "Reglas con error"), "Reglas con error"),
-        (med(CC, "Controles superados"), "Controles superados"), (med(CC, "Controles con aviso"), "Controles con aviso")],
-        colores=[(med(CR, "Reglas con aviso"), "#C9A227"), (med(CC, "Controles con aviso"), "#C9A227")])))
-    w_dim = 420
-    v.append(contenedor(_id(p, "dimension"), M, 184, w_dim, 350, 30,
-                        barras_apiladas(col(CR, "dimension"), "Dimensión", (med(CR, "Reglas"), "Reglas"),
-                                        (col(CR, "estado"), "Estado"), COLORES_ESTADO),
-                        titulo="Reglas por dimensión de calidad"))
-    v.append(contenedor(_id(p, "completitud"), M + w_dim + 16, 184, ANCHO - 2 * M - w_dim - 16, 350, 31,
-                        tabla([(col(DS, "dataset"), "Dataset"), (med(H, "Registros (12 fuentes)"), "Registros"),
-                               (med(H, "% género informado"), "Género"), (med(H, "% edad informada"), "Edad"),
-                               (med(H, "% nivel educativo informado"), "Nivel educativo"),
-                               (med(H, "% nivel de estrés asignado"), "Nivel de estrés")], totales=True,
-                              anchos=[(col(DS, "dataset"), 250), (med(H, "Registros (12 fuentes)"), 90),
-                                      (med(H, "% género informado"), 95), (med(H, "% edad informada"), 95),
-                                      (med(H, "% nivel educativo informado"), 115),
-                                      (med(H, "% nivel de estrés asignado"), 115)]),
-                        titulo="Completitud por dataset (% de registros con el campo informado)"))
-    v.append(contenedor(_id(p, "avisos"), M, 546, ANCHO - 2 * M, 400, 40,
-                        tabla([(col(DS, "dataset"), "Dataset"), (col(CR, "regla"), "Regla"),
-                               (col(CR, "dimension"), "Dimensión"), (col(CR, "incumplen"), "Incumplen"),
-                               (col(CR, "pct_incumplen"), "% incumplen"), (col(CR, "accion"), "Tratamiento")],
-                              anchos=[(col(DS, "dataset"), 190), (col(CR, "regla"), 360), (col(CR, "dimension"), 100),
-                                      (col(CR, "incumplen"), 80), (col(CR, "pct_incumplen"), 85),
-                                      (col(CR, "accion"), 400)]),
-                        filtros=[incluir(CR, "estado", ["AVISO", "ERROR"])],
-                        titulo="Reglas con aviso y su tratamiento (ninguna bloquea la carga)"))
-    v.append(contenedor(_id(p, "controles"), M, 958, ANCHO - 2 * M, 480, 41,
-                        tabla([(col(CC, "fase"), "Fase"), (col(CC, "control"), "Control"),
-                               (col(CC, "resultado"), "Resultado"), (col(CC, "estado"), "Estado"),
-                               (col(CC, "origen"), "Origen")],
-                              anchos=[(col(CC, "fase"), 90), (col(CC, "control"), 220), (col(CC, "resultado"), 600),
-                                      (col(CC, "estado"), 70), (col(CC, "origen"), 200)]),
-                        titulo="Registro de controles de validación: carga, ETL, migración, seguridad e informe"))
-    return v
+def pagina_tooltip_kpi():
+    """Tooltip de los KPIs (TOOLTIP_KPI_TAM): qué mide el KPI y su histórico de ejecuciones (sustituye a la página «6 KPIs»).
+    A 320 × 240 la definición y el histórico (3 ejecuciones) salían recortados, con barra de desplazamiento."""
+    p = "p13"
+    w = TOOLTIP_KPI_TAM[0] - 12
+    return [contenedor(_id(p, "def"), 6, 6, w, 112, 1,
+                       tabla([(col(KPIC, "descripcion"), "Qué mide")], anchos=[(col(KPIC, "descripcion"), w - 24)])),
+            contenedor(_id(p, "hist"), 6, 126, w, TOOLTIP_KPI_TAM[1] - 132, 2,
+                       tabla([(col(KPI, "fecha_ejecucion"), "Ejecución"), (med(KPI, "Valor KPI (última ejecución)"), "Valor")],
+                             anchos=[(col(KPI, "fecha_ejecucion"), 220), (med(KPI, "Valor KPI (última ejecución)"), w - 244)]),
+                       titulo="Histórico de ejecuciones")]
 
 
-FU = "vw_fuentes"
+# ---------------------------------------------------------------- modelo: parámetros de campo del Explorador
+_NO_REPORTADO = ('VAR nr = SELECTEDVALUE ( vw_dim_genero[nombre] ) = "No reportado" || SELECTEDVALUE ( vw_dim_rango_edad[rango] ) = "No reportado" '
+                 '|| SELECTEDVALUE ( vw_dim_nivel_educativo[nivel] ) = "No reportado" RETURN IF ( nr, BLANK (), {m} )')
+MEDIDAS_EXPLORADOR = [
+    ("Explorar % estrés Alto", _NO_REPORTADO.format(m="[% Estrés Alto]"), "0.0%"),
+    ("Explorar % estrés Moderado", _NO_REPORTADO.format(m="[% Estrés Moderado]"), "0.0%"),
+    ("Explorar registros", _NO_REPORTADO.format(m="[Registros]"), "#,0"),
+]
+PARAMETROS = {
+    VP: [("Género", "NAMEOF ( 'vw_dim_genero'[nombre] )"), ("Rango de edad", "NAMEOF ( 'vw_dim_rango_edad'[rango] )"),
+         ("Nivel educativo", "NAMEOF ( 'vw_dim_nivel_educativo'[nivel] )"), ("Bloque", "NAMEOF ( 'vw_dim_dataset'[bloque] )"),
+         ("Fuente", "NAMEOF ( 'vw_dim_dataset'[dataset] )")],
+    MD: [("% estrés Alto", "NAMEOF ( 'vw_hechos_estres'[Explorar % estrés Alto] )"),
+         ("% estrés Moderado", "NAMEOF ( 'vw_hechos_estres'[Explorar % estrés Moderado] )"),
+         ("Registros", "NAMEOF ( 'vw_hechos_estres'[Explorar registros] )")],
+}
 
 
-def pagina11():
-    """Fuentes: catálogo de los 12 datasets y criterio con el que cada variable nativa se lleva a Bajo / Moderado / Alto.
-    Página alta (990 px, «Ajustar al ancho»): las dos tablas se ven completas."""
-    p = "p11"
-    v = cabecera(p, "Fuentes de datos", "12 datasets públicos y cómo se mide el estrés en cada uno")
-    v.append(contenedor(_id(p, "kpis"), M, 72, ANCHO - 2 * M, 100, 20, tarjetas([
-        (med(FU, "Datasets"), "Datasets"), (med(FU, "Datasets incluidos"), "Incluidos en las medidas"),
-        (med(FU, "Datasets sintéticos"), "Sintéticos (excluidos)"), (med(H, "Registros (12 fuentes)"), "Registros cargados"),
-        (med(FU, "Columnas originales"), "Columnas originales")])))
-    v.append(contenedor(_id(p, "catalogo"), M, 184, ANCHO - 2 * M, 452, 30,
-                        tabla([(col(DS, "dataset"), "Dataset"), (col(DS, "bloque"), "Bloque"), (col(FU, "fuente"), "Fuente"),
-                               (col(DS, "n_filas"), "Filas"), (col(FU, "n_columnas"), "Columnas"),
-                               (col(DS, "calidad"), "Calidad"), (col(DS, "uso_modelado"), "Modelado")],
-                              anchos=[(col(DS, "dataset"), 240), (col(DS, "bloque"), 160), (col(FU, "fuente"), 430),
-                                      (col(DS, "n_filas"), 80), (col(FU, "n_columnas"), 80), (col(DS, "calidad"), 95),
-                                      (col(DS, "uso_modelado"), 95)]),
-                        titulo="Catálogo de datasets (clic derecho → Obtener detalles abre la ficha)"))
-    v.append(contenedor(_id(p, "mapeo"), M, 648, ANCHO - 2 * M, 326, 31,
-                        tabla([(col(DS, "dataset"), "Dataset"), (col(FU, "variable_nativa"), "Variable de estrés de la fuente"),
-                               (col(FU, "criterio"), "Criterio Bajo / Moderado / Alto")],
-                              anchos=[(col(DS, "dataset"), 260), (col(FU, "variable_nativa"), 270), (col(FU, "criterio"), 690)]),
-                        titulo="Cómo se lleva cada fuente al nivel de estrés común (por eso se comparan tendencias, no niveles)"))
-    return v
+def tabla_parametro(nombre, filas):
+    """Parámetro de campo en TMDL: tabla calculada con (etiqueta, NAMEOF(campo), orden), como la crea Power BI Desktop."""
+    import uuid
+    q = lambda n: "'" + n + "'"
+    campos, orden = nombre + " Campos", nombre + " Orden"
+    filas_dax = ",\n".join(f'\t\t\t\t    ("{e}", {ref}, {i})' for i, (e, ref) in enumerate(filas))
+    return "\n".join([
+        f"table {q(nombre)}", f"\tlineageTag: {_tag(nombre)}", "",
+        f"\tcolumn {q(nombre)}", f"\t\tlineageTag: {_tag(nombre, 'etiqueta')}", "\t\tsummarizeBy: none",
+        "\t\tsourceColumn: [Value1]", f"\t\tsortByColumn: {q(orden)}", "",
+        "\t\trelatedColumnDetails", f"\t\t\tgroupByColumn: {q(campos)}", "",
+        "\t\tannotation SummarizationSetBy = Automatic", "",
+        f"\tcolumn {q(campos)}", "\t\tisHidden", f"\t\tlineageTag: {_tag(nombre, 'campos')}", "\t\tsummarizeBy: none",
+        "\t\tsourceColumn: [Value2]", f"\t\tsortByColumn: {q(orden)}", "",
+        "\t\textendedProperty ParameterMetadata =", "\t\t\t\t{", '\t\t\t\t  "version": 3,', '\t\t\t\t  "kind": 2', "\t\t\t\t}", "",
+        "\t\tannotation SummarizationSetBy = Automatic", "",
+        f"\tcolumn {q(orden)}", "\t\tisHidden", "\t\tformatString: 0", f"\t\tlineageTag: {_tag(nombre, 'orden')}",
+        "\t\tsummarizeBy: sum", "\t\tsourceColumn: [Value3]", "",
+        "\t\tannotation SummarizationSetBy = Automatic", "",
+        f"\tpartition {q(nombre)} = calculated", "\t\tmode: import", "\t\tsource =", "\t\t\t\t{", filas_dax, "\t\t\t\t}", "",
+        f"\tannotation PBI_Id = {uuid.uuid5(uuid.NAMESPACE_URL, 'tfm-estres/param/' + nombre).hex}", ""])
 
 
-def pagina12():
-    """Perfil DASS-42: las tres escalas (depresión, ansiedad y estrés) por género y estudios (18-25 años) y el
-    gradiente del estrés Alto por edad en el DASS-42 completo."""
-    p = "p12"
-    v = cabecera(p, "Perfil DASS-42", "Depresión, ansiedad y estrés: escalas de 14 a 56 puntos")
-    escalas = [(med(DASS, "Depresión media DASS"), "Depresión"), (med(DASS, "Ansiedad media DASS"), "Ansiedad"),
-               (med(DASS, "Estrés medio DASS"), "Estrés")]
-    v.append(contenedor(_id(p, "kpis"), M, 72, ANCHO - 2 * M, 100, 20, tarjetas(
-        [(med(DASS, "Respondentes DASS 18-25"), "Respondentes (18-25)")]
-        + [(m, et) for (m, _), et in zip(escalas, ("Depresión media", "Ansiedad media", "Estrés medio"))] + [(med(DASS, "% Estrés severo DASS"), "% estrés severo")])))
-    w = (ANCHO - 2 * M - 16) / 2
-
-    def sin_titulo_y(v):
-        # La leyenda ya nombra las tres escalas: el título del eje Y («Depresión, Ansiedad y…») se cortaba
-        v["objects"]["valueAxis"] = [{"properties": {"showAxisTitle": lit("false")}}]
-        return v
-    v.append(contenedor(_id(p, "genero"), M, 184, w, 300, 30,
-                        sin_titulo_y(barras(col(G, "nombre"), "Género", escalas, tipo="clusteredColumnChart", orden=col(G, "nombre"))),
-                        filtros=[excluir(G, "nombre", ["No reportado"])], titulo="Las tres escalas por género (18-25 años)"))
-    v.append(contenedor(_id(p, "estudios"), M + w + 16, 184, w, 300, 31,
-                        sin_titulo_y(barras(col(ED, "nivel"), "Nivel educativo", escalas, tipo="clusteredColumnChart", orden=col(ED, "nivel"))),
-                        filtros=[excluir(ED, "nivel", ["No reportado"])], titulo="Las tres escalas por nivel educativo (18-25 años)"))
-    v.append(contenedor(_id(p, "edad"), M, 496, w, 210, 32,
-                        barras(col(E, "rango"), "Rango de edad", [(med(H, "% Estrés Alto"), "% estrés Alto")],
-                               tipo="clusteredColumnChart", orden=col(E, "rango")),
-                        filtros=[incluir(DS, "dataset", ["DASS-42"]), excluir(E, "rango", ["No reportado"])],
-                        titulo="% de estrés Alto por edad (DASS-42, todas las edades)"))
-    v.append(contenedor(_id(p, "nota"), M + w + 16, 496, w, 210, 40, texto([
-        ("Cómo leer esta página", 12, True),
-        ("Cada escala suma 14 ítems (de 14 a 56 puntos). En estrés, 14-28 es normal, 29-39 leve o moderado y 40-56 severo: "
-         "la media (35,2) está en el tramo leve o moderado.", 10, False),
-        ("Ansiedad y estrés separan a mujeres y hombres casi 3 puntos; la depresión, menos de 1. Las tres escalas son más "
-         "altas con secundaria o menos y en «Otro» (248 respondentes: leer con cautela).", 10, False),
-        ("El estrés Alto baja de forma continua con la edad: del 48,3 % en menores de 18 al 18,0 % en mayores de 50.", 10, False)])))
-    return v
-
-
-def pagina1():
-    p = "p1"
-    v = cabecera(p, "Panorama del estrés estudiantil",
-                 "9 fuentes con señal real · sin los 3 datasets sintéticos")
-    v += segmentadores(p)
-    v.append(contenedor(_id(p, "kpis"), M, 164, ANCHO - 2 * M, 100, 20, tarjetas([
-        (med(H, "Registros"), "Registros"), (med(H, "% Estrés Alto"), "% estrés Alto"),
-        (med(H, "% Estrés Alto global (sin filtros)"), "% estrés Alto global"),
-        (med(H, "Cobertura demográfica"), "Cobertura demográfica"),
-        (med(H, "Fuentes en la selección"), "Fuentes")])))
-    w = (ANCHO - 2 * M - 16) / 2
-    # Bloque → dataset: jerarquía con obtención de detalles; las dos gráficas llevan el tooltip de página del dataset
-    v.append(contenedor(_id(p, "bloque"), M, 276, w, 390, 30,
-                        con_tooltip(barras_jerarquia([(col(DS, "bloque"), "Bloque"), (col(DS, "dataset"), "Dataset")],
-                                                     (med(H, "% Estrés Alto"), "% estrés Alto")), TOOLTIP),
-                        titulo="% de estrés Alto por bloque (↓ baja a dataset)"))
-    v.append(contenedor(_id(p, "dataset"), M + w + 16, 276, w, 390, 31,
-                        con_tooltip(barras(col(DS, "dataset"), "Dataset", [(med(H, "% Estrés Alto"), "% estrés Alto")],
-                                           largo=True), TOOLTIP),
-                        titulo="% de estrés Alto por dataset"))
-    v.append(contenedor(_id(p, "nota"), M, 674, ANCHO - 2 * M, 38, 40, texto([(
-        "Compara tendencias, no niveles absolutos: cada fuente define «Alto» con su criterio (GAD-7 y DASS con baremos "
-        "clínicos). Pasa el ratón por una barra para ver el resumen del dataset; clic derecho → Obtener detalles abre su ficha.",
-        9, False)])))
-    return v
-
-
-def pagina2():
-    p = "p2"
-    v = cabecera(p, "Demografía", "Estrés Alto por género, edad y nivel educativo")
-    v += segmentadores(p)
-    w = (ANCHO - 2 * M - 2 * 12) / 3
-    for i, (c, n, t) in enumerate([(col(G, "nombre"), "Género", G), (col(E, "rango"), "Rango de edad", E),
-                                   (col(ED, "nivel"), "Nivel educativo", ED)]):
-        prop = c["Column"]["Property"]
-        v.append(contenedor(_id(p, "barra", n), M + i * (w + 12), 164, w, 240, 20 + i,
-                            barras(c, n, [(med(H, "% Estrés Alto"), "% estrés Alto")],
-                                   tipo="clusteredColumnChart", orden=c),
-                            filtros=[excluir(t, prop, ["No reportado"])],
-                            titulo=f"% de estrés Alto por {n.lower()}"))
-    v.append(contenedor(_id(p, "matriz"), M, 416, 920, 250, 30,
-                        matriz((col(G, "nombre"), "Género"), (col(E, "rango"), "Rango de edad"),
-                               [(med(H, "% Estrés Alto"), "% Alto"), (med(H, "Registros"), "Registros")]),
-                        filtros=[excluir(G, "nombre", ["No reportado"]), excluir(E, "rango", ["No reportado"])],
-                        titulo="Género × rango de edad"))
-    v.append(contenedor(_id(p, "nota"), M + 936, 416, ANCHO - 2 * M - 936, 250, 31, texto([
-        ("Cómo leer esta página", 12, True),
-        ("Solo el 17 % de los registros informa género y edad a la vez: los filtros demográficos "
-         "reducen mucho la muestra.", 10, False),
-        ("El 91 % de «Masculino» procede del Mental Health Dataset.", 10, False),
-        ("«Otro»: solo 677 registros, leer con cautela.", 10, False),
-        ("«No reportado» no se muestra.", 10, False)])))
-    return v
-
-
-def pagina3():
-    p = "p3"
-    v = cabecera(p, "Lenguaje y estrés (Dreaddit)",
-                 "Señales LIWC y sentimiento en posts de Reddit")
-    v.append(contenedor(_id(p, "kpis"), M, 72, ANCHO - 2 * M, 110, 20, tarjetas([
-        (med(NLP, "Ratio discriminante LIWC"), "Ratio LIWC ansiedad (Alto / Bajo)"),
-        (med(NLP, "Sentimiento medio"), "Sentimiento medio"),
-        (med(NLP, "Posts analizados"), "Posts analizados")])))
-    v.append(contenedor(_id(p, "liwc"), M, 194, 780, 472, 30,
-                        barras(col(SUB, "nombre"), "Subreddit",
-                               [(med(NLP, "LIWC ansiedad (estrés Alto)"), "Con estrés"),
-                                (med(NLP, "LIWC ansiedad (estrés Bajo)"), "Sin estrés")]),
-                        titulo="Vocabulario de ansiedad (LIWC) por subreddit"))
-    v.append(contenedor(_id(p, "tabla"), M + 796, 194, ANCHO - 2 * M - 796, 472, 31,
-                        tabla([(col(SUB, "nombre"), "Subreddit"),
-                               (med(NLP, "Ratio discriminante LIWC"), "Ratio"),
-                               (med(NLP, "Posts analizados"), "Posts"),
-                               (med(NLP, "Sentimiento medio"), "Sentimiento")]),
-                        titulo="Detalle por subreddit"))
-    v.append(contenedor(_id(p, "nota"), M, 674, ANCHO - 2 * M, 38, 40, texto([(
-        "Dreaddit no incluye género ni edad: esta página no usa filtros demográficos. Un ratio > 1 indica más "
-        "vocabulario de ansiedad en los posts con estrés.", 9, False)])))
-    return v
-
-
-def pagina4():
-    p = "p4"
-    v = cabecera(p, "Validación psicológica",
-                 "DASS-42 (18-25 años) y búsqueda de tratamiento")
-    v.append(contenedor(_id(p, "kpis"), M, 72, 900, 110, 20, tarjetas([
-        (med(DASS, "Brecha de género en ansiedad (puntos)"), "Brecha ansiedad M − H (pts)"),
-        (med(DASS, "% Estrés severo DASS"), "% estrés severo DASS"),
-        (med(TRAT, "% Búsqueda de tratamiento"), "% búsqueda de tratamiento")])))
-    v.append(contenedor(_id(p, "kpi3"), M + 916, 72, ANCHO - 2 * M - 916, 110, 21,
-                        tarjetas([(med(KPI, "Valor KPI (última ejecución)"), "Riesgo crítico, KPI 3 (%)")]),
-                        filtros=[incluir(KPIC, "codigo", ["KPI_RIESGO_CRITICO"])]))
-    w = (ANCHO - 2 * M - 16) / 2
-    v.append(contenedor(_id(p, "trat"), M, 194, w, 370, 30,
-                        barras(col(NE, "nivel"), "Nivel de estrés",
-                               [(med(TRAT, "% Búsqueda de tratamiento"), "% busca tratamiento")],
-                               serie=(col(TRAT, "antecedentes_familiares"), "Antecedentes familiares"),
-                               tipo="clusteredColumnChart", orden=col(NE, "nivel")),
-                        filtros=[incluir(NE, "nivel", ["Bajo", "Moderado", "Alto"])],
-                        titulo="Búsqueda de tratamiento por nivel de estrés y antecedentes familiares"))
-    v.append(contenedor(_id(p, "dass"), M + w + 16, 194, w, 370, 31,
-                        barras(col(ED, "nivel"), "Nivel educativo",
-                               [(med(DASS, "% Estrés severo DASS"), "% estrés severo")],
-                               serie=(col(G, "nombre"), "Género"),
-                               tipo="clusteredColumnChart", orden=col(ED, "nivel")),
-                        filtros=[excluir(ED, "nivel", ["No reportado"]),
-                                 excluir(G, "nombre", ["No reportado", "Otro"])],
-                        titulo="DASS-42: % de estrés severo por estudios y género"))
-    v.append(contenedor(_id(p, "nota"), M, 576, ANCHO - 2 * M, 90, 40, texto([
-        ("Lectura", 11, True),
-        ("La búsqueda de tratamiento depende de los antecedentes familiares (≈72 % con antecedentes frente a ≈35 % "
-         "sin ellos), no del nivel de estrés percibido: brecha entre malestar y ayuda.", 10, False),
-        ("Advertencia: el KPI 3 se calcula sobre Depression Student, cuyo modelo obtuvo AUC 0,998 (posible etiqueta "
-         "generada por fórmula). Interpretar con cautela.", 10, False)])))
-    return v
-
-
-def pagina5():
-    p = "p5"
-    v = cabecera(p, "Modelos predictivos (Objetivo 2)",
-                 "Mejor modelo por dataset · CV 5x3 u hold-out según tamaño")
-    v.append(contenedor(_id(p, "kpis"), M, 72, 620, 110, 20, tarjetas([
-        (med(MOD, "AUC medio sin alertas"), "AUC medio (sin alertas)"),
-        (med(MOD, "Modelos con alerta"), "Datasets con alerta")],
-        colores=[(med(MOD, "Modelos con alerta"), "#E76F51")])))  # coral del tema: es una advertencia
-    v.append(contenedor(_id(p, "nota"), M + 636, 72, ANCHO - 2 * M - 636, 110, 21, texto([
-        ("Alertas", 11, True),
-        ("Academic Stress: n = 140, el accuracy no supera al baseline (exploratorio).", 10, False),
-        ("Depression Student: AUC ≈ 1, posible etiqueta generada por fórmula.", 10, False)])))
-    mejores = [incluir(MOD, "es_mejor_modelo", [1], tipo="num")]
-    # La columna «alerta» no va en la tabla: su texto es largo y las alertas ya están en la nota de arriba
-    v.append(contenedor(_id(p, "auc"), M, 194, 380, 472, 30,
-                        barras(col(MOD, "dataset"), "Dataset", [(med(MOD, "AUC medio"), "AUC")], largo=55),
-                        filtros=mejores, titulo="AUC del mejor modelo por dataset"))
-    v.append(contenedor(_id(p, "tabla"), M + 396, 194, ANCHO - 2 * M - 396, 472, 31,
-                        tabla([(col(MOD, "dataset"), "Dataset"), (col(MOD, "modelo"), "Modelo"),
-                               (col(MOD, "protocolo"), "Protocolo"), (col(MOD, "n_registros"), "n"),
-                               (col(MOD, "auc"), "AUC"), (col(MOD, "f1"), "F1"),
-                               (col(MOD, "accuracy"), "Accuracy")]),
-                        filtros=mejores, titulo="Detalle del mejor modelo"))
-    # Comparación de algoritmos (página más alta, «Ajustar al ancho»): los tres algoritmos clásicos en las 8 fuentes.
-    # En Dreaddit se comparan sus variantes LIWC + algoritmo; el baseline (AUC 0,5) y los modelos de texto quedan fuera
-    algoritmos = [incluir(MOD, "familia", ["Regresión Logística", "Random Forest", "XGBoost"])]
-    w = (ANCHO - 2 * M - 16) / 2
-    for i, (medida, nombre, titulo) in enumerate([
-            ("AUC medio", "AUC", "AUC por algoritmo y dataset"),
-            ("Brecha de accuracy media", "Brecha", "Sobreajuste: accuracy de entrenamiento − prueba")]):
-        v.append(contenedor(_id(p, "comparar", nombre), M + i * (w + 16), 678, w, 420, 32 + i,
-                            barras(col(MOD, "dataset"), "Dataset", [(med(MOD, medida), nombre)],
-                                   serie=(col(MOD, "familia"), "Algoritmo"), orden=col(MOD, "dataset"), largo=45),
-                            filtros=algoritmos, titulo=titulo))
-    v.append(contenedor(_id(p, "comparar_nota"), M, 1110, ANCHO - 2 * M, 106, 40, texto([
-        ("Lectura de la comparación", 11, True),
-        ("Un modelo simple basta: la Regresión Logística queda a menos de 0,015 de AUC del mejor modelo en las 8 fuentes, y es "
-         "la que menos sobreajusta en 7 de ellas (en la otra empata con XGBoost). Random Forest y XGBoost memorizan en las fuentes pequeñas (brecha de hasta 0,56 "
-         "en Academic Stress; una brecha mayor de 0,15 indica sobreajuste). El accuracy engaña con clases desbalanceadas: en Student Anxiety GAD-7, XGBoost logra 0,832 de "
-         "accuracy frente al 0,827 del baseline, y por eso los modelos se comparan por AUC.", 10, False)])))
-    return v
+def modelo_explorador():
+    medidas_en("vw_hechos_estres", "Explorador", MEDIDAS_EXPLORADOR)
+    for nombre, filas in PARAMETROS.items():
+        open(os.path.join(TABLAS, nombre + ".tmdl"), "w", encoding="utf-8", newline="\n").write(tabla_parametro(nombre, filas))
+    ruta = os.path.join(os.path.dirname(TABLAS), "model.tmdl")
+    t = open(ruta, encoding="utf-8").read()
+    for nombre in PARAMETROS:
+        ref = f"ref table '{nombre}'\n" if " " in nombre else f"ref table {nombre}\n"
+        if ref not in t:
+            t = t.replace("ref table vw_modelo_resultados\n", "ref table vw_modelo_resultados\n" + ref, 1)
+    open(ruta, "w", encoding="utf-8", newline="\n").write(t)
 
 
 # ---------------------------------------------------------------- modelo
@@ -1059,14 +1124,12 @@ def escribir(pagina, visuales):
 
 ESQUEMA_PAGINA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json"
 ESQUEMA_PAGINAS = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json"
-# (carpeta, nombre en el menú, función). Nombres cortos: con 8 páginas visibles el navegador da ~96 px por botón.
-# Las dos últimas están ocultas: el navegador no las muestra (drill-through y tooltip)
-PAGINAS_INFORME = [("p0_inicio", "Inicio", pagina0), ("p1_panorama", "1 Panorama", pagina1),
-                   ("p2_demografia", "2 Demografía", pagina2), ("p3_lenguaje", "3 Lenguaje", pagina3),
-                   ("p4_validacion", "4 Validación", pagina4), ("p5_modelos", "5 Modelos", pagina5),
-                   ("p6_kpis", "6 KPIs", pagina6), (EXPLORAR, "7 Explorar", pagina7),
-                   (CALIDAD, "8 Calidad", pagina10), (FUENTES, "9 Fuentes", pagina11), (DASS_P, "10 DASS-42", pagina12),
-                   (DETALLE, "Detalle del dataset", pagina8), (TOOLTIP, "Tooltip del dataset", pagina9)]
+# (carpeta, nombre en el menú, función). Las tres últimas están ocultas: el menú no las muestra
+PAGINAS_INFORME = [(RESUMEN, "Resumen", pagina_resumen), (EXPLORADOR, "Explorador", pagina_explorador),
+                   (SENALES, "Señales", pagina_senales), (CONFIANZA, "Confianza", pagina_confianza),
+                   (DETALLE, "Ficha del dataset", pagina_detalle), (TOOLTIP, "Tooltip del dataset", pagina_tooltip),
+                   (TOOLTIP_KPI, "Tooltip del KPI", pagina_tooltip_kpi)]
+VISIBLES = (RESUMEN, EXPLORADOR, SENALES, CONFIANZA)
 
 IMAGENES = os.path.normpath(os.path.join(RAIZ, "imagenes"))
 RECURSOS = os.path.join(RAIZ, "TFM_Estres.Report", "StaticResources", "RegisteredResources")
@@ -1074,32 +1137,38 @@ REPORTE = os.path.join(RAIZ, "TFM_Estres.Report", "definition", "report.json")
 
 
 def config_pagina(carpeta):
-    """Propiedades extra de page.json: fondo de Inicio, drill-through y tooltip."""
-    if carpeta == "p0_inicio":
-        return {"objects": {"background": [{"properties": {
-            "image": {"image": {"name": txt("fondo_inicio.png"), "url": recurso("fondo_inicio.png"),
-                                "scaling": txt("Fill")}},
+    """Propiedades extra de page.json: fondo de las páginas visibles, drill-through y tooltips."""
+    fondo_img = None
+    if carpeta in FONDOS:
+        # Fondo propio de la página (diseño 3): menú lateral, cabecera y paneles dibujados
+        f = FONDOS[carpeta][0]
+        fondo_img = {"objects": {"background": [{"properties": {
+            "image": {"image": {"name": txt(f), "url": recurso(f), "scaling": txt("Fill")}},
             "transparency": lit("0D")}}]}}
-    if carpeta == EXPLORAR:
-        return {"displayOption": "FitToWidth", "height": ALTO_EXPLORAR}
-    if carpeta == CALIDAD:
-        return {"displayOption": "FitToWidth", "height": ALTO_CALIDAD}
-    if carpeta == "p5_modelos":
-        return {"displayOption": "FitToWidth", "height": ALTO_MODELOS}
-    if carpeta == FUENTES:
-        return {"displayOption": "FitToWidth", "height": ALTO_FUENTES}
+    if carpeta in VISIBLES:
+        return fondo_img
     if carpeta == DETALLE:
         campo = col(DS, "dataset")
-        return {"type": "Drillthrough", "visibility": "HiddenInViewMode",
+        return {**(fondo_img or {}), "type": "Drillthrough", "visibility": "HiddenInViewMode",
                 "pageBinding": {"name": "detalle_dataset", "type": "Drillthrough",
                                 "parameters": [{"name": "detalle_dataset_param", "boundFilter": FILTRO_DETALLE,
                                                 "fieldExpr": campo}]},
                 "filterConfig": {"filters": [{"name": FILTRO_DETALLE, "field": campo, "type": "Categorical",
                                               "howCreated": "Drillthrough"}]}}
-    if carpeta == TOOLTIP:
-        return {"type": "Tooltip", "visibility": "HiddenInViewMode", "width": 320, "height": 240,
-                "pageBinding": {"name": "tooltip_dataset", "type": "Tooltip"}}
+    if carpeta in (TOOLTIP, TOOLTIP_KPI):
+        ancho, alto = TOOLTIP_KPI_TAM if carpeta == TOOLTIP_KPI else (320, 240)
+        return {"type": "Tooltip", "visibility": "HiddenInViewMode", "width": ancho, "height": alto,
+                "pageBinding": {"name": carpeta.split("_", 1)[1], "type": "Tooltip"}}
     return {}
+
+
+def limpiar_paginas_antiguas():
+    """Borra las carpetas de páginas que ya no forman parte del informe (las 11 de la versión entregada)."""
+    vigentes = {c for c, _, _ in PAGINAS_INFORME}
+    for c in sorted(os.listdir(PAGINAS)):
+        if os.path.isdir(os.path.join(PAGINAS, c)) and c not in vigentes:
+            borrar(os.path.join(PAGINAS, c))
+            print(f"  página antigua borrada: {c}")
 
 
 def escribir_paginas():
@@ -1134,9 +1203,14 @@ def registrar_imagenes():
 
 
 if __name__ == "__main__":
+    # Primero se definen las páginas: así se sabe qué paneles dibujar en cada fondo
+    visuales = {pagina: f() for pagina, _, f in PAGINAS_INFORME}
+    generar_fondos()
     registrar_imagenes()
+    limpiar_paginas_antiguas()
     escribir_paginas()
-    for pagina, _, f in PAGINAS_INFORME:
-        escribir(pagina, f())
+    for pagina, vs in visuales.items():
+        escribir(pagina, vs)
     ajustar_modelo()
+    modelo_explorador()
     print("Modelo ajustado (orden de categorías y resumen de métricas).")
