@@ -202,6 +202,71 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2831.2235665385851,
+            "y": 764.474672148616
+          },
+          "nodeIndex": "dwh_calidad_controles",
+          "nodeLineageTag": "5cbc84ee-a63f-5883-8f1b-36b6489853f7",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3115.2235665385851,
+            "y": 762.474672148616
+          },
+          "nodeIndex": "dwh_calidad_reglas",
+          "nodeLineageTag": "444abbc6-0a36-58cf-b49b-7868615bb989",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3399.2235665385851,
+            "y": 836.474672148616
+          },
+          "nodeIndex": "Medir",
+          "nodeLineageTag": "791e3e2a-5895-5887-84e8-ed856b7f44aa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3683.2235665385851,
+            "y": 836.474672148616
+          },
+          "nodeIndex": "Ver por",
+          "nodeLineageTag": "38f0432d-3321-5b08-999c-7836c99bcf70",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3967.2235665385851,
+            "y": 764.474672148616
+          },
+          "nodeIndex": "vw_fuentes",
+          "nodeLineageTag": "871dac3e-da5c-5b02-85f4-a51ba9a9184b",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Todas las tablas",

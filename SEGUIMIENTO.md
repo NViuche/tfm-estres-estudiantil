@@ -33,7 +33,7 @@ No pidió correcciones.
 
 ## Entrega 3: Power BI e insights
 
-Entregables listos; pendiente de la retroalimentación del tutor. Avance:
+Enviada el 20/11/2026 y calificada con un **7,5**. Lo que se entregó:
 
 - **Informe de Power BI** ([`powerbi/`](powerbi/)) con 11 páginas en el menú: inicio (menú principal), panorama, demografía, lenguaje (Dreaddit), validación psicológica, modelos predictivos, KPIs, Explorar, Calidad, Fuentes y DASS-42. El fichero entregado es el `.pbix` de la versión Supabase (se entrega aparte: lleva los datos dentro).
   - Tiene segmentadores por bloque, género, edad y nivel educativo, sincronizados entre Panorama, Demografía y Explorar, y menú de navegación entre páginas.
@@ -49,6 +49,28 @@ Entregables listos; pendiente de la retroalimentación del tutor. Avance:
 - **Calidad y gobierno del dato** (refuerzo previo a la memoria): las 49 reglas del notebook 05 y un registro de 17 controles (carga, ETL, migración, seguridad e informe) pasan a tablas del DWH (`dwh_calidad_reglas` y `dwh_calidad_controles`, en MySQL y Supabase), cargadas por `scripts/cargar_calidad_dato.py`. La página **8 Calidad** del informe las muestra por dimensión de calidad (DAMA) junto con la completitud de cada dataset; el Word suma el insight 8 (la edad solo está informada en el 20,7 % de los registros) y una sección que relaciona cada área de gobierno del dato con su evidencia. Quedan como trabajo futuro los roles formales (responsable y custodio de cada fuente), un glosario de negocio único y la monitorización periódica de las reglas.
 - **Fuentes, perfil DASS-42 y comparación de modelos** (ampliación previa a la memoria): la vista `vw_fuentes` (en MySQL y Supabase) une el catálogo de datasets con el criterio con que cada variable nativa se lleva a Bajo / Moderado / Alto. El informe suma la página **9 Fuentes** (catálogo y criterios, metadatos del gobierno del dato), la página **10 DASS-42** (depresión, ansiedad y estrés por género, estudios y edad) y, en Modelos, la comparación de los tres algoritmos por AUC y sobreajuste. El Word suma el insight 9: la Regresión Logística queda a menos de 0,015 de AUC del mejor modelo en las 8 fuentes y es la que menos sobreajusta. El repositorio tiene además un archivo de cita (`CITATION.cff`) y una tarea de GitHub Actions que consulta Supabase dos veces por semana para que el plan gratuito no pause el proyecto.
 
+- **Síntesis de la Entrega 3** ([`docs/entrega3_objetivo3/`](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md)): PDF de 11 páginas con el formato de las síntesis anteriores. Explica la arquitectura, los modelos SQL, el Power BI local y en la nube, el diseño del informe, los insights, la analítica avanzada, el servicio web, la calidad y el gobierno del dato, cómo se atiende cada retroalimentación del tutor y la verificación. Aclara que el `.pbix` de la nube se abre sin credenciales y que las del usuario de solo lectura se dan al tutor por un canal privado.
+
+### Retroalimentación de la Entrega 3 y rediseño del informe (diciembre de 2026)
+
+El tutor criticó el diseño del informe y pidió centrar el tiro: las pestañas con scroll no eran una buena decisión visual, se veían demasiados datos y había demasiadas pestañas. Propuso dos salidas: enfocar el informe o hacer algo versátil que permitiera explorar sin pasar por tantas pestañas. Se resolvió así:
+
+| Observación del tutor | Cómo se resolvió |
+|---|---|
+| Pestañas en las que hay que hacer scroll | Las 4 páginas miden 1280 × 720 y caben enteras en pantalla |
+| Demasiadas pestañas | De 11 a 4, una por pregunta: **Resumen**, **Explorador**, **Señales** y **Confianza**. El detalle sale a demanda: la ficha del dataset (*Obtener detalles*), el tooltip del dataset y un tooltip nuevo con la definición y el histórico de cada KPI, que sustituye a la página KPIs |
+| Demasiados datos | Pocos objetos por página, con títulos que dicen el hallazgo. El Resumen abre con los 6 KPIs y los 4 hallazgos, cada uno con un botón a la página donde se ve |
+| Algo versátil para explorar | El **Explorador**: dos parámetros de campo, «Ver por» (género, edad, estudios, bloque o fuente) y «Medir» (% Alto, % Moderado o registros), cambian la gráfica sin cambiar de página. Debajo, el árbol de descomposición sin «No reportado». Sustituye a Panorama, Demografía y Explorar |
+| El diseño no es el mejor | Diseño nuevo: menú lateral con icono por página, cabecera blanca con los logos y la fuente de los datos, y paneles blancos sobre fondo gris liso. Los paneles van dibujados en la imagen de fondo de cada página (`scripts/generar_imagenes.py`), así que no hay bordes dobles |
+
+- **Qué no cambia:** las cifras.
+- **Qué quedó fuera del informe:** los influenciadores clave, la matriz género × edad, la página DASS-42, el catálogo de fuentes, la tabla de controles y la comparación de algoritmos. Siguen en el DWH, en el notebook 09 y en el historial de git (rama `entrega3/fuentes-dass-modelos`).
+- **En cascada:**
+  - prototipo web **v13** con el mismo diseño, publicado en el mismo enlace;
+  - documento de insights **v2**, con las rutas y las capturas de las páginas nuevas ([`figuras/powerbi/v2/`](figuras/powerbi/v2/)); el entregado no se modifica;
+  - el PDF del [informe rediseñado](docs/entrega3_objetivo3/informe_powerbi_TFM_Estres_v2.pdf);
+  - la guía de defensa, con el apartado del rediseño.
+
 ## Limitaciones conocidas
 
 - Tres tareas de modelado tienen menos de 600 registros, así que sus resultados varían mucho.
@@ -56,7 +78,6 @@ Entregables listos; pendiente de la retroalimentación del tutor. Avance:
 - No se usó deep learning, búsqueda de hiperparámetros ni ajuste de umbrales.
 - Los modelos son de investigación, no de diagnóstico clínico.
 - Depression Student obtiene un AUC de 0,998, lo que indica una posible etiqueta generada por fórmula. Se reporta con cautela.
-- **Síntesis de la Entrega 3** ([`docs/entrega3_objetivo3/`](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md)): PDF de 11 páginas con el formato de las síntesis anteriores. Explica la arquitectura, los modelos SQL, el Power BI local y en la nube, el diseño del informe, los insights, la analítica avanzada, el servicio web, la calidad y el gobierno del dato, cómo se atiende cada retroalimentación del tutor y la verificación. Aclara que el `.pbix` de la nube se abre sin credenciales y que las del usuario de solo lectura se dan al tutor por un canal privado.
 - 67 respondentes del DASS (0,17 %) sin género informado quedaron como «Otro» en lugar de «No reportado» (efecto de 0,02 puntos en la cobertura demográfica).
 - **La regla de calidad B1.3** (cgpa en formato texto-rango, Mental Health Survey) depende de la versión de pandas:
   - Comprueba `dtype == object`. El resultado entregado se generó con pandas 3, donde el texto tiene el tipo `str`, y por eso da 0 de 87 (OK). Con pandas 2 da 87 de 87 (aviso), que es lo correcto.
@@ -67,7 +88,7 @@ Entregables listos; pendiente de la retroalimentación del tutor. Avance:
 ## Pendiente
 
 - Decidir si Depression Student se mantiene en el modelado (excluirlo solo requiere un `UPDATE` sobre `dim_dataset`).
-- Entrega 3: incorporar la retroalimentación del tutor cuando llegue. Las tildes y el «Sí» están corregidos en Supabase; el informe local con MySQL los mantiene como en origen.
+- Las tildes y el «Sí» están corregidos en Supabase; el informe local con MySQL los mantiene como en origen.
 - Siguiente fase: memoria final (~50 páginas) y presentación de la defensa.
 - `b4_dass_item` existe en el modelo, pero está vacía: no se cargaron las respuestas por ítem del DASS-42.
 

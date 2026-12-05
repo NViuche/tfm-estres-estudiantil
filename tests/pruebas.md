@@ -94,6 +94,19 @@ Comprobaciones hechas sobre el repositorio antes de cerrar la Entrega 3 (11/11/2
 | Usuario `tfm_lector` en Supabase | Lee bloques, KPIs, antecedentes y modelos con tildes; la escritura sigue bloqueada |
 | Ficheros que no deben subirse (CSV, `.env`, `.pbix`, caché de Power BI) y credenciales | Ninguno en el repositorio; los scripts leen las credenciales del `.env` local y los parámetros de conexión llevan valores de ejemplo |
 
+## 6. Validación del informe rediseñado (diciembre de 2026)
+
+Tras la retroalimentación de la Entrega 3, el informe pasó a 4 páginas + 3 ocultas, con menú lateral y paneles dibujados en el fondo. Comprobaciones:
+
+| Comprobación | Resultado |
+|---|---|
+| Modelo TMDL cargado con la biblioteca de Power BI Desktop | Sin errores: 23 tablas (20 más las 3 de fechas automáticas, incluidos los parámetros de campo «Ver por» y «Medir») y 56 medidas |
+| Campos y posición de los objetos visuales en los dos informes (local y Supabase) | Todos existen en el modelo y caben en su página (1280 × 720; tooltip del dataset 320 × 240; tooltip del KPI 400 × 300) |
+| Revisión en Power BI Desktop (PDF del 05/12/2026) | Validado por el equipo: las 4 páginas sin scroll, el menú lateral y los botones llevan a su página, la ficha del dataset se abre con *Obtener detalles* y los dos tooltips se ven completos |
+| Cifras de los PDF local y de Supabase | 33,68 % de estrés Alto, 319.318 y 334.318 registros, KPIs 2,89 · 72,69 % · 49,41 % · 2,58 · 17,01 %, 49 reglas (10 avisos, 0 errores) y completitud de género 95,6 %, edad 20,7 % y estudios 15,3 %: iguales que en la versión entregada |
+| Los dos `.pbix` de entrega | Abren en la página Resumen |
+| Prototipo web v13 | Las 4 páginas, la ficha del dataset y la pestaña Arquitectura se ven bien en Edge, en modo claro y oscuro; las direcciones antiguas (`#panorama`…) llevan a la página que las sustituye; solo lleva la clave pública de Supabase |
+
 ## Detalle de las 49 reglas
 
 | Dataset | Regla | Evaluados | Incumplen | % incumplen | Estado | Accion |

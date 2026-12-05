@@ -23,7 +23,7 @@ tfm-estres-estudiantil/
 ├── notebooks/              EDA, calidad, armonización, ingesta, ETL/KPIs y modelado
 ├── modelos/                modelos entrenados (.pkl) con su metadata (.json)
 ├── resultados/             métricas del modelado
-├── powerbi/                informe de Power BI (proyecto PBIP: modelo TMDL, medidas DAX, 11 páginas + 2 ocultas, tema e imágenes)
+├── powerbi/                informe de Power BI (proyecto PBIP: modelo TMDL, medidas DAX, 4 páginas + 3 ocultas, tema e imágenes)
 ├── scripts/                exportación de MySQL a CSV, generador de las páginas y de las imágenes del informe
 ├── supabase/               base de datos en la nube (PostgreSQL): esquema, migración y Power BI conectado
 ├── prototipo/              versión web del informe en un único HTML, una carpeta por versión (v1, v2…)
@@ -40,11 +40,11 @@ tfm-estres-estudiantil/
 | `sql/` | `modelo_datos_mysql.sql` (modelo v2), `esquema_estrella_powerbi.sql` (capa estrella definitiva), `dwh_estrella.sql` y `vw_fuentes_mysql.sql` (metadatos de las fuentes para la página Fuentes del informe). Sus diagramas están en [`figuras/diagramas/`](figuras/diagramas/README.md): `corregidos/` (versión vigente) y `entregados/` (tal como se presentaron). Los documentos entregados citan los dos primeros con sus nombres de entonces: `modelo_datos_mysql_v2.sql` y `esquema_estrella_powerbi_DEFINITIVO.sql` |
 | `docs/entrega1_objetivo1/` | [Síntesis del Objetivo 1](docs/entrega1_objetivo1/01_sintesis_objetivo1_final.md), [diccionario de datos](docs/entrega1_objetivo1/03_diccionario_de_datos.md) (Excel y Markdown), [respuesta a la retroalimentación del tutor](docs/entrega1_objetivo1/02_respuesta_retroalimentacion_entrega1_v3.md) |
 | `docs/entrega2_objetivo2/` | [Síntesis de ETL y KPIs](docs/entrega2_objetivo2/02_sintesis_entrega2_etl_kpis.md), [definición de KPIs](docs/entrega2_objetivo2/03_kpis_definicion.md), [síntesis del modelado](docs/entrega2_objetivo2/01_sintesis_objetivo2_modelado.md) |
-| `powerbi/` | `TFM_Estres.pbip` con el modelo semántico (21 tablas, 20 relaciones, 53 medidas y las columnas calculadas `nivel_estres` y `familia`) y 11 páginas en el menú: inicio (menú principal), panorama, demografía, lenguaje (Dreaddit), validación psicológica, modelos predictivos (con la comparación de algoritmos), KPIs, **Explorar** (árbol de descomposición e influenciadores clave), **Calidad** (calidad y gobierno del dato), **Fuentes** (catálogo de los 12 datasets y criterio de cada uno) y **DASS-42** (perfil de depresión, ansiedad y estrés). Dos páginas ocultas: la ficha de cada dataset (*Obtener detalles*) y el tooltip del dataset. Tema de colores «Bienestar» e imágenes en `powerbi/imagenes/` (iconos, fondo y logos) |
-| `scripts/` | `exportar_mysql_cli.py` (MySQL → 18 CSV para Power BI), `cargar_calidad_dato.py` (tablas de calidad del dato: reglas y controles), `generar_imagenes.py` (iconos de los bloques, fondo de Inicio y logos en blanco) y `generar_paginas_pbir.py` (reconstruye las páginas, registra las imágenes y ajusta el modelo) |
+| `powerbi/` | `TFM_Estres.pbip` con el modelo semántico (20 tablas, 56 medidas y las columnas calculadas `nivel_estres` y `familia`; Power BI Desktop cuenta además 3 tablas de fechas automáticas) y, desde diciembre de 2026, 4 páginas: **Resumen**, **Explorador** (con los parámetros de campo «Ver por» y «Medir» y el árbol de descomposición), **Señales** y **Confianza**. Tres páginas ocultas: la ficha de cada dataset (*Obtener detalles*), el tooltip del dataset y el tooltip del KPI (definición e histórico). Tema de colores «Bienestar» e imágenes en `powerbi/imagenes/`: fondos de página con el menú lateral y los paneles, botones, iconos y logos |
+| `scripts/` | `exportar_mysql_cli.py` (MySQL → 18 CSV para Power BI), `cargar_calidad_dato.py` (tablas de calidad del dato: reglas y controles), `generar_imagenes.py` (iconos, logos, botones y el dibujo de los fondos de página) y `generar_paginas_pbir.py` (define las páginas y sus paneles, dibuja los fondos, registra las imágenes y ajusta el modelo, con los parámetros de campo del Explorador) |
 | `supabase/` | [Base de datos en Supabase](supabase/README.md): esquema PostgreSQL `tfm` (dimensiones, DWH y hechos de la capa estrella), migración validada contra MySQL, correcciones de texto y el informe de Power BI conectado con un usuario de solo lectura |
-| `prototipo/` | [Prototipo web](prototipo/README.md), [publicado aquí](https://claude.ai/artifact/7DuVNnNh38qLgELbcKAG8b): las páginas del informe en un HTML sin dependencias, con los datos de Supabase. Una carpeta por versión: `v1/` (primera), `v2/` (pestaña de arquitectura), `v3/`–`v8/` (mejoras del Power BI: Explorar, ficha del dataset, tooltip, logos), `v9/` (datos en vivo de Supabase), `v10/` (enlazada con este repositorio y con las fuentes de cada dataset), `v11/` (página de calidad del dato) y `v12/`, la final, con las páginas Fuentes y DASS-42 y la comparación de algoritmos |
-| `docs/entrega3_objetivo3/` | [Síntesis de la Entrega 3](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md) (PDF y Markdown: arquitectura, modelos SQL, Power BI local y en la nube, servicio web, insights y verificación), [guía del informe de Power BI](docs/entrega3_objetivo3/guia_power_bi.md) (datos, modelo, medidas, páginas y valores de control), el informe exportado a PDF y el [documento de insights](docs/entrega3_objetivo3/insights/README.md) en Word (entregable de la Entrega 3) |
+| `prototipo/` | [Prototipo web](prototipo/README.md), [publicado aquí](https://claude.ai/artifact/7DuVNnNh38qLgELbcKAG8b): las páginas del informe en un HTML sin dependencias, con los datos de Supabase. Una carpeta por versión: `v1/` (primera), `v2/` (pestaña de arquitectura), `v3/`–`v8/` (mejoras del Power BI: Explorar, ficha del dataset, tooltip, logos), `v9/` (datos en vivo de Supabase), `v10/` (enlazada con este repositorio y con las fuentes de cada dataset), `v11/` (página de calidad del dato), `v12/` (la de la Entrega 3, con las páginas Fuentes y DASS-42 y la comparación de algoritmos) y `v13/`, la vigente, con el diseño y las 4 páginas del informe rediseñado |
+| `docs/entrega3_objetivo3/` | [Síntesis de la Entrega 3](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md) (PDF y Markdown: arquitectura, modelos SQL, Power BI local y en la nube, servicio web, insights y verificación), [guía del informe de Power BI](docs/entrega3_objetivo3/guia_power_bi.md) (datos, modelo, medidas, páginas y valores de control), el informe exportado a PDF (entregado y rediseñado) y el [documento de insights](docs/entrega3_objetivo3/insights/README.md) en Word (el entregable de la Entrega 3 y la versión 2, con el informe rediseñado) |
 | `docs/memoria_final/` | [Memoria final y defensa](docs/memoria_final/README.md): índice de trabajo de la memoria (apartados, origen, estado, páginas y responsables) y guía de estudio para la defensa en Word y PDF (guion de 25 minutos y una parte por integrante, con cifras y preguntas probables del tribunal), con sus generadores |
 
 ## Arquitectura de los datos
@@ -79,33 +79,32 @@ Los tres diagramas del modelo (modelo v2 en MySQL, capa de consumo y DWH), con s
 
 ## Informe de Power BI
 
-Once páginas en el menú: una de inicio, que hace de menú principal, seis de análisis, **Explorar**, con los visuales de inteligencia artificial de Power BI, y tres de contexto: **Calidad**, **Fuentes** y **DASS-42**. Los segmentadores por bloque, género, edad y nivel educativo están sincronizados entre Panorama, Demografía y Explorar. Clic derecho sobre un dataset → *Obtener detalles* abre su ficha, y al pasar el ratón por las barras de Panorama aparece su resumen. También puedes ver el [informe completo en PDF](docs/entrega3_objetivo3/informe_powerbi_TFM_Estres.pdf).
+**Versión vigente (diciembre de 2026).** El informe se rediseñó tras la retroalimentación de la Entrega 3 (nota 7,5). El tutor pidió tres cosas: menos pestañas, ninguna con scroll y algo más versátil para explorar. Ahora tiene 4 páginas que caben en pantalla, una por pregunta:
+- **Resumen:** ¿qué encontramos?
+- **Explorador:** ¿quién tiene más estrés?
+- **Señales:** ¿qué lo explica y se puede detectar?
+- **Confianza:** ¿podemos fiarnos de los datos?
 
-**Inicio** (menú principal): qué analiza el informe, los 6 KPIs del DWH y los 4 bloques con su icono y su página principal.
+El diseño también es nuevo: menú lateral con un icono por página, cabecera blanca con los logos y la fuente de los datos, y paneles blancos sobre fondo gris. Los paneles van dibujados en la imagen de fondo de cada página, que genera `scripts/generar_imagenes.py`.
 
-![Inicio](figuras/powerbi/p0_inicio.png)
+El detalle sale a demanda:
+- al pasar el ratón por un KPI aparecen su definición y su histórico, y al pasar por un dataset, su resumen;
+- clic derecho sobre un dataset → *Obtener detalles* abre su ficha.
 
-| | |
-|---|---|
-| **1 Panorama general**: % de estrés Alto por bloque y por dataset ![Panorama general](figuras/powerbi/p1_panorama.png) | **2 Demografía**: estrés Alto por género, edad y nivel educativo ![Demografía](figuras/powerbi/p2_demografia.png) |
-| **3 Lenguaje (Dreaddit)**: vocabulario de ansiedad (LIWC) por subreddit ![Lenguaje](figuras/powerbi/p3_lenguaje.png) | **4 Validación psicológica**: DASS-42 y búsqueda de tratamiento ![Validación psicológica](figuras/powerbi/p4_validacion.png) |
-| **5 Modelos predictivos**: AUC del mejor modelo por dataset y comparación de los tres algoritmos (AUC y sobreajuste) ![Modelos predictivos](figuras/powerbi/p5_modelos.png) | **6 KPIs**: histórico y catálogo de los 6 KPIs y distribución Bajo / Moderado / Alto por dataset ![KPIs](figuras/powerbi/p6_kpis.png) |
-
-**7 Explorar**: árbol de descomposición del % de estrés Alto (aquí, la ruta Validación psicológica → Femenino → 18-25 → Nivel educativo) e influenciadores clave del estrés Alto.
-
-![Explorar](figuras/powerbi/p7_explorar.png)
-
-**8 Calidad**: calidad y gobierno del dato. Resultado de las 49 reglas de calidad por dimensión (39 superadas, 10 avisos y ninguna con error), completitud de cada dataset por campo, reglas con aviso y su tratamiento, y el registro de los 17 controles de carga, ETL, migración, seguridad e informe.
-
-![Calidad del dato](figuras/powerbi/p8_calidad.png)
+Las cifras no cambian. El informe completo está en PDF: [informe rediseñado](docs/entrega3_objetivo3/informe_powerbi_TFM_Estres_v2.pdf).
 
 | | |
 |---|---|
-| **9 Fuentes**: catálogo de los 12 datasets (fuente, filas, columnas, calidad y uso en el modelado) y criterio con que cada variable nativa se lleva a Bajo / Moderado / Alto ![Fuentes](figuras/powerbi/p9_fuentes.png) | **10 DASS-42**: depresión, ansiedad y estrés por género y nivel educativo (18-25 años) y estrés Alto por edad ![DASS-42](figuras/powerbi/p10_dass.png) |
+| **Resumen**: los 6 KPIs del DWH, los 4 hallazgos con un botón a su página y el nivel de estrés por bloque ![Resumen](figuras/powerbi/v2/p0_resumen.png) | **Explorador**: «Ver por» y «Medir» (parámetros de campo) eligen qué ver y qué medir; filtros de bloque, género, edad y estudios, y árbol de descomposición ![Explorador](figuras/powerbi/v2/p1_explorador.png) |
+| **Señales**: el lenguaje (LIWC por foro), la búsqueda de ayuda frente a los antecedentes familiares y el AUC del mejor modelo por fuente, con sus alertas ![Señales](figuras/powerbi/v2/p2_senales.png) | **Confianza**: las 49 reglas de calidad por dimensión (39 superadas, 10 avisos, ningún error) y la completitud de cada dataset ![Confianza](figuras/powerbi/v2/p3_confianza.png) |
 
-Los insights que salen de estas páginas, y cómo se llegó a cada uno, están en el [documento de insights](docs/entrega3_objetivo3/insights/README.md).
+**Versión entregada (Entrega 3, 20/11/2026).** Tenía 11 páginas: Inicio, Panorama, Demografía, Lenguaje, Validación, Modelos, KPIs, Explorar, Calidad, Fuentes y DASS-42. Se conserva en el historial de git (rama `entrega3/fuentes-dass-modelos`), en sus capturas ([`figuras/powerbi/`](figuras/powerbi/)) y en su [PDF](docs/entrega3_objetivo3/informe_powerbi_TFM_Estres.pdf).
 
-**Versión web interactiva:** https://claude.ai/artifact/7DuVNnNh38qLgELbcKAG8b. Reproduce el informe en el navegador, sin instalar Power BI: mismas páginas, filtros y medidas con los datos de Supabase, la página Explorar (con el botón «Ver ruta de ejemplo»), la ficha de cada dataset (con su fuente original) y una pestaña con la arquitectura de los datos, donde cada paso del recorrido abre su notebook o script en este repositorio y hay enlaces a los datos en vivo de Supabase.
+Los insights que salen del informe, y cómo se llegó a cada uno, están en el [documento de insights](docs/entrega3_objetivo3/insights/README.md). Hay dos versiones: la entregada y la v2, con las rutas del informe rediseñado.
+
+**Versión web interactiva:** https://claude.ai/artifact/7DuVNnNh38qLgELbcKAG8b. Reproduce el informe en el navegador, sin instalar Power BI, con el mismo diseño, las mismas 4 páginas, los mismos filtros y medidas y los datos de Supabase. Incluye:
+- la ficha de cada dataset, con su fuente original y su criterio de estrés;
+- una pestaña con la arquitectura de los datos, donde cada paso del recorrido abre su notebook o script en este repositorio, con enlaces a los datos en vivo de Supabase.
 
 ## Fuentes de datos
 
@@ -143,7 +142,7 @@ Requisitos: Python 3 con Jupyter, y MySQL (probado con XAMPP; base de datos `tfm
 8. Datos para Power BI: `python scripts/cargar_calidad_dato.py` (tablas de calidad del dato, a partir de los resultados del notebook 05), la vista `sql/vw_fuentes_mysql.sql` y `python scripts/exportar_mysql_cli.py`, que escribe 18 CSV en `powerbi_csv/`, que no se versiona.
 9. Informe: abre `powerbi/TFM_Estres.pbip` en Power BI Desktop. En *Transformar datos → Parámetros*, pon en `RutaCSV` la ruta absoluta de tu carpeta `powerbi_csv/` y pulsa *Actualizar*. Detalles en [la guía](docs/entrega3_objetivo3/guia_power_bi.md).
 10. Nube (opcional): copia `supabase/.env.ejemplo` como `supabase/.env` con las credenciales de tu proyecto de Supabase y ejecuta `python supabase/scripts/migrar_mysql_a_supabase.py`; después `python supabase/scripts/preparar_powerbi_supabase.py` y abre `supabase/powerbi/TFM_Estres.pbip`. Ver [supabase/README.md](supabase/README.md).
-11. Prototipo web (versión final): `python prototipo/v12/construir_prototipo.py` (lee de Supabase; `--fuente csv` para los CSV locales) y abre `prototipo/v12/prototipo_estres.html`. Para los enlaces a los datos en vivo: `python supabase/scripts/publicar_api_lectura.py` con `SUPABASE_URL` y `SUPABASE_ANON_KEY` en `supabase/.env`.
+11. Prototipo web (versión vigente): `python prototipo/v13/construir_prototipo.py` (lee de Supabase; `--fuente csv` para los CSV locales) y abre `prototipo/v13/prototipo_estres.html`. Para los enlaces a los datos en vivo: `python supabase/scripts/publicar_api_lectura.py` con `SUPABASE_URL` y `SUPABASE_ANON_KEY` en `supabase/.env`.
 
 Para regenerar el informe: `python scripts/generar_imagenes.py` y `python scripts/generar_paginas_pbir.py` (con Power BI cerrado); después `python supabase/scripts/preparar_powerbi_supabase.py` para la copia de Supabase.
 
@@ -171,6 +170,7 @@ Los notebooks y scripts SQL que pasaron por varias versiones se guardan con un �
 | `entrega3/fuentes-dass-modelos` | `sql/`, `scripts/`, `powerbi/`, `supabase/`, `prototipo/`, `docs/`, `.github/` | vista de fuentes → páginas Fuentes y DASS-42 y comparación de algoritmos → prototipo v12 → insight 9 → cita, tarea de Supabase y documentación |
 | `entrega3/sintesis` | `docs/entrega3_objetivo3/`, `tests/` | síntesis de la Entrega 3 en PDF y Markdown con sus scripts → referencias y pruebas del 19/11/2026 |
 | `memoria/indice-guia-defensa` | `docs/memoria_final/` | índice de trabajo de la memoria y guía de la defensa con sus generadores |
+| `entrega3/rediseno-powerbi` | `powerbi/`, `scripts/`, `supabase/`, `prototipo/`, `figuras/powerbi/v2/`, `docs/` | rediseño del informe tras la retroalimentación de la Entrega 3 (4 páginas, menú lateral y paneles) → prototipo v13 → documento de insights v2 → guía de defensa con las capturas nuevas |
 
 Para ver una versión anterior: `git log --oneline -- notebooks/<archivo>` y `git show <commit>:notebooks/<archivo>`, o desde la pestaña *History* del archivo en GitHub.
 
@@ -178,6 +178,7 @@ Para ver una versión anterior: `git log --oneline -- notebooks/<archivo>` y `gi
 
 - **Entrega 1 (EDA, calidad, modelo de datos) y Entrega 2 (ingesta, ETL, KPIs, modelado):** completadas. Se cargaron 334.318 filas; 319.318 pertenecen a las 9 fuentes incluidas en el modelado.
 - **Entrega 3 (Power BI e insights):** completada. Informe de Power BI (11 páginas, con calidad y gobierno del dato, fuentes, perfil DASS-42 y comparación de algoritmos; cifras validadas contra MySQL) con imágenes, obtener detalles, tooltips, filtros sincronizados, árbol de descomposición e influenciadores clave; documento de insights en Word (9 insights); base de datos migrada a Supabase y validada (19 tablas y la vista de fuentes con las mismas filas que MySQL, 7/7 cifras de control), con el informe conectado a la nube; prototipo web (versión final v12, con enlaces a los datos en vivo de Supabase, al repositorio y a las fuentes); [síntesis de la entrega](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md) en PDF. Enviada el 20/11/2026.
+- **Retroalimentación de la Entrega 3 (7,5) y rediseño del informe:** hecho en diciembre de 2026. Se pasó de 11 pestañas a 4 páginas sin scroll, con menú lateral y paneles, y se hizo una versión nueva del prototipo web (v13) y del documento de insights (v2).
 - **Memoria final y defensa:** en curso. [Índice de trabajo de la memoria y guía de la defensa](docs/memoria_final/README.md).
 
 ## Licencia

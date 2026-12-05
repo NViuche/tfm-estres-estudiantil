@@ -41,6 +41,8 @@ ref table LocalDateTable_442b04b3-3707-4e8b-975b-4f51a1c3312d
 ref table vw_fuentes
 ref table dwh_calidad_reglas
 ref table dwh_calidad_controles
+ref table Medir
+ref table 'Ver por'
 
 ref cultureInfo es-ES
 

@@ -119,6 +119,8 @@ module.exports = [
   ["TMDL y PBIR", "TMDL|PBIR", "Formatos de texto del proyecto de Power BI: TMDL guarda el modelo (tablas, relaciones, medidas) y PBIR las páginas. Al ser texto, se pueden versionar y generar con código."],
   ["Modelo semántico", "[Mm]odelo semántico", "La parte de Power BI con las tablas, relaciones y fórmulas sobre la que se construyen los gráficos."],
   ["Medida DAX", "DAX", "DAX es el lenguaje de fórmulas de Power BI. Una medida es un cálculo (por ejemplo, % de estrés Alto) que se recalcula con cada filtro."],
+  ["Parámetro de campo", "parámetros? de campo", "Selector de Power BI que deja elegir qué campo va en el eje de un gráfico (género, edad…) o qué medida se calcula, sin cambiar de página."],
+  ["Scroll", "scroll", "Desplazarse arriba y abajo por una página que no cabe entera en la pantalla."],
   ["Segmentador", "[Ss]egmentador(?:es)?", "Filtro visual de Power BI, en forma de botones o lista, para elegir por ejemplo género o edad."],
   ["Tooltip", "[Tt]ooltips?", "Recuadro emergente con información que aparece al pasar el ratón por encima de un gráfico."],
   ["Jerarquía", "[Jj]erarquías?", "Niveles anidados que se pueden desplegar en un gráfico (bloque → dataset)."],

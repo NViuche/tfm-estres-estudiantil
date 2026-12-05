@@ -1,0 +1,49 @@
+table Medir
+	lineageTag: 791e3e2a-5895-5887-84e8-ed856b7f44aa
+
+	column Medir
+		lineageTag: 83a98609-eb8e-5541-ac87-e041b4b7a24b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Medir Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Medir Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medir Campos'
+		isHidden
+		lineageTag: 18044566-7146-54a6-98df-88bba9549ba7
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Medir Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medir Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 86e3901c-b95e-5f2f-a367-1a645d295ae0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medir = calculated
+		mode: import
+		source =
+				{
+				    ("% estrés Alto", NAMEOF ( 'vw_hechos_estres'[Explorar % estrés Alto] ), 0),
+				    ("% estrés Moderado", NAMEOF ( 'vw_hechos_estres'[Explorar % estrés Moderado] ), 1),
+				    ("Registros", NAMEOF ( 'vw_hechos_estres'[Explorar registros] ), 2)
+				}
+
+	annotation PBI_Id = 8b505abe6bfe5e1ba10707b3e42295e8
+

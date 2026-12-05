@@ -70,16 +70,6 @@ cultureInfo es-ES
 			            },
 			            "Weight": 0.591
 			          }
-			        },
-			        {
-			          "% Alto": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -96,6 +86,16 @@ cultureInfo es-ES
 			          "registros": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Registros en la selección": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -111,16 +111,6 @@ cultureInfo es-ES
 			        {
 			          "% estrés alto global (sin filtros)": {
 			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "% estrés Alto global": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -274,26 +264,6 @@ cultureInfo es-ES
 			            "State": "Generated",
 			            "Weight": 0.675
 			          }
-			        },
-			        {
-			          "Ratio LIWC ansiedad (Alto / Bajo)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Ratio": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -310,16 +280,6 @@ cultureInfo es-ES
 			          "sentimiento medio": {
 			            "State": "Generated"
 			          }
-			        },
-			        {
-			          "Sentimiento": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -335,16 +295,6 @@ cultureInfo es-ES
 			        {
 			          "posts analizados": {
 			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "Posts": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -460,16 +410,6 @@ cultureInfo es-ES
 			            },
 			            "Weight": 0.599
 			          }
-			        },
-			        {
-			          "% estrés severo": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -491,16 +431,6 @@ cultureInfo es-ES
 			          "Brecha ansiedad M − H": {
 			            "State": "Generated",
 			            "Weight": 0.675
-			          }
-			        },
-			        {
-			          "Brecha ansiedad M − H (pts)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -697,16 +627,6 @@ cultureInfo es-ES
 			          }
 			        },
 			        {
-			          "Riesgo crítico, KPI 3 (%)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
 			          "Valor": {
 			            "State": "Suggested",
 			            "Source": {
@@ -776,6 +696,16 @@ cultureInfo es-ES
 			        {
 			          "modelo": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Mejor modelo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -1015,16 +945,6 @@ cultureInfo es-ES
 			          "modelos con alerta": {
 			            "State": "Generated"
 			          }
-			        },
-			        {
-			          "Datasets con alerta": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -1081,16 +1001,6 @@ cultureInfo es-ES
 			          "nombre": {
 			            "State": "Generated"
 			          }
-			        },
-			        {
-			          "KPI": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -1125,7 +1035,7 @@ cultureInfo es-ES
 			          }
 			        },
 			        {
-			          "Definición": {
+			          "Qué mide": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1204,16 +1114,6 @@ cultureInfo es-ES
 			            "Type": "Noun",
 			            "State": "Generated",
 			            "Weight": 0.99
-			          }
-			        },
-			        {
-			          "Nivel de estrés": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -2048,16 +1948,6 @@ cultureInfo es-ES
 			          "fila": {
 			            "State": "Generated",
 			            "Weight": 0.97
-			          }
-			        },
-			        {
-			          "Filas": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -4339,16 +4229,6 @@ cultureInfo es-ES
 			            "State": "Generated",
 			            "Weight": 0.97
 			          }
-			        },
-			        {
-			          "Respondentes (18-25)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -5889,16 +5769,6 @@ cultureInfo es-ES
 			            },
 			            "Weight": 0.9
 			          }
-			        },
-			        {
-			          "Registros cargados": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -5954,7 +5824,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Nivel educativo": {
+			          "Estudios": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -5993,29 +5863,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Depresión media DASS"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Depresión": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Depresión media": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_dass_severidad.ansiedad_media_dass": {
 			      "Definition": {
@@ -6024,29 +5872,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Ansiedad media DASS"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Ansiedad": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Ansiedad media": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_dass_severidad.estrés_medio_dass": {
 			      "Definition": {
@@ -6055,29 +5881,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Estrés medio DASS"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Estrés": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Estrés medio": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "vw_modelo_resultados.familia": {
 			      "Definition": {
@@ -6086,19 +5890,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "familia"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Algoritmo": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "vw_modelo_resultados.brecha_de_accuracy_media": {
 			      "Definition": {
@@ -6107,19 +5899,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Brecha de accuracy media"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Brecha": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_calidad_reglas.dimension": {
 			      "Definition": {
@@ -6173,7 +5953,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Reglas": {
+			          "Reglas evaluadas": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -6183,7 +5963,7 @@ cultureInfo es-ES
 			          }
 			        },
 			        {
-			          "Reglas evaluadas": {
+			          "Reglas": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -6204,7 +5984,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "% reglas superadas": {
+			          "% superadas": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -6225,7 +6005,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Reglas con aviso": {
+			          "Con aviso": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -6246,7 +6026,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Reglas con error": {
+			          "Con error": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -6264,19 +6044,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "regla"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Regla": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_calidad_reglas.incumplen": {
 			      "Definition": {
@@ -6285,19 +6053,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "incumplen"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Incumplen": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_calidad_reglas.pct_incumplen": {
 			      "Definition": {
@@ -6306,19 +6062,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "pct_incumplen"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "% incumplen": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_calidad_reglas.accion": {
 			      "Definition": {
@@ -6327,19 +6071,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "accion"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Tratamiento": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_calidad_controles.fase": {
 			      "Definition": {
@@ -6348,19 +6080,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "fase"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Fase": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_calidad_controles.control": {
 			      "Definition": {
@@ -6369,19 +6089,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "control"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Control": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_calidad_controles.resultado": {
 			      "Definition": {
@@ -6390,19 +6098,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "resultado"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Resultado": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_calidad_controles.estado": {
 			      "Definition": {
@@ -6411,19 +6107,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "estado"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Estado": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_calidad_controles.origen": {
 			      "Definition": {
@@ -6432,19 +6116,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "origen"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Origen": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_calidad_controles.controles_superados": {
 			      "Definition": {
@@ -6453,19 +6125,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Controles superados"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Controles superados": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dwh_calidad_controles.controles_con_aviso": {
 			      "Definition": {
@@ -6474,19 +6134,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Controles con aviso"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Controles con aviso": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "vw_fuentes.datasets": {
 			      "Definition": {
@@ -6495,19 +6143,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Datasets"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Datasets": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "vw_fuentes.datasets_incluidos": {
 			      "Definition": {
@@ -6519,7 +6155,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Incluidos en las medidas": {
+			          "Datasets incluidos": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -6540,7 +6176,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Sintéticos (excluidos)": {
+			          "Sintéticos excluidos": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -6558,19 +6194,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Columnas originales"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Columnas originales": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "vw_fuentes.variable_nativa": {
 			      "Definition": {
@@ -6582,7 +6206,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Variable de estrés de la fuente": {
+			          "Cómo mide el estrés": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -6621,10 +6245,28 @@ cultureInfo es-ES
 			          "ConceptualProperty": "fuente"
 			        }
 			      },
+			      "State": "Generated"
+			    },
+			    "vw_fuentes.n_columnas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_fuentes",
+			          "ConceptualProperty": "n_columnas"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "medir.medir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medir",
+			          "ConceptualProperty": "Medir"
+			        }
+			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Fuente": {
+			          "Medir": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -6635,17 +6277,17 @@ cultureInfo es-ES
 			        }
 			      ]
 			    },
-			    "vw_fuentes.n_columnas": {
+			    "ver_por.ver_por": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "vw_fuentes",
-			          "ConceptualProperty": "n_columnas"
+			          "ConceptualEntity": "Ver por",
+			          "ConceptualProperty": "Ver por"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Columnas": {
+			          "Ver por": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

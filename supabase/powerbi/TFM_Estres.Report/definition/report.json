@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY24SU10",
@@ -52,43 +52,53 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "fondo_inicio.png",
-          "path": "fondo_inicio.png",
+          "name": "boton_calidad.png",
+          "path": "boton_calidad.png",
           "type": "Image"
         },
         {
-          "name": "icono_factores_internos.png",
-          "path": "icono_factores_internos.png",
+          "name": "boton_explorar.png",
+          "path": "boton_explorar.png",
           "type": "Image"
         },
         {
-          "name": "icono_habitos_digitales.png",
-          "path": "icono_habitos_digitales.png",
+          "name": "boton_senales.png",
+          "path": "boton_senales.png",
           "type": "Image"
         },
         {
-          "name": "icono_percepcion_emocional.png",
-          "path": "icono_percepcion_emocional.png",
+          "name": "boton_volver.png",
+          "path": "boton_volver.png",
           "type": "Image"
         },
         {
-          "name": "icono_validacion_psicologica.png",
-          "path": "icono_validacion_psicologica.png",
+          "name": "enlace.png",
+          "path": "enlace.png",
           "type": "Image"
         },
         {
-          "name": "logo_inesdi_blanco.png",
-          "path": "logo_inesdi_blanco.png",
+          "name": "fondo_p0_inicio.png",
+          "path": "fondo_p0_inicio.png",
           "type": "Image"
         },
         {
-          "name": "logo_unie_blanco.png",
-          "path": "logo_unie_blanco.png",
+          "name": "fondo_p1_explorador.png",
+          "path": "fondo_p1_explorador.png",
           "type": "Image"
         },
         {
-          "name": "separador_blanco.png",
-          "path": "separador_blanco.png",
+          "name": "fondo_p2_senales.png",
+          "path": "fondo_p2_senales.png",
+          "type": "Image"
+        },
+        {
+          "name": "fondo_p3_confianza.png",
+          "path": "fondo_p3_confianza.png",
+          "type": "Image"
+        },
+        {
+          "name": "fondo_p8_detalle_dataset.png",
+          "path": "fondo_p8_detalle_dataset.png",
           "type": "Image"
         },
         {
@@ -106,5 +116,6 @@
     "customMemoryLimit": "1048576",
     "customTimeoutLimit": "225",
     "locale": "es-ES"
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }
