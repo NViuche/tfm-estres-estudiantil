@@ -138,7 +138,7 @@ module.exports = [
   ["Credenciales", "credenciales", "Usuario y contraseña para conectarse a un servicio."],
   ["GitHub", "GitHub(?! Actions)", "Web donde se guarda el código con su historial de versiones (git). El proyecto tiene allí un repositorio público."],
   ["Repositorio", "repositorio", "Carpeta del proyecto en GitHub con el código y la documentación, que guarda el historial de cada cambio."],
-  ["GitHub Actions", "GitHub Actions", "Servicio de GitHub que ejecuta tareas automáticas programadas. Aquí consulta la base dos veces por semana para que Supabase no la pause."],
+  ["GitHub Actions", "GitHub Actions", "Servicio de GitHub que ejecuta tareas automáticas programadas. Aquí consulta la base cada día para que Supabase no la pause."],
   ["Ramas", "ramas", "Líneas de trabajo paralelas en git que, al terminar, se fusionan con la versión principal."],
   ["Versionar", "versiona\\w*", "Guardar cada cambio con su fecha y autor para poder ver el historial y volver atrás."],
 
