@@ -106,6 +106,9 @@ Tras la retroalimentación de la Entrega 3, el informe pasó a 5 páginas + 3 oc
 | Cifras de los PDF local y de Supabase | 33,68 % de estrés Alto, 319.318 y 334.318 registros, KPIs 2,89 · 72,69 % · 49,41 % · 2,58 · 17,01 %, 49 reglas (10 avisos, 0 errores) y completitud de género 95,6 %, edad 20,7 % y estudios 15,3 %: iguales que en la versión entregada |
 | Los dos `.pbix` de entrega | Abren en la página Resumen |
 | Prototipo web v15 | Las 5 páginas (con Factores interactivo: factores con su gráfica y segmentos de 44,6 % y 40,0 %, frente al 44,5 % y el 41,2 % de Power BI), la ficha del dataset y la pestaña Arquitectura se ven bien en Edge, en modo claro y oscuro; las direcciones antiguas (`#panorama`…) llevan a la página que las sustituye; solo lleva la clave pública de Supabase |
+| Alerta de Depression Student (06/12/2026) | Texto nuevo en las 4 filas de `dwh_modelo_resultados`, en MySQL y en Supabase (0 filas con el texto anterior); CSV del Power BI local exportados de nuevo; MySQL y Supabase siguen coincidiendo en 20 de 20 tablas y vistas |
+| Prototipo web v16 | Reconstruido desde Supabase (304 celdas, 319.318 registros, 33,7 % de estrés Alto); la tabla de modelos de Señales muestra el texto nuevo de la alerta |
+| Presentación de la defensa | El .pptx (30 diapositivas) se exportó a PDF con PowerPoint y se revisaron todas: sin textos cortados ni solapados, y las cifras coinciden con la chuleta de la guía |
 
 ## Detalle de las 49 reglas
 

@@ -67,7 +67,7 @@ La tutora criticó el diseño del informe y pidió centrar el tiro: las pestaña
 - **Influenciadores clave:** se probaron dentro de Señales, pero allí solo se veían 1 o 2 factores. Tienen página propia, **Factores**, donde se ven 6 sin bajar.
 - **Qué quedó fuera del informe:** la matriz género × edad, la página DASS-42, el catálogo de fuentes, la tabla de controles y la comparación de algoritmos. Siguen en el DWH, en el notebook 09 y en el historial de git (rama `entrega3/fuentes-dass-modelos`).
 - **En cascada:**
-  - prototipo web **v13** con el mismo diseño, **v14** con la página Factores y **v15** con Factores interactivo (pestañas «Elementos influyentes clave» y «Segmentos principales», como en Power BI), publicados en el mismo enlace;
+  - prototipo web **v13** con el mismo diseño, **v14** con la página Factores y **v15** con Factores interactivo (pestañas «Elementos influyentes clave» y «Segmentos principales», como en Power BI) y **v16** con el texto de alerta de Depression Student actualizado tras la decisión del grupo («se mantiene con alerta y no se usa como evidencia»), publicados en el mismo enlace;
   - documento de insights **v2**, con las rutas y las capturas de las páginas nuevas ([`figuras/powerbi/v2/`](figuras/powerbi/v2/)); el entregado no se modifica;
   - el PDF del [informe rediseñado](docs/entrega3_objetivo3/informe_powerbi_TFM_Estres_v2.pdf);
   - la guía de defensa, con el apartado del rediseño.
