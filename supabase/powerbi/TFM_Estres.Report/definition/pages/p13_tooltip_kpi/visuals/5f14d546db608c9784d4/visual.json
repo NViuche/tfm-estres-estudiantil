@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "5f14d546db608c9784d4",
   "position": {
     "x": 6,
@@ -83,6 +83,9 @@
       ],
       "columnWidth": [
         {
+          "selector": {
+            "metadata": "dwh_kpi_catalogo.descripcion"
+          },
           "properties": {
             "value": {
               "expr": {
@@ -91,9 +94,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "dwh_kpi_catalogo.descripcion"
           }
         }
       ]
