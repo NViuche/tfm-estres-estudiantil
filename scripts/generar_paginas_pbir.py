@@ -190,7 +190,7 @@ def tabla(campos, totales=False, anchos=None):
     if not totales:
         v["objects"]["total"] = [{"properties": {"totals": lit("false")}}]
     if anchos:
-        v["objects"]["columnHeaders"] = [{"properties": {"autoSizeColumnWidth": lit("false"),
+        v["objects"]["columnHeaders"] = [{"properties": {"autoSizeColumnWidth": lit("true"),
                                                          "wordWrap": lit("true")}}]
         v["objects"]["values"] = [{"properties": {"wordWrap": lit("true")}}]
         v["objects"]["columnWidth"] = [{"selector": {"metadata": proy(c)["queryRef"]},
@@ -209,7 +209,7 @@ def matriz(filas, columnas, valores, totales=True, ancho_valor=None):
     if not totales:
         obj["subTotals"] = [{"properties": {"rowSubtotals": lit("false"), "columnSubtotals": lit("false")}}]
     if ancho_valor:
-        obj["columnHeaders"] = [{"properties": {"autoSizeColumnWidth": lit("false"), "wordWrap": lit("true")}}]
+        obj["columnHeaders"] = [{"properties": {"autoSizeColumnWidth": lit("true"), "wordWrap": lit("true")}}]
         obj["columnWidth"] = [{"selector": {"metadata": proy(c)["queryRef"]},
                                "properties": {"value": lit(f"{ancho_valor}D")}} for c, _ in valores]
     if obj:
