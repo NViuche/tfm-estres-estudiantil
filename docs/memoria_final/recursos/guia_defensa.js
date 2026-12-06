@@ -144,27 +144,27 @@ const preguntas = (lista) => lista.flatMap(([q, r]) => [
 // Reparto de las partes según el perfil de cada integrante (decidido el 04/12/2026; Raúl, pendiente de más detalle).
 // Solo la formación y el tipo de experiencia: la guía también está en el repositorio público.
 const REPARTO = {
-  1: { nombre: "Andrés Francisco García Grajales", corto: "Andrés", perfil: "Estrategia y Transformación de Negocios, con experiencia en marketing y análisis de mercado",
+  1: { nombre: "Andrés Francisco García Grajales", corto: "Andrés", apoyo: "Raúl", perfil: "Estrategia y Transformación de Negocios, con experiencia en marketing y análisis de mercado",
     claves: [
       "**La elección de los datos es un estudio de mercado:** cada fuente es un «canal» distinto del mismo fenómeno, y para comparar canales hace falta una referencia común. Esa referencia es el constructo Bajo / Moderado / Alto.",
       "**Detectar los datos sintéticos es comprobar la fiabilidad de una fuente** antes de basar una estrategia en ella, como harías con un estudio de mercado de origen dudoso.",
       "**Tú abres la defensa:** usa tu experiencia en comunicación para el «pitch» (problema → por qué importa → qué hicimos). La primera impresión del tribunal sale de aquí."] },
-  2: { nombre: "Roberto Mario Brochero López", corto: "Roberto", perfil: "Ingeniería Industrial, con experiencia en calidad, seguimiento de indicadores y mejora continua",
+  2: { nombre: "Roberto Mario Brochero López", corto: "Roberto", apoyo: "Raúl y Nicolás", perfil: "Ingeniería Industrial, con experiencia en calidad, seguimiento de indicadores y mejora continua",
     claves: [
       "**Las 49 reglas son un plan de control de calidad:** cada una tiene un criterio de aceptación, una inspección automática, un resultado (OK, aviso o error) y una acción correctiva.",
       "**La plantilla común de 5 pasos es estandarizar el proceso:** el mismo procedimiento en todas las fuentes hace que los resultados sean comparables.",
       "**Los 10 avisos son como no conformidades menores** con su tratamiento definido; ningún error equivale a ningún lote rechazado."] },
-  3: { nombre: "Obed Isaí Alvarado Núñez", corto: "Obed", perfil: "Contabilidad, con experiencia en FP&A, control de costes, reporting financiero y datos maestros en SAP",
+  3: { nombre: "Obed Isaí Alvarado Núñez", corto: "Obed", apoyo: "Roberto", perfil: "Contabilidad, con experiencia en FP&A, control de costes, reporting financiero y datos maestros en SAP",
     claves: [
       "**Las dimensiones conformes son datos maestros:** igual que unos centros de coste comunes permiten consolidar varias unidades de negocio, un género, una edad y unos estudios comunes permiten consolidar las 12 fuentes.",
       "**La respuesta a la tutora es como una migración de datos maestros:** se rehízo la estructura (modelo v2) para que el informe consolidado funcionara.",
       "**Los KPIs con histórico son como un cierre mensual,** con cada cálculo registrado y fechado, y comparar MySQL con Supabase es una conciliación."] },
-  4: { nombre: "Raúl Cervantes Iglesias", corto: "Raúl", perfil: "Ingeniería Biomédica, con experiencia en ingeniería clínica, equipos médicos y software de análisis de señales",
+  4: { nombre: "Raúl Cervantes Iglesias", corto: "Raúl", apoyo: "Nicolás", perfil: "Ingeniería Biomédica, con experiencia en ingeniería clínica, equipos médicos y software de análisis de señales",
     claves: [
       "**El AUC y la curva ROC son la métrica de las pruebas diagnósticas:** explícalo como la capacidad de una prueba para distinguir casos con y sin la condición, que conoces del entorno clínico.",
       "**El NLP es análisis de señales aplicado al texto:** igual que se extraen rasgos de una señal biomédica con ruido, LIWC y TF-IDF extraen del texto los rasgos que delatan el estrés. Las escalas GAD-7 y DASS-42 son instrumentos clínicos validados con puntos de corte oficiales.",
       "**Como en el mantenimiento predictivo, un modelo anticipa, no garantiza:** la señal es moderada (AUC 0,73-0,84). Y con tu experiencia en normativa médica puedes defender que un resultado demasiado perfecto (AUC 0,998) es una alerta y que estos modelos son de investigación, no de diagnóstico."] },
-  5: { nombre: "Santiago Nicolas Viuche Pinilla", corto: "Nicolas", perfil: "Ingeniería de Telecomunicaciones, con experiencia en ciberseguridad, redes y automatización",
+  5: { nombre: "Santiago Nicolas Viuche Pinilla", corto: "Nicolas", apoyo: "Andrés y Obed", perfil: "Ingeniería de Telecomunicaciones, con experiencia en ciberseguridad, redes y automatización",
     claves: [
       "**La arquitectura es tu terreno:** conexiones cliente-servidor, cifrado SSL, la API y por qué el conector de MySQL no servía.",
       "**La seguridad sigue el principio de mínimo privilegio:** usuario de solo lectura, credenciales fuera del repositorio y una API que solo expone vistas agregadas.",
@@ -175,9 +175,9 @@ const REPARTO = {
 const portadaParte = (n, titulo, entrega, minutos, objetivo) => [
   nuevaSeccion() || new Paragraph({ pageBreakBefore: true, heading: HeadingLevel.HEADING_1, spacing: { after: 60 },
     children: [new TextRun(`Parte ${n}. ${titulo}`)] }),
-  new Table({ width: { size: ANCHO, type: WidthType.DXA }, columnWidths: [3023, 3023, 3024], rows: [new TableRow({ children:
-    [["Integrante", REPARTO[n].nombre], ["Corresponde a", entrega], ["Tiempo en la defensa", `${minutos} minutos`]].map(([k, v]) =>
-      new TableCell({ width: { size: 3023, type: WidthType.DXA }, borders: bordes, shading: { type: ShadingType.CLEAR, color: "auto", fill: "F5F7FA" },
+  new Table({ width: { size: ANCHO, type: WidthType.DXA }, columnWidths: [2900, 2290, 1830, 2050], rows: [new TableRow({ children:
+    [["Integrante", REPARTO[n].nombre, 2900], ["Corresponde a", entrega, 2290], ["Tiempo en la defensa", `${minutos} minutos`, 1830], ["Apoyo en las preguntas", REPARTO[n].apoyo, 2050]].map(([k, v, ancho]) =>
+      new TableCell({ width: { size: ancho, type: WidthType.DXA }, borders: bordes, shading: { type: ShadingType.CLEAR, color: "auto", fill: "F5F7FA" },
         margins: { top: 60, bottom: 60, left: 100, right: 100 },
         children: [new Paragraph({ spacing: { after: 0 }, children: [t(k, { size: 16, color: GRIS })] }),
           new Paragraph({ spacing: { after: 0 }, children: [b(v, { size: 20 })] })] })) })] }),
@@ -742,9 +742,10 @@ const transversales = [
   p("Preguntas sobre el proyecto en conjunto, que puede responder cualquiera. Conviene acordar quién toma cada una."),
   ...preguntas([
     ["¿Qué es lo más original del proyecto?", "La integración de fuentes heterogéneas sin identificador común mediante dimensiones conformes y un constructo común, el tratamiento de la calidad del dato como resultado (detectar sintéticos y un dataset sospechoso) y la arquitectura completa: de MySQL local a la nube, al Power BI y a un servicio web, con las mismas cifras y todo versionado en GitHub."],
-    ["¿Qué haríais diferente si empezarais de nuevo?", "Buscar o recoger datos con un identificador común y longitudinales, para estudiar causas y evolución; diseñar las dimensiones conformes desde el principio (llegaron tras la retroalimentación); y priorizar fuentes estrictamente estudiantiles."],
+    ["¿Qué haríais diferente si empezarais de nuevo?", "Buscar o recoger datos con un identificador común y longitudinales, para estudiar causas y evolución; diseñar las dimensiones conformes desde el principio (llegaron tras la retroalimentación); diseñar el informe por preguntas desde la primera versión; fijar las versiones de las librerías desde el primer día; y priorizar fuentes estrictamente estudiantiles."],
     ["¿Qué aprendisteis de la retroalimentación de la tutora?", "Que sin dimensiones comunes un proyecto con muchas fuentes se fragmenta. La corrección (modelo v2, constructo común, política de sintéticos) es lo que permitió el informe unificado de la Entrega 3."],
-    ["¿Cómo os organizasteis como grupo?", "Acordadlo antes y respondedlo con hechos: quién hizo qué parte, cómo se repartieron las entregas, cómo se revisó el trabajo y cómo se usó el repositorio."],
+    ["¿Cómo os organizasteis como grupo?", "Por áreas, con un responsable y un apoyo en cada una (tabla de reparto de la memoria, apartado 3.3). Nicolás coordinó y llevó la calidad del dato, el modelado, la nube y el servicio web, y los insights; Raúl, la propuesta, el análisis exploratorio de los bloques 3 y 4 y el NLP; Roberto, el análisis de los bloques 1 y 2 y el ETL con los KPIs; Obed, el modelo de datos; Andrés apoyó la propuesta, el análisis exploratorio, la calidad y la nube. El Power BI y el repositorio fueron trabajo de todos. Usamos un repositorio en GitHub con una rama por entrega, unas cifras oficiales comunes y un registro de cambios que revisaba el coordinador."],
+    ["¿Cuánto costaría hacer este proyecto?", "En licencias, nada: todas las herramientas son gratuitas (Python, MySQL, Power BI Desktop, Supabase y GitHub). El coste es el tiempo: el TFM vale 10 ECTS, unas 250 horas por persona y 1.250 para el grupo (Real Decreto 1125/2003). A una tarifa de referencia de 13,2 €/hora, la de un analista de datos junior, serían unos 16.460 €."],
     ["¿Cuál es la utilidad práctica?", "Ayudar a servicios de bienestar universitarios a priorizar colectivos y factores, y apoyar la detección temprana por vías indirectas, como el lenguaje, justo donde la persona no pide ayuda."],
     ["¿Qué limitación os preocupa más?", "La comparabilidad entre fuentes: cada una mide el estrés a su manera y con poblaciones distintas. Lo mitigamos comparando tendencias dentro de cada fuente y documentando el criterio de cada una."],
   ]),
@@ -759,6 +760,7 @@ const chuleta = [
     ["Datos", "11 datasets · 12 ficheros · 4 bloques", "Dreaddit en entrenamiento y prueba"],
     ["Datos", "334.318 · 319.318", "Registros cargados · registros de las 9 fuentes reales"],
     ["Datos", "3 sintéticos (15.000 registros)", "Student Habits, Social Media/Sleep, Lifestyle"],
+    ["Proyecto", "1.250 horas · 16.460 €", "Horas estimadas (10 ECTS × 25 h × 5 personas) y coste a 13,2 €/hora"],
     ["Calidad", "49 reglas: 39 OK, 10 avisos, 0 errores", "Reglas de calidad del dato"],
     ["Calidad", "17 controles: 14 OK, 3 avisos", "Carga, ETL, migración, seguridad e informe"],
     ["Calidad", "Género 95,6 % · edad 20,7 % · estudios 15,3 %", "Completitud de las dimensiones"],

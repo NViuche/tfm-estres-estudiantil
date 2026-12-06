@@ -2,9 +2,9 @@
 
 Versión web del informe de Power BI en un único HTML: las mismas páginas, filtros y medidas. Los datos van incrustados en el archivo, así que se abre sin conexión.
 
-Cada versión vive en su propia carpeta (`v1/`, `v2/`, …); las anteriores no se modifican. La versión vigente es **`v15/`**; la `v12/` es la que acompañó a la Entrega 3.
+Cada versión vive en su propia carpeta (`v1/`, `v2/`, …); las anteriores no se modifican. La versión vigente es **`v16/`**; la `v12/` es la que acompañó a la Entrega 3.
 
-**Versión publicada:** https://claude.ai/artifact/7DuVNnNh38qLgELbcKAG8b. Muestra la versión vigente (`v15/`); cada corrección o versión nueva se publica en este mismo enlace.
+**Versión publicada:** https://claude.ai/artifact/7DuVNnNh38qLgELbcKAG8b. Muestra la versión vigente (`v16/`); cada corrección o versión nueva se publica en este mismo enlace.
 
 | Versión | Fecha | Contenido |
 |---|---|---|
@@ -22,7 +22,8 @@ Cada versión vive en su propia carpeta (`v1/`, `v2/`, …); las anteriores no s
 | `v12/` | 16/11/2026 | Versión de la Entrega 3. La v11 con las mejoras del Power BI: página **9 Fuentes** (catálogo de los 12 datasets con su enlace de descarga y el criterio con que cada variable nativa se lleva a Bajo / Moderado / Alto), página **10 DASS-42** (depresión, ansiedad y estrés por género y estudios, y estrés Alto por edad) y, en **5 Modelos**, la comparación de los tres algoritmos clásicos en las 8 fuentes (AUC y sobreajuste) |
 | `v13/` | 05/12/2026 | El informe rediseñado tras la retroalimentación de la Entrega 3, como el Power BI: menú lateral con icono por página, cabecera blanca con los logos y la fuente, y paneles sobre fondo gris. 4 páginas: **Resumen** (6 KPIs con su definición e histórico al pasar el ratón, 4 hallazgos con botón a su página y nivel de estrés por bloque), **Explorador** («Ver por» y «Medir», filtros, 3 cifras y árbol de descomposición sin «No reportado»), **Señales** (LIWC, búsqueda de ayuda y AUC con sus alertas) y **Confianza** (reglas de calidad y completitud). Se mantienen la ficha del dataset (ahora con su criterio de estrés) y la pestaña «Arquitectura». Los enlaces a las páginas antiguas (`#panorama`, `#modelos`…) llevan a la página nueva que las sustituye |
 | `v14/` | 05/12/2026 | La v13 con la página **Factores**, como el Power BI de 5 páginas: los influenciadores clave (qué valores de género, edad, estudios y bloque elevan la probabilidad de cada nivel de estrés), con el % de estrés Alto de referencia y cómo leerlos. Se calculan sobre todos los registros, sin los filtros del Explorador. El enlace antiguo `#influenciadores` lleva a esta página |
-| `v15/` | 05/12/2026 | **Versión vigente.** La v14 con Factores interactivo, como el visual de Power BI. En **Elementos influyentes clave**, al pulsar un factor se ve su gráfica frente a la media, con el valor elegido resaltado y la opción «Mostrar solo los valores que son influyentes». En **Segmentos principales**, las burbujas son grupos con varios factores a la vez, cada uno con sus condiciones, su % frente a la media y su peso en los datos. Los segmentos salen de un árbol de decisión sencillo (hasta 4 cortes y al menos el 2 % de los registros). Con «Alto» da 44,6 % y 40,0 %, frente al 44,5 % y el 41,2 % de Power BI |
+| `v15/` | 05/12/2026 | La v14 con Factores interactivo, como el visual de Power BI. En **Elementos influyentes clave**, al pulsar un factor se ve su gráfica frente a la media, con el valor elegido resaltado y la opción «Mostrar solo los valores que son influyentes». En **Segmentos principales**, las burbujas son grupos con varios factores a la vez, cada uno con sus condiciones, su % frente a la media y su peso en los datos. Los segmentos salen de un árbol de decisión sencillo (hasta 4 cortes y al menos el 2 % de los registros). Con «Alto» da 44,6 % y 40,0 %, frente al 44,5 % y el 41,2 % de Power BI |
+| `v16/` | 06/12/2026 | **Versión vigente.** La v15 con el texto de alerta de Depression Student actualizado en la base de datos tras la decisión del grupo: «AUC cercano a 1: posible etiqueta generada por fórmula; se mantiene con alerta y no se usa como evidencia» (antes decía «consultar con el tutor»). Se ve en la tabla de modelos de **Señales** |
 
 ## Archivos de cada versión
 
@@ -30,4 +31,4 @@ Cada versión vive en su propia carpeta (`v1/`, `v2/`, …); las anteriores no s
 |---|---|---|
 | `prototipo_estres.html` | todas | El prototipo. Se abre con doble clic |
 | `construir_prototipo.py` | todas | Vuelve a incrustar los datos. Desde la v11 también incrusta las tablas de calidad del dato y la completitud por dataset. Desde la v9 rellena los enlaces a Supabase con `SUPABASE_URL` y la clave pública de `supabase/.env` (`--solo-enlaces` actualiza solo los enlaces). Por defecto lee de Supabase con el usuario de solo lectura (`../../supabase/.env`); con `--fuente csv` lee los CSV que usa el Power BI local. Desde la v3 también incrusta los iconos y el logo de `local_xampp/powerbi/imagenes` |
-| `exportar_arquitectura.py` | v2 a v15 | Vuelve a incrustar la estructura de tablas de la pestaña «Arquitectura» (columnas, claves y filas) leyendo MySQL. Solo hace falta si cambia la estructura de la base |
+| `exportar_arquitectura.py` | v2 a v16 | Vuelve a incrustar la estructura de tablas de la pestaña «Arquitectura» (columnas, claves y filas) leyendo MySQL. Solo hace falta si cambia la estructura de la base |

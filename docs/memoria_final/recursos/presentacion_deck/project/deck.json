@@ -1,0 +1,89 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-06T00:40:00Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Defensa del TFM: estrés estudiantil",
+ "cover": "portada",
+ "order": [
+  "portada",
+  "agenda",
+  "p1",
+  "problema",
+  "objetivos",
+  "bloques",
+  "sinteticos",
+  "enfoque",
+  "p2",
+  "plantilla",
+  "patrones",
+  "smmh",
+  "p3",
+  "retro",
+  "filtro",
+  "kpis",
+  "p4",
+  "metodo",
+  "resultados",
+  "nlp",
+  "alerta",
+  "p5",
+  "arquitectura",
+  "rediseno",
+  "demo",
+  "factores",
+  "insights",
+  "conclusiones",
+  "limites",
+  "gracias"
+ ],
+ "sections": {
+  "s0": {
+   "description": "Portada y recorrido de la exposición",
+   "start": "portada"
+  },
+  "s1": {
+   "description": "Parte 1: El problema, los objetivos y los datos (Andrés)",
+   "start": "p1"
+  },
+  "s2": {
+   "description": "Parte 2: Análisis exploratorio y calidad del dato (Roberto)",
+   "start": "p2"
+  },
+  "s3": {
+   "description": "Parte 3: Modelo de datos, ETL y KPIs (Obed)",
+   "start": "p3"
+  },
+  "s4": {
+   "description": "Parte 4: Modelado predictivo y NLP (Raúl)",
+   "start": "p4"
+  },
+  "s5": {
+   "description": "Parte 5: Power BI, nube, web e insights (Nicolás)",
+   "start": "p5"
+  },
+  "s6": {
+   "description": "Preguntas del tribunal",
+   "start": "gracias"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

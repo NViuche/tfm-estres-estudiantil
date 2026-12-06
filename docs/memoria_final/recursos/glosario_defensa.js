@@ -40,7 +40,7 @@ module.exports = [
   ["Ítem", "ítems?", "Cada pregunta de un cuestionario."],
   ["Umbral", "umbral(?:es)?", "Valor de corte a partir del cual se asigna una categoría (por ejemplo, GAD-7 ≥ 10 = ansiedad Alta)."],
   ["Reddit y subreddit", "Reddit|subreddits?", "Reddit es una red social de foros. Cada foro temático es un subreddit, como r/anxiety o r/stress."],
-  ["Dreaddit", "Dreaddit", "Dataset de 3.553 textos de Reddit que personas etiquetaron a mano como «con estrés» o «sin estrés»."],
+  ["Dreaddit", "Dreaddit", "Dataset de textos de Reddit que personas etiquetaron a mano como «con estrés» o «sin estrés»: 3.549 válidos (2.834 de entrenamiento y 715 de prueba)."],
   ["NLP", "NLP|procesamiento (?:de|del) lenguaje(?: natural)?", "Procesamiento del lenguaje natural: técnicas para que un programa analice textos escritos por personas."],
   ["LIWC", "LIWC", "Diccionario psicolingüístico que cuenta cuántas palabras de un texto pertenecen a cada categoría (ansiedad, emoción negativa, pronombres…). Tiene licencia de pago."],
   ["Sentimiento", "sentimiento", "Puntuación del tono de un texto, de negativo a positivo."],

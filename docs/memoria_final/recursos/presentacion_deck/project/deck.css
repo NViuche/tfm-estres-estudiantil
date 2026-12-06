@@ -1,0 +1,60 @@
+:root{--oscuro:#0F2A44;--claro:#F5F7FA;--blanco:#FCFCFB;--azul:#1F5C99;--teal:#2E7D7A;--coral:#B5523B;--tinta:#1C2733;--suave:#4A5868;--linea:#D5DCE4;--azul-claro:#BFD3EA}
+section{padding:128px 128px 160px;font-family:'Inter',Arial,sans-serif;color:var(--tinta);display:flex;flex-direction:column;gap:40px}
+section.clara{background:var(--claro)}
+section.oscura{background:var(--oscuro);color:var(--blanco)}
+h1{font-family:'Space Grotesk',Arial,sans-serif;font-size:96px;line-height:1.05;font-weight:700;margin:0;color:var(--blanco)}
+h2{font-family:'Space Grotesk',Arial,sans-serif;font-size:60px;line-height:1.1;font-weight:700;margin:0;color:var(--oscuro)}
+h3{font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;line-height:1.2;font-weight:700;margin:0;color:var(--azul)}
+p{margin:0}
+.ceja{font-size:24px;font-weight:600;color:var(--azul);margin-bottom:-16px}
+.ceja.clara{color:var(--azul-claro)}
+.sub{font-size:32px;line-height:1.35;color:var(--azul-claro)}
+.pie{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.pie p{font-size:24px;color:var(--suave)}
+.portada{justify-content:space-between}
+.portada .logos{display:flex;align-items:center;gap:48px}
+.portada .titulo{display:flex;flex-direction:column;gap:32px}
+.portada h1{font-size:88px}
+.integrantes{font-size:26px;color:var(--blanco)}
+.programa{font-size:24px;color:var(--azul-claro)}
+.separador{justify-content:center;gap:40px}
+.separador h1{font-size:112px}
+.agenda{display:flex;flex-direction:column}
+.agenda .fila{display:flex;align-items:center;gap:40px;padding:26px 0;border-top:2px solid var(--linea)}
+.agenda .num{font-family:'Space Grotesk',Arial,sans-serif;font-size:60px;font-weight:700;color:var(--azul);width:80px}
+.agenda .tema{font-size:32px;flex:1;color:var(--tinta)}
+.agenda .quien{font-size:32px;font-weight:600;width:240px;color:var(--oscuro)}
+.agenda .min{font-size:26px;width:140px;text-align:right;color:var(--suave)}
+.frase{font-family:'Space Grotesk',Arial,sans-serif;font-size:60px;line-height:1.15;font-weight:500;color:var(--azul);max-width:1560px}
+.frase.coral{color:var(--coral)}
+.cuerpo{font-size:32px;line-height:1.4;color:var(--suave);max-width:1500px}
+.nota{font-size:26px;line-height:1.4;color:var(--suave)}
+.cifras{display:grid;gap:32px}
+.cifras.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cifras.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cifras.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cifra{display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--azul);padding-top:20px}
+.cifra .v{font-family:'Space Grotesk',Arial,sans-serif;font-size:96px;line-height:1.05;font-weight:700;color:var(--oscuro)}
+.cifra .e{font-size:26px;line-height:1.35;color:var(--suave)}
+.cifras.c3 .cifra .v{font-size:88px}
+.tarjetas{display:grid;gap:32px}
+.tarjetas.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tarjetas.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tarjetas.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tarjeta{background:var(--blanco);border:2px solid var(--linea);border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:16px}
+.tarjeta p{font-size:26px;line-height:1.4;color:var(--tinta)}
+.tarjetas.compacta{gap:24px}
+.tarjetas.compacta .tarjeta{padding:24px 28px;gap:8px}
+.tarjetas.compacta h3{font-size:26px}
+.tarjetas.compacta .tarjeta p{font-size:24px;line-height:1.3}
+table{border-collapse:collapse;width:1664px}
+th{font-size:24px;font-weight:600;text-align:left;color:var(--suave);padding:0 24px 16px 0;border-bottom:3px solid var(--oscuro)}
+td{font-size:28px;line-height:1.35;padding:22px 24px 22px 0;border-bottom:2px solid var(--linea);vertical-align:top}
+td.primera{font-weight:600;color:var(--oscuro);width:760px}
+.partido{display:flex;gap:56px;align-items:flex-start}
+.marco{background:var(--blanco);border:2px solid var(--linea);border-radius:12px;padding:12px;display:flex;justify-content:center}
+.marco.ancho{align-self:center}
+.marco img{object-fit:contain}
+.lado{display:flex;flex-direction:column;gap:24px;flex:1}
+.lado .cifra .v{font-size:88px}
+.punto{font-size:28px;line-height:1.35;padding-left:24px;border-left:4px solid var(--teal)}
