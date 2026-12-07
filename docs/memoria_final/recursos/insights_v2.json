@@ -162,7 +162,7 @@
   "partes": [
    [
     "Qué muestra",
-    "En las seis fuentes sin alertas, el mejor modelo de cada una obtiene un AUC de entre 0,763 (DASS-42) y 0,838 (Dreaddit), con una media de 0,786. Dos fuentes tienen alerta: Depression Student (AUC 0,998) y Academic Stress (140 registros, cuyo accuracy no supera al baseline)."
+    "En las seis fuentes sin alertas, el mejor modelo de cada una obtiene un AUC de entre 0,763 (DASS-42) y 0,838 (Dreaddit), con una media de 0,786. Dos fuentes tienen alerta: Depression Student (AUC 0,998) y Academic Stress (140 registros, cuyo accuracy no supera al baseline). El rango de 0,73 a 0,84 que se cita en el resto de la memoria incluye Academic Stress (0,729); sin las dos alertas, el rango es de 0,76 a 0,84."
    ],
    [
     "Cómo se encontró",
@@ -170,7 +170,7 @@
    ],
    [
     "Comprobación",
-    "Un AUC de 0,998 en datos de encuesta no es creíble: apunta a que la etiqueta se generó con una fórmula a partir de las propias variables. Por eso el KPI 3 de riesgo crítico (72,69 %), calculado sobre Depression Student, se lee con esa advertencia. Los KPIs son reproducibles: las 3 ejecuciones guardadas dan los mismos valores (al pasar el ratón por un KPI del Resumen aparece su histórico)."
+    "Un AUC de 0,998 en datos de encuesta no es creíble como resultado: es un indicio, no una prueba, de que la etiqueta se generó con una fórmula a partir de las propias variables (apartado 4.3.4). Por eso el KPI 3 de riesgo crítico (72,69 %), calculado sobre Depression Student, se lee con esa advertencia. Los KPIs son reproducibles: las 3 ejecuciones guardadas dan los mismos valores (al pasar el ratón por un KPI del Resumen aparece su histórico)."
    ],
    [
     "Qué implica",
@@ -178,7 +178,7 @@
    ],
    [
     "Cautela",
-    "Tres tareas tienen menos de 600 registros, así que sus métricas varían mucho entre particiones."
+    "Cuatro tareas tienen menos de 600 registros, así que sus métricas varían mucho entre particiones."
    ]
   ]
  },
@@ -187,11 +187,11 @@
   "partes": [
    [
     "Qué muestra",
-    "De las 49 reglas de calidad evaluadas sobre los 12 datasets antes de la carga, 39 se cumplen (79,6 %), 10 dan aviso y ninguna da error. Los avisos se concentran en validez (5) y completitud (4), y cada uno tiene un tratamiento documentado. De los 17 controles de carga, ETL, migración, seguridad e informe, 14 se superan y 3 quedan como avisos conocidos. El problema no está en la calidad de los valores sino en lo que cada fuente recoge: sobre los 334.318 registros, el género está informado en el 95,6 %, pero la edad solo en el 20,7 % y el nivel educativo en el 15,3 %."
+    "De las 49 reglas de calidad evaluadas sobre los 12 ficheros (11 datasets) antes de la carga, 39 se cumplen (79,6 %), 10 dan aviso y ninguna da error. Los avisos se concentran en validez (5) y completitud (4), y cada uno tiene un tratamiento documentado. De los 17 controles de carga, ETL, migración, seguridad e informe, 14 se superan y 3 quedan como avisos conocidos. El problema no está en la calidad de los valores sino en lo que cada fuente recoge: sobre los 334.318 registros, el género está informado en el 95,6 %, pero la edad solo en el 20,7 % y el nivel educativo en el 15,3 %."
    ],
    [
     "Cómo se encontró",
-    "En la página Confianza, las tarjetas resumen el resultado de las reglas, y el gráfico «Reglas por dimensión de calidad» muestra dónde se concentran los avisos. En la tabla «Completitud por dataset», la columna Edad del Mental Health Dataset marca un 0,0 %: esa fuente, que aporta el 78 % de los registros, no informa la edad ni los estudios. El registro de controles está en la tabla dwh_calidad_controles del DWH."
+    "En la página Confianza, las tarjetas resumen el resultado de las reglas, y el gráfico «Reglas por dimensión de calidad» muestra dónde se concentran los avisos. En la tabla «Completitud por dataset», la columna Edad del Mental Health Dataset marca un 0,0 %: esa fuente, que aporta el 78 % de los 334.318 registros cargados (el 81,8 % de los 319.318 de fuentes reales), no informa la edad ni los estudios. El registro de controles está en la tabla dwh_calidad_controles del DWH."
    ],
    [
     "Comprobación",
@@ -220,7 +220,7 @@
    ],
    [
     "Comprobación",
-    "Diferencia de AUC entre el mejor modelo y la Regresión Logística: 0,014 en Academic Stress y en Student Mental Health Survey, 0,005 en Mental Health Dataset y en Social Media and Mental Health, 0,003 en Dreaddit (frente al modelo híbrido) y 0,001 en DASS-42. El accuracy engaña con clases desbalanceadas: en Student Anxiety GAD-7, XGBoost logra 0,832 de accuracy frente al 0,827 del baseline que siempre predice la clase mayoritaria, aunque su AUC es 0,756. Por eso el informe compara los modelos por AUC."
+    "Diferencia de AUC entre el mejor modelo y la Regresión Logística: 0,014 en Academic Stress y en Student Mental Health Survey, 0,005 en Mental Health Dataset y en Social Media and Mental Health, 0,003 en Dreaddit (frente al modelo híbrido) y 0,001 en DASS-42 (diferencias calculadas con el AUC redondeado a tres decimales). El accuracy engaña con clases desbalanceadas: en Student Anxiety GAD-7, XGBoost logra 0,832 de accuracy frente al 0,827 del baseline que siempre predice la clase mayoritaria, aunque su AUC es 0,756. Por eso el informe compara los modelos por AUC."
    ],
    [
     "Qué implica",
