@@ -1,6 +1,6 @@
 # TFM — Análisis multidimensional del estrés estudiantil
 
-Trabajo Final de Máster en Business Analytics e Inteligencia Artificial (UNIE / INESDI). Analiza el estrés estudiantil a partir de 12 datasets públicos organizados en 4 bloques: factores internos, hábitos digitales, percepción emocional y validación psicológica. Cada fuente se estudia por separado y todas se comparan a través de un constructo común de nivel de estrés (Bajo / Moderado / Alto), sobre un modelo en estrella en MySQL, notebooks de Python y un informe de Power BI.
+Trabajo Final de Máster en Business Analytics e Inteligencia Artificial (UNIE / INESDI). Analiza el estrés estudiantil a partir de 11 datasets públicos (12 ficheros) organizados en 4 bloques: factores internos, hábitos digitales, percepción emocional y validación psicológica. Cada fuente se estudia por separado y todas se comparan a través de un constructo común de nivel de estrés (Bajo / Moderado / Alto), sobre un modelo en estrella en MySQL, notebooks de Python y un informe de Power BI.
 
 **Equipo:** Obed Isaí Alvarado Núñez, Roberto Mario Brochero López, Raúl Cervantes Iglesias, Andrés Francisco García Grajales, Santiago Nicolas Viuche Pinilla.
 
@@ -71,7 +71,7 @@ flowchart LR
 | Nube | [`supabase/`](supabase/README.md) |
 | Informe | [`powerbi/`](powerbi/), [guía de Power BI](docs/entrega3_objetivo3/guia_power_bi.md) y [prototipo web](prototipo/README.md) |
 
-La capa de consumo es la estrella que lee Power BI: un hecho, `vw_hechos_estres`, con 334.318 filas de los 12 datasets, y 5 dimensiones.
+La capa de consumo es la estrella que lee Power BI: un hecho, `vw_hechos_estres`, con 334.318 filas de los 11 datasets, y 5 dimensiones.
 
 ![Capa de consumo en estrella](figuras/diagramas/corregidos/esquema_estrella_powerbi_ERD.png)
 
@@ -180,7 +180,7 @@ Para ver una versión anterior: `git log --oneline -- notebooks/<archivo>` y `gi
 ## Estado
 
 - **Entrega 1 (EDA, calidad, modelo de datos) y Entrega 2 (ingesta, ETL, KPIs, modelado):** completadas. Se cargaron 334.318 filas; 319.318 pertenecen a las 9 fuentes incluidas en el modelado.
-- **Entrega 3 (Power BI e insights):** completada. Informe de Power BI (11 páginas, con calidad y gobierno del dato, fuentes, perfil DASS-42 y comparación de algoritmos; cifras validadas contra MySQL) con imágenes, obtener detalles, tooltips, filtros sincronizados, árbol de descomposición e influenciadores clave; documento de insights en Word (9 insights); base de datos migrada a Supabase y validada (19 tablas y la vista de fuentes con las mismas filas que MySQL, 7/7 cifras de control), con el informe conectado a la nube; prototipo web (versión final v12, con enlaces a los datos en vivo de Supabase, al repositorio y a las fuentes); [síntesis de la entrega](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md) en PDF. Enviada el 19/11/2026.
+- **Entrega 3 (Power BI e insights):** completada. Lo que se entregó: informe de Power BI (11 páginas, con calidad y gobierno del dato, fuentes, perfil DASS-42 y comparación de algoritmos; cifras validadas contra MySQL) con imágenes, obtener detalles, tooltips, filtros sincronizados, árbol de descomposición e influenciadores clave; documento de insights en Word (9 insights); base de datos migrada a Supabase y validada (19 tablas y la vista de fuentes con las mismas filas que MySQL, 7/7 cifras de control), con el informe conectado a la nube; prototipo web (versión final v12, con enlaces a los datos en vivo de Supabase, al repositorio y a las fuentes); [síntesis de la entrega](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md) en PDF. Enviada el 19/11/2026.
 - **Retroalimentación de la Entrega 3 (7,5) y rediseño del informe:** hecho en diciembre de 2026. Se pasó de 11 pestañas a 5 páginas sin scroll, con menú lateral y paneles (la quinta, Factores, recupera los influenciadores clave), y se hicieron versiones nuevas del prototipo web (v13 a v16) y del documento de insights (v2).
 - **Memoria final y defensa:** en curso. [Índice de trabajo de la memoria y guía de la defensa](docs/memoria_final/README.md).
 

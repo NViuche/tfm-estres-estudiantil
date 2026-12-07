@@ -8,8 +8,8 @@ Enviada el 09/07/2026 y calificada con un **7,5**. La tutora valoró el reto de 
 
 | Observación de la tutora | Cómo se resolvió |
 |---|---|
-| El modelo entidad-relación queda por debajo del nivel de un máster y las claves genéricas `registro_id` son poco legibles | Modelo v2 con claves semánticas (p. ej. `id_encuesta_estres`, `id_respondente_dass`): 7 dimensiones y tablas de hechos por fuente ([`sql/modelo_datos_mysql.sql`](sql/modelo_datos_mysql.sql)). La v1 criticada se conserva en el historial (rama `entrega1/modelo-datos`) |
-| Sin un identificador común, el TFM corre el riesgo de fragmentarse en 4 o 5 mini-proyectos | Arquitectura hub-and-spoke: 11 tablas de hechos unificadas en la vista `vw_hechos_estres` (UNION ALL) |
+| El modelo entidad-relación queda por debajo del nivel de un máster y las claves genéricas `registro_id` son poco legibles | Modelo v2 con claves semánticas (p. ej. `id_encuesta_estres`, `id_respondente_dass`): 8 dimensiones y 12 tablas de hechos por fuente, 20 tablas en total ([`sql/modelo_datos_mysql.sql`](sql/modelo_datos_mysql.sql)). La v1 criticada se conserva en el historial (rama `entrega1/modelo-datos`) |
+| Sin un identificador común, el TFM corre el riesgo de fragmentarse en 4 o 5 mini-proyectos | Arquitectura hub-and-spoke: 11 tablas de hechos (todas menos `b4_dass_item`, que no va en la estrella) unificadas en la vista `vw_hechos_estres` (UNION ALL) |
 | Hechos ligados solo a dimensiones de metadatos (`dim_bloque`, `dim_dataset`): silos que impiden un filtro global en Power BI | 4 dimensiones conformes: `dim_genero`, `dim_rango_edad`, `dim_nivel_educativo` y `dim_nivel_estres` (miembro «No reportado» con id 0). Verificado con el filtro «mujeres de 18–25 con estrés Alto»: 7.446 casos en 7 fuentes |
 | Usar datasets sintéticos en el modelado restaría validez científica | Student Habits, Social Media/Sleep y Mental Health Lifestyle (15.000 filas) marcados con `uso_modelado = 'excluido'`; solo se usan en la capa descriptiva y como caso de calidad del dato |
 | Falta definir qué se mide o predice en la capa analítica global, con targets tan distintos (binario, continuo, categórico) | Constructo unificado de nivel de estrés Bajo / Moderado / Alto, con el mapeo de cada dataset en `dim_mapeo_estres` (GAD-7 y DASS con sus baremos clínicos) |
@@ -78,7 +78,7 @@ La tutora criticó el diseño del informe y pidió centrar el tiro: las pestaña
 - Varias poblaciones no son estudiantiles (jugadores online, Reddit, población general).
 - No se usó deep learning, búsqueda de hiperparámetros ni ajuste de umbrales.
 - Los modelos son de investigación, no de diagnóstico clínico.
-- Depression Student obtiene un AUC de 0,998, lo que indica una posible etiqueta generada por fórmula. Se reporta con cautela.
+- Depression Student obtiene un AUC de 0,998, lo que indica una posible etiqueta generada por fórmula. Se reporta con cautela; el 05/12/2026 el grupo decidió mantenerlo con alerta y no usarlo como evidencia (ver «Pendiente»).
 - 67 respondentes del DASS (0,17 %) sin género informado quedaron como «Otro» en lugar de «No reportado» (efecto de 0,02 puntos en la cobertura demográfica).
 - **La regla de calidad B1.3** (cgpa en formato texto-rango, Mental Health Survey) depende de la versión de pandas:
   - Comprueba `dtype == object`. El resultado entregado se generó con pandas 3, donde el texto tiene el tipo `str`, y por eso da 0 de 87 (OK). Con pandas 2 da 87 de 87 (aviso), que es lo correcto.
