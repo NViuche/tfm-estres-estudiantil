@@ -599,7 +599,7 @@ const parte4 = [
   h2("Cifras para memorizar"),
   tabla(["Cifra", "Qué es"], [
     ["8 tareas · 9 fuentes", "Dreaddit entrenamiento y prueba forman una tarea"],
-    ["AUC 0,73-0,84", "Rango del mejor modelo en las fuentes fiables"],
+    ["AUC 0,73-0,84", "Rango del mejor modelo en las 7 fuentes con señal real (sin Depression Student); la media de 0,786 excluye también Academic Stress"],
     ["0,786", "AUC medio sin las 2 fuentes con alerta"],
     ["0,838 · 0,82", "NLP: modelo híbrido · modelo solo texto"],
     ["0,998", "Depression Student: demasiado perfecto → alerta"],
@@ -771,7 +771,7 @@ const chuleta = [
     ["KPIs", "33,68 % · 2,89 · 72,69 % · 49,41 % · 2,58 · 17,01 %", "Estrés Alto · brecha ansiedad · riesgo crítico · tratamiento · LIWC · cobertura"],
     ["EDA", "r = 0,71 · 0,59 · 0,42", "Aislamiento–depresión · preocupación · comparación social"],
     ["EDA", "72,4 % frente a 35,1 %", "Tratamiento con y sin antecedentes familiares"],
-    ["Modelos", "8 tareas · AUC 0,73-0,84 · media 0,786", "Rango y media sin las 2 alertas"],
+    ["Modelos", "8 tareas · AUC 0,73-0,84 · media 0,786", "Rango en las 7 fuentes con señal real (sin Depression Student); media sin las 2 alertas (Depression Student y Academic Stress)"],
     ["Modelos", "0,838 · 0,82 · 0,998", "NLP híbrido · NLP solo texto · Depression Student"],
     ["Power BI", "5 + 3 páginas · 20 tablas · 56 medidas", "Informe (versión 2) y modelo semántico"],
     ["Insights", "9 · 81,8 %", "Insights · peso de la mayor fuente"],
