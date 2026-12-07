@@ -1,4 +1,4 @@
 <section id="arquitectura" class="clara"><p class="ceja">Parte 5 · Nicolas</p><h2>Un informe, tres accesos y las mismas cifras</h2>
-<div class="marco ancho"><img src="/_blob/6ccaa6040a96c1f10bdaa6adc377f858" alt="Un informe, tres accesos y las mismas cifras" style="width:1139px;height:560px"></div>
-<p class="nota">MySQL local (fuente de verdad) → Power BI local · Supabase (19 tablas y 8 vistas) → Power BI en la nube, API y servicio web. Validación: 7 de 7 cifras y 20 de 20 tablas iguales.</p>
+<div class="marco ancho"><img src="/_blob/28ce052cc17fd539a94d2312cad88c3c" alt="Un informe, tres accesos y las mismas cifras" style="width:1139px;height:560px"></div>
+<p class="nota">MySQL local (fuente de verdad) → Power BI local · Supabase (19 tablas y 8 vistas) → Power BI en la nube, API y servicio web. Validación: 7 de 7 cifras y 20 de 20 objetos iguales (19 tablas + vw_fuentes).</p>
 <div class="pie"><p>Grupo LUHN · Defensa del TFM</p><p>23</p></div><aside>Nicolas. El conector de Power BI no admite el MySQL de XAMPP sin cifrado: el local lee 18 CSV exportados. La nube usa el usuario de solo lectura tfm_lector y credenciales fuera del repositorio (mínimo privilegio). Una tarea de GitHub Actions consulta Supabase cada día para que no se pause.</aside></section>
