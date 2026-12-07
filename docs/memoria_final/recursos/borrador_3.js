@@ -29,6 +29,7 @@ module.exports = ({ p, h1, h2, h3, ind, pend, vi, num, tabla, figura, cita, F, T
     vi("Las fuentes son independientes y no comparten personas, así que no se pueden seguir individuos entre ellas; los resultados son asociaciones en datos transversales y autorreportados, no causas."),
     vi("Varias poblaciones no son estrictamente estudiantiles (jugadores online, Reddit, población general), y cada fuente define el estrés con su propio criterio."),
     vi("La completitud demográfica es baja: solo el 17 % de los registros informa a la vez género y edad."),
+    vi("El Mental Health Dataset tiene un 67 % de filas idénticas que no se pueden identificar como repetidas; la prueba sin ellas confirma las conclusiones."),
     vi("Cuatro tareas de modelado tienen menos de 600 registros y sus métricas varían mucho; los modelos son de investigación, no de diagnóstico."),
     vi("Depression Student presenta un resultado sospechoso (AUC de 0,998) y la regla de calidad B1.3 depende de la versión de la librería pandas."),
     p("Como trabajo futuro proponemos:"),

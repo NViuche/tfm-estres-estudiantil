@@ -421,7 +421,7 @@ const parte2 = [
     ["Lifestyle", "19,8 % de nulos en la condición de salud mental", "Recodificados como «Ninguna»; uso técnico"],
     ["Dreaddit", "4 textos «#NAME?»; columnas en distinto orden", "Excluir los 4 textos (regla R7); alinear por nombre (R6)"],
     ["DASS-42", "Edades imposibles; separador tabulador", "Filtro 13-90 años (8 registros fuera); subescalas según el manual oficial"],
-    ["Mental Health Dataset", "Columna duplicada; nulos en autoempleo", "Columna eliminada; filtro a estudiantes"],
+    ["Mental Health Dataset", "Columna duplicada; nulos en autoempleo; 67 % de filas idénticas", "Columna eliminada; filtro a estudiantes; filas conservadas con prueba de robustez"],
   ], [2000, 3600, 3470], { primeraNegrita: true }),
   h2("2.5 Diccionario de datos"),
   p("Un Excel con **13 hojas**: un índice con el inventario de las fuentes (bloque, filas, columnas, nulos, duplicados, descripción) y una hoja por dataset con cada columna: tipo, nulos, valores únicos, mínimo, máximo, media, valores más frecuentes, significado y regla de calidad que la vigila. Las 172 columnas del DASS-42 y las 116 de Dreaddit quedan todas documentadas."),
@@ -442,6 +442,7 @@ const parte2 = [
   h2("Preguntas probables del tribunal"),
   ...preguntas([
     ["¿Correlación implica causalidad? ¿Podéis decir que el aislamiento causa depresión?", "No. Son asociaciones en datos transversales, y así se presentan. Lo que sí podemos decir es que el patrón aparece de forma consistente en varias fuentes, lo que lo hace más robusto que un resultado aislado."],
+    ["El Mental Health Dataset tiene un 67 % de filas duplicadas. ¿No sesga eso el hallazgo?", "Son 175.284 filas idénticas de 261.328. Sin identificador ni fecha no se puede saber si son respuestas repetidas o personas con el mismo perfil, así que las conservamos y repetimos el cálculo sin ellas. Con antecedentes familiares, el tratamiento pasa del 72,4 % al 65,7 %; sin ellos, del 35,1 % al 36,6 %; y frente al estrés sigue plano (47-50 %). La brecha baja a unos 29 puntos, pero el hallazgo se mantiene."],
     ["¿Qué es una regla de calidad? Poned un ejemplo.", "Una comprobación automática sobre los datos con un estado y una acción. Por ejemplo, R7 detecta los textos de Dreaddit que son «#NAME?» y los excluye; otra comprueba que la edad esté entre 13 y 90 años; otra acota las horas de juego a 112 por semana."],
     ["¿Por qué Pearson con escalas Likert?", "Para una primera exploración homogénea en todas las fuentes, tratando las escalas de 1 a 5 como ordinales aproximadamente continuas. Para las categóricas usamos tablas de contingencia. Los modelos del Objetivo 2 no dependen de ese supuesto."],
     ["¿Cuál es el hallazgo más relevante del análisis exploratorio?", "La brecha entre malestar y ayuda: tener más estrés no hace que se busque más tratamiento, pero tener antecedentes familiares lo duplica. Sugiere una barrera de acceso o estigma, y tiene implicaciones prácticas directas."],

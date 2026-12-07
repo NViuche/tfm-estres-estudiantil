@@ -105,6 +105,7 @@ const comoUsar = [
   new Paragraph({ style: "Instrucciones", spacing: { after: 160 }, children: [t("BORRADOR DE LA MEMORIA · BORRAR ESTA PÁGINA ANTES DE ENTREGAR", { bold: true, size: 26 })] }),
   ind("Este borrador lo redactó el equipo principal a partir de los documentos ya entregados (síntesis de las tres entregas, respuesta a la retroalimentación, síntesis del modelado, documento de insights v2 y guía de defensa). Las cifras son las de .memoria\\cifras.md."),
   ind("Versión v2 (07/12/2026): incorpora la revisión aprobada por el grupo (bibliografía verificada, redacción del AUC, Depression Student como dato descriptivo, trabajos relacionados, riesgos, cumplimiento de los objetivos y glosario). La v1 se conserva sin cambios."),
+  ind("Versión v3 (07/12/2026): añade la prueba de robustez de las filas duplicadas del Mental Health Dataset (apartado de calidad del dato, tabla de incidencias y limitaciones). La v2 se conserva sin cambios."),
   ind("No queda ninguna marca PENDIENTE: la valoración del grupo (apartado 5.4) quedó revisada el 07/12/2026 y la bibliografía está verificada. Si se añade alguna, aparece en gris con esa marca (Ctrl + B → «PENDIENTE»)."),
   ind("Cada integrante revisa el capítulo de su parte de la defensa (1 Andrés, 2 Roberto, 3 Obed, 4 Raúl, 5 Nicolas) y propone cambios en una copia o con comentarios de Word. No editéis este archivo a la vez desde dos equipos."),
   ind("Antes de exportar a PDF: clic derecho sobre los índices → Actualizar campos → Actualizar toda la tabla."),
