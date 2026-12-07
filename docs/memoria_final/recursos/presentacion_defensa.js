@@ -33,10 +33,10 @@ const blob = (k) => "/_blob/" + IMG[k][1];
 const C = { oscuro: "0F2A44", claro: "F5F7FA", blanco: "FCFCFB", azul: "1F5C99", teal: "2E7D7A", coral: "B5523B", tinta: "1C2733", suave: "4A5868", linea: "D5DCE4", azulClaro: "BFD3EA" };
 const PARTES = {
   1: { quien: "Andrés", apoyo: "Raúl", titulo: "El problema, los objetivos y los datos", min: 5 },
-  2: { quien: "Roberto", apoyo: "Raúl y Nicolás", titulo: "Análisis exploratorio y calidad del dato", min: 4 },
+  2: { quien: "Roberto", apoyo: "Raúl y Nicolas", titulo: "Análisis exploratorio y calidad del dato", min: 4 },
   3: { quien: "Obed", apoyo: "Roberto", titulo: "Modelo de datos, ETL y KPIs", min: 5 },
-  4: { quien: "Raúl", apoyo: "Nicolás", titulo: "Modelado predictivo y NLP", min: 5 },
-  5: { quien: "Nicolás", apoyo: "Andrés y Obed", titulo: "Power BI, nube, web e insights", min: 6 },
+  4: { quien: "Raúl", apoyo: "Nicolas", titulo: "Modelado predictivo y NLP", min: 5 },
+  5: { quien: "Nicolas", apoyo: "Andrés y Obed", titulo: "Power BI, nube, web e insights", min: 6 },
 };
 
 // ------------------------------------------------------------------ contenido
@@ -134,19 +134,19 @@ const DIAPOS = [
     notas: "Raúl. Es el patrón típico de una etiqueta generada por una fórmula, pero es un indicio, no una prueba: no tiene las señales de los sintéticos. Son modelos de investigación, no de diagnóstico. Transición: «Todo esto solo es útil si alguien puede explorarlo: la última fase fue el informe de Power BI»." },
 
   // ---------------- Parte 5
-  { id: "p5", tipo: "parte", parte: 5, notas: "Nicolás. Parte 5: 5 minutos más 1 de cierre." },
+  { id: "p5", tipo: "parte", parte: 5, notas: "Nicolas. Parte 5: 5 minutos más 1 de cierre." },
   { id: "arquitectura", tipo: "imagen", parte: 5, titulo: "Un informe, tres accesos y las mismas cifras", img: "arquitectura", ancha: true,
     pie: "MySQL local (fuente de verdad) → Power BI local · Supabase (19 tablas y 8 vistas) → Power BI en la nube, API y servicio web. Validación: 7 de 7 cifras y 20 de 20 tablas iguales.",
-    notas: "Nicolás. El conector de Power BI no admite el MySQL de XAMPP sin cifrado: el local lee 18 CSV exportados. La nube usa el usuario de solo lectura tfm_lector y credenciales fuera del repositorio (mínimo privilegio). Una tarea de GitHub Actions consulta Supabase cada día para que no se pause." },
+    notas: "Nicolas. El conector de Power BI no admite el MySQL de XAMPP sin cifrado: el local lee 18 CSV exportados. La nube usa el usuario de solo lectura tfm_lector y credenciales fuera del repositorio (mínimo privilegio). Una tarea de GitHub Actions consulta Supabase cada día para que no se pause." },
   { id: "rediseno", tipo: "imagen", parte: 5, titulo: "Rediseño tras la Entrega 3: de 11 pestañas a 5 páginas sin scroll", img: "resumen",
     puntos: ["Una página por pregunta: Resumen, Explorador, Señales, Factores y Confianza", "El detalle sale a demanda: ficha del dataset y tooltips", "Títulos que dicen el hallazgo", "Las cifras no cambiaron: solo cómo se presentan"],
-    notas: "Nicolás. Nota de la Entrega 3: 7,5. La tutora pidió quitar el scroll, menos datos y menos pestañas, o algo versátil para explorar. El modelo semántico: 20 tablas, 18 relaciones y 56 medidas DAX; todas excluyen los sintéticos." },
+    notas: "Nicolas. Nota de la Entrega 3: 7,5. La tutora pidió quitar el scroll, menos datos y menos pestañas, o algo versátil para explorar. El modelo semántico: 20 tablas, 18 relaciones y 56 medidas DAX; todas excluyen los sintéticos." },
   { id: "demo", tipo: "imagen", parte: 5, titulo: "Demostración: el Explorador responde a «¿quién tiene más estrés?»", img: "explorador",
     puntos: ["«Ver por» y «Medir» cambian la gráfica sin cambiar de página", "Filtro Femenino + 18-25 en vivo", "Árbol de descomposición sin «No reportado»", "Plan B: el servicio web o el PDF"],
-    notas: "Nicolás. Demostración en vivo del .pbix (TFM_Estres_supabase.pbix): Resumen (pasar el ratón por un KPI) → botón Explorar → Ver por «Rango de edad» y filtro Femenino → clic derecho en un dataset → Obtener detalles. Si falla, abrir el servicio web: " + URL_WEB },
+    notas: "Nicolas. Demostración en vivo del .pbix (TFM_Estres_supabase.pbix): Resumen (pasar el ratón por un KPI) → botón Explorar → Ver por «Rango de edad» y filtro Femenino → clic derecho en un dataset → Obtener detalles. Si falla, abrir el servicio web: " + URL_WEB },
   { id: "factores", tipo: "imagen", parte: 5, titulo: "Factores: qué eleva la probabilidad de estrés Alto", img: "factores",
     puntos: ["«Género es Otro»: 1,66x", "«Rango de edad es <18»: 1,51x", "Segmentos principales: 44,5 % y 41,2 % frente al 33,7 %", "Los dos primeros factores describen fuentes, no personas"],
-    notas: "Nicolás. Influenciadores clave, un visual de inteligencia artificial de Power BI. «Género es No reportado» (1,70x) y «Bloque es Percepción emocional» (1,68x) son efecto composición (insight 6): se dice antes de que lo pregunte el tribunal." },
+    notas: "Nicolas. Influenciadores clave, un visual de inteligencia artificial de Power BI. «Género es No reportado» (1,70x) y «Bloque es Percepción emocional» (1,68x) son efecto composición (insight 6): se dice antes de que lo pregunte el tribunal." },
   { id: "insights", tipo: "tarjetas", parte: 5, titulo: "9 insights, todos contrastados dentro de cada fuente", cols: 3, compacta: true,
     tarjetas: [["1 · Ayuda y antecedentes", "≈ 72 % frente a ≈ 35 %, igual en los tres niveles"],
       ["2 · Brecha de género", "39,1 % frente a 32,0 %; 5 de 6 fuentes"],
@@ -157,7 +157,7 @@ const DIAPOS = [
       ["7 · Señal moderada", "AUC medio 0,786; 2 con alerta"],
       ["8 · Calidad", "39 de 49 reglas, 0 errores; edad en el 20,7 %"],
       ["9 · Modelo simple", "A menos de 0,015 de AUC del mejor"]],
-    notas: "Nicolás. Método común: detectar el patrón en un gráfico, aislarlo con filtros y el árbol, descartar el efecto composición comprobándolo dentro de cada fuente, y contrastarlo con el datawarehouse, los KPIs y el SQL. El 33,7 % global no es una prevalencia: se comparan tendencias, no niveles." },
+    notas: "Nicolas. Método común: detectar el patrón en un gráfico, aislarlo con filtros y el árbol, descartar el efecto composición comprobándolo dentro de cada fuente, y contrastarlo con el datawarehouse, los KPIs y el SQL. El 33,7 % global no es una prevalencia: se comparan tendencias, no niveles." },
   { id: "conclusiones", tipo: "tarjetas", parte: 5, titulo: "Conclusiones", cols: 3,
     tarjetas: [["Presión y aislamiento", "Son el eje del estrés; en redes importa el patrón de uso, no el tiempo."],
       ["El lenguaje lo delata", "Se detecta en el texto con un AUC de 0,84."],
@@ -165,11 +165,11 @@ const DIAPOS = [
       ["Colectivos prioritarios", "Mujeres, menores de 18 y personas con menos estudios."],
       ["Señal moderada", "Real pero moderada, y un modelo simple basta."],
       ["Integración posible", "Fuentes sin identificador común, de la base local a la nube y la web con las mismas cifras."]],
-    notas: "Nicolás (cierre, 1 minuto). Recomendación práctica: priorizar a los colectivos con más estrés, trabajar el aislamiento y el uso ansioso de redes, y acercar la ayuda a quien no tiene antecedentes familiares, que es quien menos la pide." },
+    notas: "Nicolas (cierre, 1 minuto). Recomendación práctica: priorizar a los colectivos con más estrés, trabajar el aislamiento y el uso ansioso de redes, y acercar la ayuda a quien no tiene antecedentes familiares, que es quien menos la pide." },
   { id: "limites", tipo: "tarjetas", parte: 5, titulo: "Limitaciones y trabajo futuro", cols: 2,
     tarjetas: [["Limitaciones", "Datos autorreportados y transversales: asociaciones, no causas. Poblaciones no siempre estudiantiles. Solo el 17 % tiene género y edad a la vez. Modelos de investigación, no de diagnóstico."],
       ["Trabajo futuro", "Datos longitudinales con un identificador común, como una encuesta propia. Cargar los ítems del DASS-42. Deep learning para el texto y ajuste de umbrales. Monitorización automática de las reglas."]],
-    notas: "Nicolás. Reconocer las limitaciones antes de que las señale el tribunal: están documentadas, y eso es una fortaleza. Dar paso a las preguntas." },
+    notas: "Nicolas. Reconocer las limitaciones antes de que las señale el tribunal: están documentadas, y eso es una fortaleza. Dar paso a las preguntas." },
   { id: "gracias", tipo: "cierre", titulo: "Gracias. ¿Preguntas?",
     notas: "Todo el grupo. 15 minutos de preguntas del tribunal. Cada integrante responde primero sobre su parte; las preguntas transversales están en la guía de defensa." },
 ];
@@ -179,7 +179,7 @@ const DIAPOS = [
 const notasDe = (d) => (d.notas || "") + (d.tipo === "parte" ? ` Si el tribunal pregunta sobre esta parte, apoya ${PARTES[d.parte].apoyo}.` : "");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const cabecera = (d) => d.parte ? `Parte ${d.parte} · ${PARTES[d.parte].quien}` : "";
-const INTEGRANTES = ["Andrés Francisco García Grajales", "Roberto Mario Brochero López", "Obed Isaí Alvarado Núñez", "Raúl Cervantes Iglesias", "Santiago Nicolás Viuche Pinilla"];
+const INTEGRANTES = ["Andrés Francisco García Grajales", "Roberto Mario Brochero López", "Obed Isaí Alvarado Núñez", "Raúl Cervantes Iglesias", "Santiago Nicolas Viuche Pinilla"];
 const INTEGRANTES_2 = [INTEGRANTES.slice(0, 3).join(" · "), INTEGRANTES.slice(3).join(" · ")];
 const TITULO_TFM = "Análisis multidimensional del estrés estudiantil";
 const SUBTITULO_TFM = "Business Analytics e Inteligencia Artificial con datos académicos, conductuales y textuales";

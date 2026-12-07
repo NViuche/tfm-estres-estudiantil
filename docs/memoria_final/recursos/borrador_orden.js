@@ -13,7 +13,7 @@ module.exports = {
   ],
   tablas: [
     // capítulos 1 a 3
-    "fases", "dafo", "objetivos", "viabilidad", "herramientas", "rrhh", "reparto", "horas", "cronograma",
+    "fases", "dafo", "objetivos", "viabilidad", "herramientas", "rrhh", "reparto", "horas", "cronograma", "riesgos",
     // capítulo 4
     "inventario", "patrones", "incidencias", "retro1", "cambios_v2", "criterios", "etl", "kpis", "diseno_modelado",
     "resultados_modelos", "modelo_semantico", "retro3", "paginas", "insights", "dama", "retros",

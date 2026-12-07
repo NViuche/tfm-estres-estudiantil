@@ -104,8 +104,9 @@ const H = { p, h1, h2, h3, ind, pend, vi, num, pie, fuente, cita, tabla, figura,
 const comoUsar = [
   new Paragraph({ style: "Instrucciones", spacing: { after: 160 }, children: [t("BORRADOR DE LA MEMORIA · BORRAR ESTA PÁGINA ANTES DE ENTREGAR", { bold: true, size: 26 })] }),
   ind("Este borrador lo redactó el equipo principal a partir de los documentos ya entregados (síntesis de las tres entregas, respuesta a la retroalimentación, síntesis del modelado, documento de insights v2 y guía de defensa). Las cifras son las de .memoria\\cifras.md."),
+  ind("Versión v2 (07/12/2026): incorpora la revisión aprobada por el grupo (bibliografía verificada, redacción del AUC, Depression Student como dato descriptivo, trabajos relacionados, riesgos, cumplimiento de los objetivos y glosario). La v1 se conserva sin cambios."),
   ind("No queda ninguna marca PENDIENTE: la valoración del grupo (apartado 5.4) quedó revisada el 07/12/2026 y la bibliografía está verificada. Si se añade alguna, aparece en gris con esa marca (Ctrl + B → «PENDIENTE»)."),
-  ind("Cada integrante revisa el capítulo de su parte de la defensa (1 Andrés, 2 Roberto, 3 Obed, 4 Raúl, 5 Nicolás) y propone cambios en una copia o con comentarios de Word. No editéis este archivo a la vez desde dos equipos."),
+  ind("Cada integrante revisa el capítulo de su parte de la defensa (1 Andrés, 2 Roberto, 3 Obed, 4 Raúl, 5 Nicolas) y propone cambios en una copia o con comentarios de Word. No editéis este archivo a la vez desde dos equipos."),
   ind("Antes de exportar a PDF: clic derecho sobre los índices → Actualizar campos → Actualizar toda la tabla."),
 ];
 
@@ -129,7 +130,7 @@ const indices = [
   new TableOfContents("Índice", { hyperlink: true, headingStyleRange: "1-3" }),
   new Paragraph({ pageBreakBefore: true, style: "TituloIndice", children: [t("Índice de figuras")] }),
   new TableOfContents("Índice de figuras", { hyperlink: true, captionLabelIncludingNumbers: "Figura" }),
-  new Paragraph({ spacing: { before: 400 }, style: "TituloIndice", children: [t("Índice de tablas")] }),
+  new Paragraph({ pageBreakBefore: true, style: "TituloIndice", children: [t("Índice de tablas")] }),
   new TableOfContents("Índice de tablas", { hyperlink: true, captionLabelIncludingNumbers: "Tabla" }),
 ];
 
@@ -168,6 +169,9 @@ const doc = new Document({
       { id: "Instrucciones", name: "Instrucciones", basedOn: "Normal", next: "Normal", quickFormat: true,
         run: { font: SANS, size: 19, italics: true, color: "7A7A7A" },
         paragraph: { alignment: AlignmentType.LEFT, spacing: { after: 120, line: 260 }, shading: { type: ShadingType.CLEAR, color: "auto", fill: NOTA_FONDO } } },
+      // Entradas de los índices de figuras y de tablas, más compactas que el texto normal
+      { id: "TableofFigures", name: "table of figures", basedOn: "Normal", next: "Normal",
+        paragraph: { alignment: AlignmentType.LEFT, spacing: { before: 0, after: 60, line: 300 } } },
       { id: "TituloIndice", name: "Título de índice", basedOn: "Normal", next: "Normal", quickFormat: true,
         run: { font: SANS, size: 32, bold: true, color: AZUL }, paragraph: { alignment: AlignmentType.LEFT, spacing: { after: 240 } } },
     ],
