@@ -1,5 +1,6 @@
 // Borrador de la memoria final del TFM, con la estructura y los estilos de la plantilla (plantilla_memoria.js).
-// Uso: node memoria_borrador.js <salida.docx>
+// Uso: node memoria_borrador.js <salida.docx> [--final]
+// Con --final no lleva la página de notas del borrador y el título del documento no dice «borrador».
 // El contenido está en borrador_1.js (resumen, capítulos 1 a 3), borrador_2.js (capítulo 4) y borrador_3.js
 // (conclusiones, bibliografía y anexos). Lo que falta por completar va en gris (estilo «Instrucciones»), con la
 // marca PENDIENTE; se busca y se borra antes de entregar.
@@ -11,7 +12,8 @@ const {
   SectionType, VerticalAlign,
 } = require("docx");
 
-const [, , SALIDA] = process.argv;
+const [, , SALIDA, MODO] = process.argv;
+const FINAL = MODO === "--final";
 // En el repositorio, las figuras se leen desde la raíz (3 niveles por encima de esta carpeta).
 const ENTREGA = path.resolve(__dirname, "..", "..", "..");
 const AZUL = "1F5C99", GRIS = "6B6B6B", TINTA = "222222", NOTA_FONDO = "F3F3F3";
@@ -150,7 +152,7 @@ const cabecera = new Header({ children: [new Paragraph({ alignment: AlignmentTyp
   children: [t("Grupo LUHN · Trabajo Final de Máster", { font: SANS, size: 16, color: GRIS })] })] });
 
 const doc = new Document({
-  creator: "Grupo LUHN", title: "Memoria del Trabajo Final de Máster (borrador)", description: TITULO,
+  creator: "Grupo LUHN", title: FINAL ? "Memoria del Trabajo Final de Máster" : "Memoria del Trabajo Final de Máster (borrador)", description: TITULO,
   features: { updateFields: true },
   styles: {
     default: { document: { run: { font: SERIF, size: 24, color: TINTA }, paragraph: { spacing: { after: 120, line: 360 }, alignment: AlignmentType.JUSTIFIED } } },
@@ -185,7 +187,7 @@ const doc = new Document({
       { level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 567, hanging: 340 } } } }] })),
   ] },
   sections: [
-    { properties: { page: pagina }, children: comoUsar },
+    ...(FINAL ? [] : [{ properties: { page: pagina }, children: comoUsar }]),
     { properties: { page: pagina, type: SectionType.NEXT_PAGE }, children: portada },
     { properties: { page: { ...pagina, pageNumbers: { start: 1 } }, type: SectionType.NEXT_PAGE },
       headers: { default: cabecera }, footers: { default: piePagina },
