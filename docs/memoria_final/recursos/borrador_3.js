@@ -5,6 +5,8 @@ module.exports = ({ p, h1, h2, h3, ind, pend, vi, num, tabla, figura, cita, F, T
   const D = require("./anexos_datos.json");
   const miles = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const dec = (x, k = 3) => (x === null || x === "" || isNaN(x)) ? "—" : (Number(x) + (Number(x) >= 0 ? 1e-9 : -1e-9)).toFixed(k).replace("-", "−").replace(".", ",");
+  const TILDES = {"indice": "índice", "estres": "estrés", "analisis": "análisis", "calculo": "cálculo", "codificacion": "codificación", "anos": "años", "genero": "género", "categoria": "categoría", "categorias": "categorías", "items": "ítems", "vacio": "vacío", "erronea": "errónea", "atipico": "atípico", "unica": "única", "evaluacion": "evaluación", "numerica": "numérica", "numerico": "numérico", "diagnostico": "diagnóstico", "semantico": "semántico"};
+  const tildes = (t) => t.replace(/[A-Za-z]+/g, (w) => { const k = w.toLowerCase(); if (!TILDES[k]) return w; const r = TILDES[k]; return w[0] === w[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r; });
   const NOMBRE = { B3_DEPSTUDENT: "Depression Student", B3_DREADDIT: "Dreaddit", B2_SMMH: "SMMH", B1_MHSURVEY: "MH Survey",
     B4_MENTALHEALTH: "Mental Health Dataset", B1_ANXIETY: "Student Anxiety (GAD-7)", B4_DASS: "DASS-42", B1_ACADSTRESS: "Academic Stress" };
   const conclusiones = [
@@ -18,7 +20,7 @@ module.exports = ({ p, h1, h2, h3, ind, pend, vi, num, tabla, figura, cita, F, T
     p("**Cumplimiento de los objetivos específicos (" + T("objetivos") + ").** El OE1 se cumplió con 49 reglas de calidad ejecutadas (39 OK, 10 avisos, 0 errores). El OE2, con las dimensiones conformes y un filtro global que devuelve 7.446 mujeres de 18 a 25 años con estrés Alto en 7 fuentes. El OE3, con 6 KPIs con histórico (33,68 % de estrés Alto, entre otros). El OE4, con modelos de AUC de 0,73 a 0,84 en las siete fuentes con señal real y una media de 0,786 sin las dos fuentes con alerta. El OE5, con un AUC de 0,838 con el modelo híbrido y de 0,82 solo con texto. Y el OE6, con un informe de cinco páginas, el servicio web y nueve insights. El objetivo general, comunicar de forma interactiva y fiable los factores asociados al estrés, se alcanza con las reservas que recogen las limitaciones (apartado 5.3)."),
     h2("5.2 Recomendaciones"),
     p("Para una universidad o un servicio de bienestar estudiantil, los resultados sugieren:"),
-    num("**Dirigir la orientación a quien no pide ayuda.** Sentir más estrés no aumenta la búsqueda de tratamiento; las personas sin antecedentes familiares buscan la mitad de ayuda. Las campañas deberían normalizar pedir ayuda justo en ese grupo.", "recomendaciones"),
+    num("**Dirigir la orientación a quien no pide ayuda.** Sentir más estrés no aumenta la búsqueda de tratamiento; solo el 35 % de las personas sin antecedentes familiares ha buscado tratamiento, frente al 72 % de las que los tienen. Las campañas deberían normalizar pedir ayuda justo en ese grupo.", "recomendaciones"),
     num("**Priorizar a los más jóvenes y la transición a la universidad.** El estrés Alto baja con la edad y con el nivel de estudios; los primeros cursos concentran más riesgo.", "recomendaciones"),
     num("**Incorporar la perspectiva de género**, con atención especial a la ansiedad, que es donde se concentra la diferencia.", "recomendaciones"),
     num("**Atender al aislamiento y al uso ansioso de las redes**, más que al tiempo de uso.", "recomendaciones"),
@@ -88,17 +90,17 @@ module.exports = ({ p, h1, h2, h3, ind, pend, vi, num, tabla, figura, cita, F, T
   const anexos = [
     h1("Anexos"),
     anexo("Anexo A. Diccionario de datos", true),
-    p("El diccionario de datos (Objetivo1\\Diccionario de datos.xlsx) tiene 13 hojas: este índice y una hoja por fichero con cada columna, su tipo, nulos, valores únicos, mínimo, máximo, media, valores más frecuentes, significado y la regla de calidad que la vigila. La tabla reproduce el índice, con las cifras de los ficheros de origen antes de cualquier limpieza."),
+    p("El diccionario de datos (Objetivo1\\Diccionario de datos.xlsx) tiene 13 hojas: este índice y una hoja por fichero con cada columna, su tipo, nulos, valores únicos, mínimo, máximo, media, valores más frecuentes, significado y la regla de calidad que la vigila. La " + T("anexo_dicc") + " reproduce el índice, con las cifras de los ficheros de origen antes de cualquier limpieza."),
     ...tabla("Índice del diccionario de datos.", ["Hoja", "Dataset (fuente)", "Filas", "Columnas", "Nulos", "Dupl.", "Descripción"],
-      D.dicc.map((r) => [r[0], r[2], miles(r[3]), miles(r[4]), miles(r[5]), miles(r[6]), r[7]]),
+      D.dicc.map((r) => [r[0], r[2], miles(r[3]), miles(r[4]), miles(r[5]), miles(r[6]), r[7].replace("107 categorías LIWC", "93 categorías LIWC")]),
       [1500, 1800, 800, 800, 800, 600, 2770], { origen: "diccionario de datos del proyecto (Entrega 1).", id: "anexo_dicc" }),
     anexo("Anexo B. Catálogo de las 49 reglas de calidad"),
-    p("Las 49 reglas se ejecutan en el notebook 05 y su resultado se carga en la tabla dwh_calidad_reglas del datawarehouse. La tabla las reproduce tal como las genera el notebook. Resultado: 39 reglas OK, 10 avisos y ningún error. Sobre la regla de la nota media de MH Survey, véase la limitación de la regla B1.3 (apartado 4.1.3)."),
+    p("Las 49 reglas se ejecutan en el notebook 05 y su resultado se carga en la tabla dwh_calidad_reglas del datawarehouse. La " + T("anexo_reglas") + " las reproduce como las genera el notebook, con las tildes añadidas. Resultado: 39 reglas OK, 10 avisos y ningún error. Sobre la regla de la nota media de MH Survey, véase la limitación de la regla B1.3 (apartado 4.1.3)."),
     ...tabla("Resultado de las 49 reglas de calidad.", ["Dataset", "Regla", "Evaluados", "Incumplen", "%", "Estado", "Acción"],
-      D.reglas.map((r) => [r[0], r[1], miles(Number(r[2])), miles(Number(r[3])), dec(r[4], 1), r[5], r[6]]),
+      D.reglas.map((r) => [r[0], tildes(r[1]), miles(Number(r[2])), miles(Number(r[3])), dec(r[4], 1), r[5], tildes(r[6])]),
       [1400, 2400, 900, 900, 600, 800, 2070], { origen: "notebook 05 (reglas de calidad), resultado_reglas_calidad.csv.", id: "anexo_reglas" }),
     anexo("Anexo C. Fichas de los 6 KPIs"),
-    p("Los KPIs se calculan en el notebook 08 y se guardan en dwh_kpi_resultados, relacionada con dwh_kpi_catalogo, que contiene su definición. Cada ejecución del ETL inserta una fila nueva por KPI con su fecha, de modo que el valor nunca se sobrescribe. Los valores son los de la última ejecución."),
+    p("Los KPIs se calculan en el notebook 08 y se guardan en dwh_kpi_resultados, relacionada con dwh_kpi_catalogo, que contiene su definición. Cada ejecución del ETL inserta una fila nueva por KPI con su fecha, de modo que el valor nunca se sobrescribe. Los valores son los de la última ejecución (" + T("anexo_kpis") + ")."),
     ...tabla("Fichas de los 6 KPIs.", ["KPI", "Definición", "Fórmula", "Fuente de cálculo", "Valor"], [
       ["1. Tasa de estrés Alto global", "Porcentaje de registros en nivel de estrés Alto sobre el total de las nueve fuentes reales", "Registros con nivel Alto / total × 100", "dwh_hechos_estres_unificado", "33,68 %"],
       ["2. Brecha de género en ansiedad", "Diferencia de ansiedad media entre mujeres y hombres en el DASS-42, 18 a 25 años", "Ansiedad media (mujer) − ansiedad media (hombre)", "b4_dass_respondente", "2,89 puntos"],
@@ -109,17 +111,18 @@ module.exports = ({ p, h1, h2, h3, ind, pend, vi, num, tabla, figura, cita, F, T
     ], [1700, 2700, 2200, 1500, 970], { primeraNegrita: true, origen: "documento de KPIs de la Entrega 2 y tabla dwh_kpi_resultados.", id: "anexo_kpis" }),
     p("**Interpretación.** El KPI 1 es la línea base para comparar segmentos. El KPI 2 cuantifica la brecha de género en ansiedad y orienta una atención diferenciada. El KPI 3 es el indicador de alerta temprana, pero se lee con cautela porque Depression Student tiene una alerta de validez (apartado 4.3.4). El KPI 4 mide el acceso real a la ayuda: 35,1 % sin antecedentes familiares frente a 72,4 % con ellos. El KPI 5 justifica la detección de estrés en el texto. El KPI 6 es un indicador de calidad que advierte del alcance de los filtros demográficos."),
     anexo("Anexo D. Resultados completos del modelado"),
-    p("Mejor modelo de cada fuente, con su protocolo de evaluación, el número de registros, la exactitud, el F1, el AUC, la brecha entre entrenamiento y prueba y la exactitud del baseline. Son los resultados guardados en dwh_modelo_resultados, que muestra el informe de Power BI. La comparación de los tres algoritmos en todas las fuentes está en el notebook 09."),
-    ...tabla("Resultados del mejor modelo por fuente.", ["Fuente", "Modelo", "Protocolo", "n", "Exactitud", "F1", "AUC", "Brecha", "Baseline"],
+    p("La " + T("anexo_modelos") + " recoge el mejor modelo de cada fuente, con su protocolo de evaluación, el número de registros, la exactitud, el F1, el AUC, la brecha entre entrenamiento y prueba y la exactitud del baseline. Son los resultados guardados en dwh_modelo_resultados, que muestra el informe de Power BI. La comparación de los tres algoritmos en todas las fuentes está en el notebook 09."),
+    ...tabla("Resultados completos del mejor modelo por fuente (protocolo, n y F1).", ["Fuente", "Modelo", "Protocolo", "n", "Exactitud", "F1", "AUC", "Brecha", "Baseline"],
       D.modelos.map((m) => [NOMBRE[m[0]] || m[0], m[1].replace("Regresion Logistica", "Regresión Logística").replace("Hibrido", "Híbrido").replace(" + RegLog", ""),
         m[2].replace("Train/Test original", "Partición original"), miles(m[3]), dec(m[4]), dec(m[5]), dec(m[6]), dec(m[7]), dec(m[8])]),
       [1500, 1600, 1200, 800, 800, 700, 700, 800, 970], { origen: "notebook 09 (modelado), resultados_modelado_resumen.csv.", id: "anexo_modelos" }),
     anexo("Anexo E. Diagramas del modelo relacional y del datawarehouse"),
+    p("La " + F("modelo_v2") + " muestra el modelo relacional v2 completo, con sus 20 tablas: las 8 dimensiones y las 12 tablas de hechos descritas en el apartado 4.1.4."),
     ...figura("figuras/diagramas/corregidos/modelo_datos_ERD.png", 600, "Modelo relacional v2 (20 tablas) tras la retroalimentación de la Entrega 1.", undefined, "modelo_v2"),
     anexo("Anexo F. Capturas del informe"),
     p("Las capturas de las cinco páginas del informe rediseñado, en su versión en la nube (Supabase), están en el capítulo 4: Resumen (" + F("resumen") + "), Explorador (" + F("explorador") + "), Señales (" + F("senales") + "), Factores (" + F("factores") + ") y Confianza (" + F("confianza") + "). El PDF completo del informe y las 11 páginas de la versión entregada en la Entrega 3 se conservan en el repositorio (docs/entrega3_objetivo3 y figuras/powerbi)."),
     anexo("Anexo G. Reproducibilidad"),
-    p("Todo el proyecto está versionado en el repositorio público https://github.com/NViuche/tfm-estres-estudiantil, con ramas por entrega y una rama principal protegida. No se suben datos ni credenciales: los ficheros de origen se descargan de sus fuentes y las credenciales van en un fichero .env local. El orden de ejecución es:"),
+    p("Todo el proyecto está versionado en el repositorio público https://github.com/NViuche/tfm-estres-estudiantil (Grupo LUHN, 2026), con ramas por entrega y una rama principal protegida. No se suben datos ni credenciales: los ficheros de origen se descargan de sus fuentes y las credenciales van en un fichero .env local. El orden de ejecución es:"),
     num("`01_eda_bloque1_factores_internos` a `04_eda_bloque4_validacion_psicologica`: análisis exploratorio por bloque; `05_reglas_calidad_dato`: las 49 reglas.", "reproducir"),
     num("`sql/modelo_datos_mysql.sql`: modelo relacional v2 en MySQL; `06_armonizacion_dimensiones_conformes`: armonización de género, edad y nivel educativo.", "reproducir"),
     num("`07_carga_datos_mysql`: carga de los 334.318 registros; `07b_validacion_carga_datos`: validación después de la carga; `sql/esquema_estrella_powerbi.sql` y `sql/vw_fuentes_mysql.sql`: capa de consumo en estrella.", "reproducir"),
@@ -143,7 +146,7 @@ module.exports = ({ p, h1, h2, h3, ind, pend, vi, num, tabla, figura, cita, F, T
 
   // Anexo I: glosario con las mismas definiciones que la guía de defensa (glosario_defensa.js)
   const GLOSARIO = require("./glosario_defensa.js");
-  const TERMINOS = ["AUC", "Baseline", "Constelación", "Constructo común", "Datawarehouse (DWH)", "Datos sintéticos", "Dimensión conforme", "Esquema en estrella", "ETL", "Hub-and-spoke", "KPI", "LIWC", "NLP", "Sobreajuste", "Tabla de hechos", "TF-IDF"];
+  const TERMINOS = ["AUC", "Baseline", "Constelación", "Constructo común", "Datawarehouse (DWH)", "Datos sintéticos", "Dimensión conforme", "Esquema en estrella", "ETL", "Hub-and-spoke", "KPI", "LIWC", "NLP", "Sobreajuste", "Validación cruzada", "Hold-out", "Pipeline", "Feature engineering", "Parámetro de campo", "Medida DAX", "Ficheros .pbix y .pbip", "TMDL y PBIR", "Influenciadores clave", "Tabla de hechos", "TF-IDF"];
   const definicion = (n) => { const e = GLOSARIO.find((g) => g[0] === n); if (!e) throw new Error(`glosario sin «${n}»`); return e[2]; };
   anexos.push(
     anexo("Anexo I. Glosario"),
