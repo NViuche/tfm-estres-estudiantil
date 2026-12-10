@@ -1,5 +1,5 @@
 // Presentación de la defensa del TFM: una sola fuente de contenido para dos salidas.
-//   1. Entrega/Memoria/Presentacion_Defensa_TFM.pptx (PowerPoint, con notas del orador)
+//   1. docs/memoria_final/Presentacion_Defensa_TFM.pptx (PowerPoint, con notas del orador)
 //   2. recursos/presentacion_deck/project/... (diapositivas de la presentación publicada en claude.ai)
 // Se cambia el contenido en DIAPOS y se vuelve a ejecutar: node presentacion_defensa.js
 // Las cifras salen de la guía de defensa y de .memoria/cifras.md: si cambian allí, se cambian aquí.

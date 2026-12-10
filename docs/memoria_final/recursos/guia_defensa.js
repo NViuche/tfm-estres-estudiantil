@@ -797,7 +797,7 @@ const fuentes = [
     ["3", "Objetivo1\\Respuesta_Retroalimentacion_EntregaI_v3.pdf · Objetivo1\\Modelo MySQL · Objetivo2\\Sintesis_Entrega2_ETL_KPIs.pdf · Objetivo2\\KPIs_TFM.docx"],
     ["4", "Objetivo2\\Sintesis_Objetivo2_Modelado.pdf · Objetivo2\\Notebooks\\09_modelado_objetivo2.ipynb · Objetivo2\\figuras_modelado"],
     ["5", "Objetivo3\\Sintesis_Entrega3_PowerBI.pdf · Objetivo3\\insights\\v4\\Insights_PowerBI_TFM_Estres_v4.docx (vigente; el entregado es Objetivo3\\insights\\Insights_PowerBI_TFM_Estres.docx) · Objetivo3\\supabase\\powerbi\\Entrega\\TFM_Estres_supabase.pbix"],
-    ["Todas", "Memoria\\Memoria_TFM_final_v4.pdf (memoria final, la que se entrega) · Memoria\\Indice_Memoria_TFM.docx (índice de trabajo de la memoria)"],
+    ["Todas", "Memoria\\Finales\\Memoria_TFM_final_v4.pdf (memoria final, la que se entrega) · Memoria\\Diapositivas\\Presentacion_Defensa_TFM.pptx (presentación de la defensa) · Memoria\\Guia\\Indice_Memoria_TFM.docx (índice de trabajo de la memoria)"],
   ], [900, 8170], { primeraNegrita: true, centrar: [0] }),
   p([t("Repositorio: "), enlace(URL_REPO, URL_REPO), t(" · Servicio web: "), enlace(URL_WEB, URL_WEB)], { alignment: AlignmentType.LEFT, spacing: { before: 160 } }),
 ];
