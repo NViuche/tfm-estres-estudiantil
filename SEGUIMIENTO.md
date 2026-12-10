@@ -68,7 +68,7 @@ La tutora criticó el diseño del informe y pidió centrar el tiro: las pestaña
 - **Qué quedó fuera del informe:** la matriz género × edad, la página DASS-42, el catálogo de fuentes, la tabla de controles y la comparación de algoritmos. Siguen en el DWH, en el notebook 09 y en el historial de git (rama `entrega3/fuentes-dass-modelos`).
 - **En cascada:**
   - prototipo web **v13** con el mismo diseño, **v14** con la página Factores y **v15** con Factores interactivo (pestañas «Elementos influyentes clave» y «Segmentos principales», como en Power BI) y **v16** con el texto de alerta de Depression Student actualizado tras la decisión del grupo («se mantiene con alerta y no se usa como evidencia»), publicados en el mismo enlace;
-  - documento de insights **v2**, con las rutas y las capturas de las páginas nuevas ([`figuras/powerbi/v2/`](figuras/powerbi/v2/)), y **v3** (09/12, vigente), con el recuento «11 datasets públicos (12 ficheros)» de la memoria final; el entregado no se modifica;
+  - documento de insights **v2**, con las rutas y las capturas de las páginas nuevas ([`figuras/powerbi/v2/`](figuras/powerbi/v2/)), **v3** (09/12), con el recuento «11 datasets públicos (12 ficheros)» de la memoria final, y **v4** (10/12, vigente), con las correcciones de la revisión de la memoria; el entregado no se modifica;
   - el PDF del [informe rediseñado](docs/entrega3_objetivo3/informe_powerbi_TFM_Estres_v2.pdf);
   - la guía de defensa, con el apartado del rediseño.
 
@@ -90,7 +90,7 @@ La tutora criticó el diseño del informe y pidió centrar el tiro: las pestaña
 
 - Depression Student: decidido el 05/12/2026 mantenerlo incluido con alerta (indicio, no prueba). No se usa como evidencia, el AUC medio y el rango ya se calculan sin él y el KPI 3 se presenta como indicador ilustrativo. Excluirlo, si se confirmara que es sintético, solo requiere un `UPDATE` sobre `dim_dataset`.
 - Las tildes y el «Sí» están corregidos en Supabase; el informe local con MySQL los mantiene como en origen.
-- Memoria final: [`Memoria_TFM_final_v2.pdf`](docs/memoria_final/Memoria_TFM_final_v2.pdf) (76 páginas, cuerpo de 50), para la tutoría del 10/12/2026. Queda aplicar la retroalimentación de la tutora antes de la entrega del 14/01/2027 y preparar la defensa (26-27/01/2027); la guía y la presentación ya están en [`docs/memoria_final/`](docs/memoria_final/README.md).
+- Memoria final: [`Memoria_TFM_final_v4.pdf`](docs/memoria_final/Memoria_TFM_final_v4.pdf) (77 páginas). El 10/12/2026 se revisó dentro del grupo (19 correcciones en la v3) y se quitó del cronograma la tutoría de revisión de ese día (v4): no hay entrega intermedia ni retroalimentación de la tutora antes del 14/01/2027, que es la entrega definitiva. Queda preparar la defensa (26-27/01/2027); la guía y la presentación ya están en [`docs/memoria_final/`](docs/memoria_final/README.md).
 - `b4_dass_item` existe en el modelo, pero está vacía: no se cargaron las respuestas por ítem del DASS-42.
 
 ---
