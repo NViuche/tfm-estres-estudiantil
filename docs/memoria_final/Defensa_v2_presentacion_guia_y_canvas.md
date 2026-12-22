@@ -72,7 +72,7 @@ Detrás están las ideas del módulo: la estructura en tres actos y el esquema A
 | **Preguntas** | Responde la persona a la que se pregunta. Para los detalles técnicos están las 12 diapositivas del anexo (15-26). |
 | **Visuales** | Un mensaje por diapositiva y como mucho una cifra destacada. Un solo color de acento: el coral marca el grupo al que hay que mirar. Barras con el eje desde cero y pictogramas de personas. |
 
-> **Importante.** El canvas es un punto de partida, no un guion cerrado. Antes del primer ensayo hay que **repasarlo juntos y ajustarlo con nuestras palabras**, como pidió la tutora. Las notas del orador son viñetas para recordar la idea, no un texto para leer.
+> **Importante.** El canvas es un punto de partida, no un guion cerrado. Hay que **repasarlo juntos y ajustarlo con nuestras palabras antes del 14/01/2027**, porque la presentación se sube ese día con la memoria y después ya no se puede cambiar. Las notas del orador son viñetas para recordar la idea, no un texto para leer.
 
 ---
 
@@ -80,8 +80,8 @@ Detrás están las ideas del módulo: la estructura en tres actos y el esquema A
 
 ### Cómo está construida
 
-- **26 diapositivas** en formato 16:9: **14 cuentan la historia** y **12 forman un anexo** que no se presenta y solo se abre si el tribunal pregunta por un detalle técnico.
-- **No sale ningún nombre en las diapositivas.** Los tramos no tienen dueño: se asignan en el ensayo y se rotan.
+- **26 diapositivas** en formato 16:9: **14 cuentan la historia** y **12 forman el anexo** (un separador y 11 de contenido), que no se presenta y solo se abre si el tribunal pregunta por un detalle técnico.
+- **Los nombres solo aparecen en la portada y en el cierre, como autoría del trabajo.** Ninguna diapositiva asigna un tramo a una persona: los tramos no tienen dueño, se asignan en el ensayo y se rotan.
 - Cada diapositiva tiene **notas del orador** con cinco partes: el tramo, el mensaje en una frase, qué contar, qué responder si preguntan algo concreto y la **frase puente** que da paso al tramo siguiente.
 - La paleta usa azul oscuro y grises, con un único acento **coral** para lo que hay que mirar.
 
@@ -93,7 +93,7 @@ Detrás están las ideas del módulo: la estructura en tres actos y el esquema A
 | 2 | Las cuatro capas | El estrés es multidimensional: factores internos, hábitos digitales, emociones (texto) y escalas clínicas. | 1 |
 | 3 | Once fuentes | Los datos existen, pero no se pueden unir: 11 datasets en 4 bloques y **0 identificadores comunes**. | 1 |
 | 4 | Un idioma común | La decisión clave: comparar en vez de fusionar. Las escalas de cada fuente se llevan a Bajo / Moderado / Alto, con dimensiones comunes. | 2 |
-| 5 | El primer giro | No todos los datos dicen la verdad. Tres fuentes resultaron ser sintéticas, con un AUC de 0,998 demasiado perfecto, y se excluyeron. | 2 |
+| 5 | El primer giro | No todos los datos dicen la verdad. Tres fuentes son sintéticas (Student Habits, Social Media / Sleep y Mental Health Lifestyle) y se excluyen del análisis y de los modelos. Aparte, Depression Student da un AUC de 0,998, demasiado perfecto: **no es sintética**, se mantiene con alerta y no se usa como evidencia. | 2 |
 | 6 | Presión y aislamiento | Lo que más pesa es el aislamiento (MH Survey) y, en redes, la preocupación y la comparación (SMMH). El tiempo diario de pantalla no aparece entre los factores. | 3 |
 | 7 | El lenguaje | El estrés se nota en cómo escribimos: en **84 de cada 100 parejas** de textos, el modelo distingue el estresado. | 3 |
 | 8 | Quién lo sufre más | Los menores de 18 (48,3 % de estrés Alto), las mujeres (39,1 % frente a 32,0 %) y quienes tienen menos estudios. | 3 |
@@ -159,8 +159,9 @@ El resto del contenido de estudio no cambia: la línea de tiempo, las cinco part
 
 | Cuándo | Qué |
 |---|---|
-| Hasta mediados de enero | Cada uno estudia **las cinco partes** de la guía y la memoria final, no solo un tramo, y repasa la chuleta de cifras. |
-| Una semana antes (hacia el **19-20/01/2027**) | Primer ensayo juntos: repasar el canvas, ajustar las frases con nuestras palabras, asignar los tramos y hacer un ensayo completo con cronómetro. |
+| **Antes del 14/01/2027** | Reunión del grupo para repasar el canvas y las diapositivas y **cerrar la presentación**, que se sube ese día con la memoria. Los cambios de contenido tienen que hacerse aquí. |
+| Hasta la defensa | Cada uno estudia **las cinco partes** de la guía y la memoria final, no solo un tramo, y repasa la chuleta de cifras. |
+| Una semana antes (hacia el **19-20/01/2027**) | Primer ensayo juntos: asignar los tramos, decir las frases con nuestras palabras (sin cambiar las diapositivas entregadas) y hacer un ensayo completo con cronómetro. |
 | Esa misma semana | Al menos dos ensayos más, **rotando los tramos**. Simulacro de preguntas cruzadas: se pregunta por cada parte a quien menos la trabajó. |
 | Dos días antes | Ensayo técnico de la demo de Power BI y del plan B, más un último ensayo completo. |
 
@@ -170,4 +171,5 @@ El resto del contenido de estudio no cambia: la línea de tiempo, las cinco part
 - Tener abierto desde antes el `.pbix` de Supabase y la web en otra pestaña, y llevar la presentación en el equipo y en una memoria USB.
 - Quien no esté hablando mira al tribunal y a la pantalla, no el móvil ni sus notas: también se evalúa.
 
-**Calendario:** la entrega única de la memoria final, el `.pbix` y el Word de insights es el **14/01/2027**. La defensa es el **26-27/01/2027**.
+**Calendario:** el **14/01/2027** es la entrega única y definitiva: la memoria final, **la presentación**, el `.pbix` y el Word de insights. Después no hay más entregas. La defensa es el **26-27/01/2027** y es **presencial, sin opción en remoto**.
+

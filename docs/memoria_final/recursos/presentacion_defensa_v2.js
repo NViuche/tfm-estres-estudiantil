@@ -253,7 +253,7 @@ add({ id: "portada", oscura: true, seccion: "Establece: el punto de partida", el
     T(1210, 610, 582, 130, [{ t: "7.751 personas", c: C.coral, b: true }, { t: " con estrés Alto y sin antecedentes no han buscado tratamiento." }], { s: 28, c: C.tinta, lh: 1.3 }),
     T(1210, 780, 582, 100, "Mental Health Dataset, 54.207 estudiantes. Se mantiene al quitar los duplicados.", { s: 24, c: C.suave, lh: 1.3 }));
   add({ id: "hallazgo", els, notas: N("Tramo 4 (≈ 4 min, diapositivas 9-10).", "El hallazgo central: la ayuda no llega por el malestar, llega por la familia.",
-    "Dejar que el gráfico hable dos segundos. Las columnas de cada color tienen la misma altura en Bajo, Moderado y Alto: el estrés no mueve la búsqueda de ayuda (menos de 1,1 puntos de diferencia). Lo que la mueve son los antecedentes familiares: unos 37 puntos. Quien no tiene un referente cercano que normalice pedir ayuda, no la pide aunque esté peor. Esas 7.751 personas son las que más nos importan.",
+    "Dejar que el gráfico hable dos segundos. Las columnas de cada color tienen la misma altura en Bajo, Moderado y Alto: el estrés no mueve la búsqueda de ayuda (1,1 puntos de diferencia entre niveles sin antecedentes y 1,4 con ellos). Lo que la mueve son los antecedentes familiares: unos 37 puntos. Quien no tiene un referente cercano que normalice pedir ayuda, no la pide aunque esté peor. Esas 7.751 personas son las que más nos importan.",
     "", "Si preguntan por los duplicados (67 % de filas idénticas): sin ellos, 65,7 % frente a 36,6 %, y el tratamiento sigue plano frente al estrés (47-50 %). La brecha baja a unos 29 puntos, pero el hallazgo se mantiene.") });
 }
 
