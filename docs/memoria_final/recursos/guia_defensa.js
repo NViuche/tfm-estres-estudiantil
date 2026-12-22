@@ -232,7 +232,7 @@ const comoUsar = [
   vi("**Transición:** una frase que enlaza con la parte siguiente del estudio (las frases puente de la exposición están en «La historia de la defensa»)."),
   p("**Notas al pie con definiciones.** Cada concepto técnico, sigla o herramienta lleva un número pequeño que remite a su definición, al pie de la misma página. La nota aparece la primera vez que el término sale **en cada parte**, así que cada parte se puede repasar sola con todas las definiciones a mano. El Anexo B las reúne todas por orden alfabético."),
   h2("Requisitos de la defensa"),
-  vi("**Defensa presencial.** **25 minutos** de exposición y después **15 minutos** de preguntas de un tribunal de 3 personas (dos docentes y la dirección del programa). **Asistencia obligatoria** de los 5 integrantes."),
+  vi("**Defensa presencial, sin excepción** (no hay opción en remoto). **25 minutos** de exposición y después **15 minutos** de preguntas de un tribunal de 3 personas (dos docentes y la dirección del programa). **Asistencia obligatoria** de los 5 integrantes."),
   vi("La defensa vale el **20 %** de la nota: 10 % calidad de la exposición, ajuste al tiempo y material de apoyo, y 10 % respuesta a las preguntas. Si se pasan los 25 minutos, el tribunal puede cortar la presentación."),
   vi("**La nota es grupal, pero el componente más fuerte es individual:** el tribunal evalúa a cada persona, sobre todo por cómo responde y con qué dominio habla."),
   h2("Lo que pidió la tutora"),
@@ -244,6 +244,7 @@ const comoUsar = [
   vi("**Vestir formal:** el grupo irá de traje."),
   vi("**Las diapositivas no se generan metiendo el resumen del TFM en una IA.** Se evalúa sobre todo el **storytelling**, con lo que enseñaron la tutora (data storytelling) y el profesor de visualización: un mensaje por diapositiva, la decisión que permite cada gráfico, un color de acento, ética en los ejes."),
   vi("**Estudiar a fondo todo el proyecto** y reunirse al menos **una semana antes** para ensayar y coreografiar."),
+  vi("**La presentación se sube el 14/01/2027 con la memoria** y después no hay más entregas: el canvas y las diapositivas se cierran **antes** de esa fecha. Los ensayos posteriores ajustan cómo se cuenta, no las diapositivas."),
   h2("Guion de tiempos (presentación v2)"),
   p("La exposición sigue la historia de la presentación v2 (Diapositivas\\Presentacion_Defensa_TFM_v2.pptx), en cinco tramos. **Los tramos no tienen dueño:** se asignan en el ensayo y conviene rotarlos para que cualquiera pueda llevar cualquiera."),
   tabla(["Tramo", "Diapositivas", "Qué cuenta", "Minutos"], [
@@ -284,7 +285,7 @@ const resumen = [
 // ---------------- La historia de la defensa (presentación v2)
 const historia = [
   h1("La historia de la defensa"),
-  p("La presentación v2 (22/12/2026) cuenta el proyecto como una historia, no como una lista de entregas. Se construyó con el **canvas de data storytelling** de la tutora y las reglas de visualización de la asignatura. Esta es la historia que tiene que contar el grupo, y conviene repasar el canvas juntos y ajustarlo con vuestras palabras antes del primer ensayo."),
+  p("La presentación v2 (22/12/2026) cuenta el proyecto como una historia, no como una lista de entregas. Se construyó con el **canvas de data storytelling** de la tutora y las reglas de visualización de la asignatura. Esta es la historia que tiene que contar el grupo, y hay que repasar el canvas juntos y ajustarlo con vuestras palabras antes del 14/01/2027, porque la presentación se sube ese día con la memoria."),
   h2("El canvas, aplicado al TFM"),
   tabla(["Casilla", "En nuestro TFM"], [
     ["Propósito", "Mostrar que con datos públicos dispersos se puede saber dónde actuar contra el estrés estudiantil."],
@@ -317,8 +318,9 @@ const historia = [
   h1("Plan de ensayos y día de la defensa"),
   h2("Antes de la defensa"),
   tabla(["Cuándo", "Qué"], [
-    ["Hasta mediados de enero", "Cada persona estudia las cinco partes de esta guía y la memoria final, no solo un tramo. Repasar la chuleta de cifras hasta decirlas sin dudar."],
-    ["Una semana antes (hacia el 19-20/01/2027)", "Primera reunión de ensayo: repasar el canvas juntos, ajustar las frases con vuestras palabras y asignar los tramos. Ensayo completo con cronómetro."],
+    ["Antes del 14/01/2027", "Reunión del grupo para repasar el canvas y las diapositivas y cerrar la presentación, que se sube ese día con la memoria. Los cambios de contenido se hacen aquí."],
+    ["Hasta la defensa", "Cada persona estudia las cinco partes de esta guía y la memoria final, no solo un tramo. Repasar la chuleta de cifras hasta decirlas sin dudar."],
+    ["Una semana antes (hacia el 19-20/01/2027)", "Primer ensayo juntos: asignar los tramos, decir las frases con vuestras palabras (sin cambiar las diapositivas entregadas) y ensayo completo con cronómetro."],
     ["Durante esa semana", "Al menos dos ensayos más, rotando los tramos para que cualquiera pueda llevar cualquiera. Simulacro de preguntas cruzadas: se pregunta sobre cada parte a quien menos la trabajó."],
     ["Dos días antes", "Ensayo técnico de la demostración del Power BI y del plan B (servicio web y PDF). Último ensayo completo, con los tiempos definitivos."],
   ], [2700, 6370], { primeraNegrita: true }),
