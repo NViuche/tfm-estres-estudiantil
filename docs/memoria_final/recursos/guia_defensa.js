@@ -1,5 +1,8 @@
-// Guía de defensa del TFM (Word, A4 vertical), dividida en 5 partes, una por integrante.
-// Uso: node guia_defensa.js <salida.docx>
+// Guía de defensa del TFM (Word, A4 vertical), dividida en 5 partes de estudio que domina todo el grupo.
+// Versión 2 (22/12/2026): instrucciones de la tutora para la defensa presencial (sin presentaciones personales,
+// sin especialización: cualquiera responde cualquier pregunta), guion de storytelling de la presentación v2,
+// plan de ensayos y día de la defensa. La versión 1 está en ../Guia_Defensa_TFM.docx y en el historial del repositorio.
+// Uso: node guia_defensa.js <salida.docx>   (la versión 2 se escribe en ../Guia_Defensa_TFM_v2.docx)
 // Las imágenes se leen de las carpetas de cada entrega (rutas relativas a este script).
 const fs = require("fs");
 const path = require("path");
@@ -141,14 +144,14 @@ const preguntas = (lista) => lista.flatMap(([q, r]) => [
   new Paragraph({ alignment: AlignmentType.JUSTIFIED, indent: { left: 280 }, spacing: { after: 80, line: 264 }, children: md("R. " + r) }),
 ]);
 
-// Reparto de las partes según el perfil de cada integrante (decidido el 04/12/2026; Raúl, pendiente de más detalle).
-// Solo la formación y el tipo de experiencia: la guía también está en el repositorio público.
+// Analogías para explicar cada parte, tomadas de los perfiles del grupo (04/12/2026). Desde la versión 2 no hay
+// reparto por persona: todo el grupo domina las cinco partes. Solo la formación: la guía también está en el repositorio público.
 const REPARTO = {
   1: { nombre: "Andrés Francisco García Grajales", corto: "Andrés", apoyo: "Raúl", perfil: "Estrategia y Transformación de Negocios, con experiencia en marketing y análisis de mercado",
     claves: [
       "**La elección de los datos es un estudio de mercado:** cada fuente es un «canal» distinto del mismo fenómeno, y para comparar canales hace falta una referencia común. Esa referencia es el constructo Bajo / Moderado / Alto.",
       "**Detectar los datos sintéticos es comprobar la fiabilidad de una fuente** antes de basar una estrategia en ella, como harías con un estudio de mercado de origen dudoso.",
-      "**Tú abres la defensa:** usa tu experiencia en comunicación para el «pitch» (problema → por qué importa → qué hicimos). La primera impresión del tribunal sale de aquí."] },
+      "**La apertura es un «pitch»:** problema → por qué importa → qué hicimos. La primera impresión del tribunal sale de aquí, así que se ensaya más que ninguna otra parte."] },
   2: { nombre: "Roberto Mario Brochero López", corto: "Roberto", apoyo: "Raúl y Nicolas", perfil: "Ingeniería Industrial, con experiencia en calidad, seguimiento de indicadores y mejora continua",
     claves: [
       "**Las 49 reglas son un plan de control de calidad:** cada una tiene un criterio de aceptación, una inspección automática, un resultado (OK, aviso o error) y una acción correctiva.",
@@ -161,22 +164,24 @@ const REPARTO = {
       "**Los KPIs con histórico son como un cierre mensual,** con cada cálculo registrado y fechado, y comparar MySQL con Supabase es una conciliación."] },
   4: { nombre: "Raúl Cervantes Iglesias", corto: "Raúl", apoyo: "Nicolas", perfil: "Ingeniería Biomédica, con experiencia en ingeniería clínica, equipos médicos y software de análisis de señales",
     claves: [
-      "**El AUC y la curva ROC son la métrica de las pruebas diagnósticas:** explícalo como la capacidad de una prueba para distinguir casos con y sin la condición, que conoces del entorno clínico.",
+      "**El AUC y la curva ROC son la métrica de las pruebas diagnósticas:** se explica como la capacidad de una prueba para distinguir casos con y sin la condición, como en el entorno clínico.",
       "**El NLP es análisis de señales aplicado al texto:** igual que se extraen rasgos de una señal biomédica con ruido, LIWC y TF-IDF extraen del texto los rasgos que delatan el estrés. Las escalas GAD-7 y DASS-42 son instrumentos clínicos validados con puntos de corte oficiales.",
-      "**Como en el mantenimiento predictivo, un modelo anticipa, no garantiza:** la señal es moderada (AUC 0,73-0,84). Y con tu experiencia en normativa médica puedes defender que un resultado demasiado perfecto (AUC 0,998) es una alerta y que estos modelos son de investigación, no de diagnóstico."] },
+      "**Como en el mantenimiento predictivo, un modelo anticipa, no garantiza:** la señal es moderada (AUC 0,73-0,84). Y, como en la normativa de productos sanitarios, se defiende que un resultado demasiado perfecto (AUC 0,998) es una alerta y que estos modelos son de investigación, no de diagnóstico."] },
   5: { nombre: "Santiago Nicolas Viuche Pinilla", corto: "Nicolas", apoyo: "Andrés y Obed", perfil: "Ingeniería de Telecomunicaciones, con experiencia en ciberseguridad, redes y automatización",
     claves: [
-      "**La arquitectura es tu terreno:** conexiones cliente-servidor, cifrado SSL, la API y por qué el conector de MySQL no servía.",
+      "**La arquitectura se explica como una red:** conexiones cliente-servidor, cifrado SSL, la API y por qué el conector de MySQL no servía.",
       "**La seguridad sigue el principio de mínimo privilegio:** usuario de solo lectura, credenciales fuera del repositorio y una API que solo expone vistas agregadas.",
       "**GitHub Actions es un pipeline automatizado** y las validaciones entre bases son monitorización: así se garantiza que las cifras no cambian por el camino."] },
 };
 
-// Cabecera de cada parte: banda con número, título, integrante y tiempo
+// En qué diapositivas de la presentación v2 aparece cada parte de estudio
+const EN_PRESENTACION = { 1: "Diapositivas 1-4", 2: "Diapositivas 5-6 · anexo", 3: "Diapositivas 4 y 11 · anexo", 4: "Diapositivas 5, 7 y 10 · anexo", 5: "Diapositivas 8, 9 y 11-13 · anexo" };
+// Cabecera de cada parte: banda con número, título, entrega y dónde sale en la presentación
 const portadaParte = (n, titulo, entrega, minutos, objetivo) => [
   nuevaSeccion() || new Paragraph({ pageBreakBefore: true, heading: HeadingLevel.HEADING_1, spacing: { after: 60 },
     children: [new TextRun(`Parte ${n}. ${titulo}`)] }),
   new Table({ width: { size: ANCHO, type: WidthType.DXA }, columnWidths: [2900, 2290, 1830, 2050], rows: [new TableRow({ children:
-    [["Integrante", REPARTO[n].nombre, 2900], ["Corresponde a", entrega, 2290], ["Tiempo en la defensa", `${minutos} minutos`, 1830], ["Apoyo en las preguntas", REPARTO[n].apoyo, 2050]].map(([k, v, ancho]) =>
+    [["Quién la domina", "Todo el grupo", 2900], ["Corresponde a", entrega, 2290], ["En la presentación v2", EN_PRESENTACION[n], 1830], ["Quién responde", "A quien pregunten", 2050]].map(([k, v, ancho]) =>
       new TableCell({ width: { size: ancho, type: WidthType.DXA }, borders: bordes, shading: { type: ShadingType.CLEAR, color: "auto", fill: "F5F7FA" },
         margins: { top: 60, bottom: 60, left: 100, right: 100 },
         children: [new Paragraph({ spacing: { after: 0 }, children: [t(k, { size: 16, color: GRIS })] }),
@@ -184,7 +189,7 @@ const portadaParte = (n, titulo, entrega, minutos, objetivo) => [
   espacio(),
   caja("Qué tiene que quedar claro al terminar esta parte", objetivo),
   espacio(),
-  caja(`Por qué esta parte encaja con tu perfil (${REPARTO[n].perfil})`, REPARTO[n].claves, "F6F1E7", "9A6B1F"),
+  caja("Analogías que ayudan a explicarla", REPARTO[n].claves, "F6F1E7", "9A6B1F"),
   espacio(),
 ];
 
@@ -204,7 +209,7 @@ const portada = [
   ...INTEGRANTES.map((n) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [t(n, { size: 23 })] })),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600, after: 40 }, children: [t("Máster en Business Analytics e Inteligencia Artificial", { size: 22 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [t("INESDI Business Techschool · UNIE", { size: 22 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t(hoy, { size: 22, color: GRIS })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [t("Versión 2 · " + hoy, { size: 22, color: GRIS })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 900 }, children: [i("Documento interno de estudio del grupo. No forma parte de la memoria entregable.", { size: 18, color: GRIS })] }),
 ];
 
@@ -217,37 +222,47 @@ const indice = [
 // ---------------- Cómo usar la guía
 const comoUsar = [
   h1("Cómo usar esta guía"),
-  p("Esta guía cuenta el proyecto completo en el orden en que se hizo: desde la elección de los datasets hasta el informe de Power BI en la nube. Está dividida en **cinco partes, una por integrante**, para que cada persona domine a fondo un tramo del proyecto y lo exponga en la defensa, pero conviene que **todo el grupo lea las cinco**: el tribunal puede preguntar cualquier cosa a cualquiera."),
+  p("Esta guía cuenta el proyecto completo en el orden en que se hizo: desde la elección de los datasets hasta el informe de Power BI en la nube. Está dividida en **cinco partes de estudio**, pero **no hay reparto por persona**: la tutora pidió que cualquiera pueda responder cualquier pregunta, porque «todos hicimos todo», y avisó de que se notaría mucho que alguien solo supiera de una parte. Así que **todo el grupo estudia las cinco**. Las partes sirven para estudiar; el orden de la exposición lo marca la historia de la presentación (capítulo «La historia de la defensa»)."),
   p("Cada parte sigue la misma estructura:"),
   vi("**Qué tiene que quedar claro:** la idea que el tribunal debe llevarse."),
   vi("**Qué se hizo, paso a paso:** el relato detallado, con las decisiones y su porqué."),
   vi("**Cifras para memorizar:** los números que hay que decir sin dudar."),
   vi("**Qué mostrar en pantalla:** la figura o la página del informe que apoya la explicación."),
   vi("**Preguntas probables del tribunal:** con una respuesta preparada."),
-  vi("**Transición:** la frase que da paso a la siguiente parte."),
-  p("**Notas al pie con definiciones.** Cada concepto técnico, sigla o herramienta lleva un número pequeño que remite a su definición, al pie de la misma página. La nota aparece la primera vez que el término sale **en cada parte**, así que quien estudie solo su parte tiene todas las definiciones a mano. El Anexo B las reúne todas por orden alfabético."),
+  vi("**Transición:** una frase que enlaza con la parte siguiente del estudio (las frases puente de la exposición están en «La historia de la defensa»)."),
+  p("**Notas al pie con definiciones.** Cada concepto técnico, sigla o herramienta lleva un número pequeño que remite a su definición, al pie de la misma página. La nota aparece la primera vez que el término sale **en cada parte**, así que cada parte se puede repasar sola con todas las definiciones a mano. El Anexo B las reúne todas por orden alfabético."),
   h2("Requisitos de la defensa"),
-  vi("**25 minutos** de exposición y después **15 minutos** de preguntas de un tribunal de 3 personas (dos docentes y la dirección del programa)."),
-  vi("**Asistencia obligatoria** de los 5 integrantes, con **cámara y micrófono encendidos** toda la sesión, por la videoconferencia del aula TFM."),
+  vi("**Defensa presencial.** **25 minutos** de exposición y después **15 minutos** de preguntas de un tribunal de 3 personas (dos docentes y la dirección del programa). **Asistencia obligatoria** de los 5 integrantes."),
   vi("La defensa vale el **20 %** de la nota: 10 % calidad de la exposición, ajuste al tiempo y material de apoyo, y 10 % respuesta a las preguntas. Si se pasan los 25 minutos, el tribunal puede cortar la presentación."),
-  h2("Guion de tiempos propuesto"),
-  tabla(["Bloque", "Contenido", "Minutos", "Quién"], [
-    ["Apertura", "Presentación del grupo, el problema y el recorrido de la exposición", "1", "Parte 1"],
-    ["Parte 1", "El problema, los objetivos y la elección de los datos", "4", REPARTO[1].corto],
-    ["Parte 2", "Análisis exploratorio y calidad del dato (Entrega 1)", "4", REPARTO[2].corto],
-    ["Parte 3", "Modelo de datos, retroalimentación de la tutora, ETL y KPIs (Entregas 1 y 2)", "5", REPARTO[3].corto],
-    ["Parte 4", "Modelado predictivo y NLP (Objetivo 2)", "5", REPARTO[4].corto],
-    ["Parte 5", "Power BI, nube, servicio web e insights (Entrega 3)", "5", REPARTO[5].corto],
-    ["Cierre", "Conclusiones, limitaciones y trabajo futuro", "1", "Parte 5"],
-    ["**Total**", "", "**25**", ""],
-  ], [1500, 4870, 1100, 1600], { centrar: [2] }),
+  vi("**La nota es grupal, pero el componente más fuerte es individual:** el tribunal evalúa a cada persona, sobre todo por cómo responde y con qué dominio habla."),
+  h2("Lo que pidió la tutora"),
+  p("Indicaciones de la tutora para la defensa, transmitidas al grupo el 21/12/2026:"),
+  vi("**Llegar temprano** y tener **todo ensayado**."),
+  vi("**Nada de presentaciones personales** del tipo «hola, soy fulano y a continuación mis compañeros les van a explicar…». Se empieza directamente por el contenido."),
+  vi("**Cada persona sabe cuándo termina de hablar una y empieza la siguiente:** los cambios de turno están coreografiados, sin anunciarlos."),
+  vi("**Cualquiera responde cualquier pregunta.** Si el tribunal pregunta a alguien mientras expone otra persona, esa persona responde. No hay especialistas: «todos hicimos todo»."),
+  vi("**Vestir formal:** el grupo irá de traje."),
+  vi("**Las diapositivas no se generan metiendo el resumen del TFM en una IA.** Se evalúa sobre todo el **storytelling**, con lo que enseñaron la tutora (data storytelling) y el profesor de visualización: un mensaje por diapositiva, la decisión que permite cada gráfico, un color de acento, ética en los ejes."),
+  vi("**Estudiar a fondo todo el proyecto** y reunirse al menos **una semana antes** para ensayar y coreografiar."),
+  h2("Guion de tiempos (presentación v2)"),
+  p("La exposición sigue la historia de la presentación v2 (Diapositivas\\Presentacion_Defensa_TFM_v2.pptx), en cinco tramos. **Los tramos no tienen dueño:** se asignan en el ensayo y conviene rotarlos para que cualquiera pueda llevar cualquiera."),
+  tabla(["Tramo", "Diapositivas", "Qué cuenta", "Minutos"], [
+    ["1", "1-3", "La pregunta, las cuatro capas del estrés y once fuentes que no se entienden", "4"],
+    ["2", "4-5", "El idioma común (constructo y dimensiones) y el primer giro: datos sintéticos y un resultado demasiado perfecto", "4"],
+    ["3", "6-8", "Lo que descubrimos: presión y aislamiento, el lenguaje y quién lo sufre más", "5"],
+    ["4", "9-10", "El hallazgo (la ayuda no sigue al estrés) y lo que podemos afirmar y lo que no", "4"],
+    ["5", "11-13", "Cómo lo hicimos, la demostración del Power BI (máximo 3 minutos) y tres acciones", "6"],
+    ["Cierre", "14", "Volver a la pregunta del principio, con su respuesta. Lo hace quien abrió", "1"],
+    ["**Total**", "", "", "**24**"],
+  ], [1100, 1400, 5470, 1100], { centrar: [0, 1, 3] }),
+  nota("Un minuto de margen para los cambios de turno y cualquier imprevisto. Las diapositivas del anexo (15-26) no se presentan: se abren solo si el tribunal pregunta por un detalle técnico."),
   h2("Consejos para la exposición"),
-  vi("**Ensayad con cronómetro:** mejor terminar en 23 minutos que pasarse; el margen absorbe los cambios de turno y cualquier problema técnico."),
-  vi("Cada parte debe abrir con **una frase que diga qué problema resuelve** y cerrar con **una cifra o un hallazgo**."),
+  vi("**Ensayad con cronómetro:** mejor terminar en 23-24 minutos que pasarse."),
+  vi("**Contad, no leáis:** las notas del orador son viñetas con el mensaje y la frase puente, no un texto para leer. Cada uno lo dice con sus palabras."),
   vi("Hablad de **decisiones**, no solo de tareas: «elegimos X porque Y» demuestra dominio; «hicimos X» no."),
   vi("Reconoced las limitaciones antes de que las señale el tribunal: el proyecto las tiene documentadas, y eso es una fortaleza."),
-  vi("Para la demostración del Power BI tened **plan B**: el PDF del informe y el servicio web abiertos en otra pestaña."),
-  vi("Usad siempre las mismas cifras (anexo «Chuleta de cifras»). Un número distinto entre dos integrantes resta credibilidad."),
+  vi("Para la demostración del Power BI tened **plan B**: el servicio web y el PDF del informe abiertos en otra pestaña."),
+  vi("Usad siempre las mismas cifras (anexo «Chuleta de cifras»). Un número distinto entre dos personas resta credibilidad."),
 ];
 
 // ---------------- El proyecto en dos minutos
@@ -266,10 +281,58 @@ const resumen = [
   caja("Si solo pudiéramos decir una frase", "Combinando fuentes muy distintas en un mismo modelo de datos, mostramos que **la presión académica y el aislamiento** se asocian con más estrés en varias fuentes, que **el lenguaje lo delata**, y que **más estrés no lleva a pedir más ayuda**: lo que la mueve son los antecedentes familiares."),
 ];
 
+// ---------------- La historia de la defensa (presentación v2)
+const historia = [
+  h1("La historia de la defensa"),
+  p("La presentación v2 (22/12/2026) cuenta el proyecto como una historia, no como una lista de entregas. Se construyó con el **canvas de data storytelling** de la tutora y las reglas de visualización de la asignatura. Esta es la historia que tiene que contar el grupo, y conviene repasar el canvas juntos y ajustarlo con vuestras palabras antes del primer ensayo."),
+  h2("El canvas, aplicado al TFM"),
+  tabla(["Casilla", "En nuestro TFM"], [
+    ["Propósito", "Mostrar que con datos públicos dispersos se puede saber dónde actuar contra el estrés estudiantil."],
+    ["Objetivo", "Que el tribunal vea un proyecto riguroso que termina en decisiones útiles, y que cada uno de nosotros lo domina entero."],
+    ["Audiencia", "El tribunal: sabe de datos y evalúa la decisión que permite la historia. Dentro de la historia, quien decide es un servicio de bienestar universitario."],
+    ["Establece", "Los datos existen, pero están dispersos en 11 fuentes sin identificador común. Los ponemos a hablar un idioma común (diapositivas 1-4)."],
+    ["Descubre", "Primer giro: no todos los datos dicen la verdad. Después, presión y aislamiento, el lenguaje y los colectivos con más estrés (5-8)."],
+    ["Destaca (clímax)", "La ayuda no sigue al estrés: sigue a la familia. ≈ 72 % frente a ≈ 35 %, igual en los tres niveles de estrés (9)."],
+    ["Resuelve", "Lo que podemos afirmar y lo que no: asociaciones, no causas; señal real pero moderada (10)."],
+    ["Propón", "Tres acciones: priorizar colectivos, escuchar el lenguaje y acercar la ayuda a quien no tiene antecedentes (13)."],
+    ["Historia", "Arco clásico que empieza por la pregunta (in media res) y vuelve a ella al final para responderla (1 y 14)."],
+    ["Visuales", "Un mensaje por diapositiva, como mucho una cifra destacada, un solo color de acento (coral = el grupo al que mirar), barras con el eje desde cero y pictogramas de personas."],
+  ], [1900, 7170], { primeraNegrita: true }),
+  h2("Las frases puente"),
+  p("Cada tramo termina con una pregunta y el siguiente empieza respondiéndola. Así cada persona sabe cuándo entra sin anunciarlo, y el tribunal oye una sola historia:"),
+  tabla(["Al final de", "Frase puente"], [
+    ["Tramo 1 (diapositiva 3)", "«Si no podemos unir las fuentes, ¿cómo comparamos lo que dice cada una?»"],
+    ["Tramo 2 (diapositiva 5)", "«Con los datos en los que sí podemos confiar, ¿qué nos dicen sobre el estrés?»"],
+    ["Tramo 3 (diapositiva 8)", "«Ya sabemos quién lo sufre y cómo se nota. La pregunta clave es: ¿esas personas piden ayuda?»"],
+    ["Tramo 4 (diapositiva 10)", "«¿Cómo convertimos todo esto en algo que se pueda consultar cada día?»"],
+    ["Tramo 5 (diapositiva 13)", "«Y con esto volvemos a la pregunta del principio.»"],
+  ], [2400, 6670], { primeraNegrita: true }),
+  h2("Cómo abrir y cómo cerrar"),
+  vi("**Apertura:** un saludo breve al tribunal y directamente la pregunta de la portada, «¿Por qué quien más estrés tiene no pide más ayuda?», con un segundo de silencio. Nada de presentar al grupo ni el índice."),
+  vi("**Cierre:** quien abrió vuelve a la pregunta y da la respuesta: «Porque la ayuda llega por la familia, no por el malestar. Ahí es donde un servicio de bienestar puede marcar la diferencia». Una frase de trabajo futuro y «Gracias»."),
+  h2("Preguntas del tribunal"),
+  vi("**Responde la persona a la que se pregunta.** Los demás solo complementan si aportan algo nuevo, en una frase, sin corregir en público."),
+  vi("Si una pregunta pide un detalle técnico, se abre la diapositiva del anexo que corresponda (calidad, modelo v2, estrella, KPIs, modelado, AUC, arquitectura, informe, factores, insights o limitaciones)."),
+  vi("Si no se sabe algo, se dice con honestidad y se explica dónde está documentado en la memoria."),
+  h1("Plan de ensayos y día de la defensa"),
+  h2("Antes de la defensa"),
+  tabla(["Cuándo", "Qué"], [
+    ["Hasta mediados de enero", "Cada persona estudia las cinco partes de esta guía y la memoria final, no solo un tramo. Repasar la chuleta de cifras hasta decirlas sin dudar."],
+    ["Una semana antes (hacia el 19-20/01/2027)", "Primera reunión de ensayo: repasar el canvas juntos, ajustar las frases con vuestras palabras y asignar los tramos. Ensayo completo con cronómetro."],
+    ["Durante esa semana", "Al menos dos ensayos más, rotando los tramos para que cualquiera pueda llevar cualquiera. Simulacro de preguntas cruzadas: se pregunta sobre cada parte a quien menos la trabajó."],
+    ["Dos días antes", "Ensayo técnico de la demostración del Power BI y del plan B (servicio web y PDF). Último ensayo completo, con los tiempos definitivos."],
+  ], [2700, 6370], { primeraNegrita: true }),
+  h2("El día de la defensa"),
+  vi("**Llegar temprano**, con margen para preparar el equipo y probar el proyector."),
+  vi("**Vestir formal** (traje)."),
+  vi("Llevar el .pbix de Supabase abierto desde antes de empezar, el servicio web en otra pestaña y la presentación v2 en el equipo y en una memoria USB."),
+  vi("Durante la exposición, quien no habla mira al tribunal y a la pantalla, no el móvil ni sus notas: también se evalúa."),
+];
+
 // ---------------- Línea de tiempo
 const lineaTiempo = [
   h1("Cómo se hizo: el recorrido completo", true, false),
-  p("El proyecto avanzó en fases que se apoyan unas en otras. Cada una tomó como base la anterior y se corrigió con la retroalimentación de la tutora. Esta es la historia que cuentan, juntas, las cinco partes de la defensa:"),
+  p("El proyecto avanzó en fases que se apoyan unas en otras. Cada una tomó como base la anterior y se corrigió con la retroalimentación de la tutora. Este es el orden en que se hizo el proyecto, el que siguen las cinco partes de estudio:"),
   tabla(["Fase", "Qué se hizo", "Entregable", "Parte"], [
     ["Propuesta", "Tema, objetivos y tres datasets iniciales (estrés académico, redes sociales y sueño, Dreaddit)", "Plantilla de propuesta", "1"],
     ["Selección de datos", "Ampliación a 11 datasets en 4 bloques para cubrir el fenómeno desde cuatro ángulos", "Inventario de fuentes", "1"],
@@ -294,7 +357,7 @@ const parte1 = [
       "Que no se fusionan registros entre fuentes, sino que se **comparan a través de un constructo común**.",
       "Que **no todos los datos son fiables**: detectar 3 datasets sintéticos fue un resultado del proyecto."]),
   h2("1.1 Apertura (1 minuto)"),
-  p("Presentar al grupo (Grupo LUHN, cinco integrantes), el título y el recorrido de la exposición: problema y datos → exploración y calidad → modelo de datos y KPIs → modelos de IA → Power BI e insights."),
+  p("Sin presentar al grupo ni el índice: un saludo breve y directamente la pregunta de la portada, «¿Por qué quien más estrés tiene no pide más ayuda?». Después, que para responderla hubo que juntar once fuentes que nunca se habían mirado juntas. El detalle está en «La historia de la defensa»."),
   h2("1.2 El problema"),
   p("El estrés en estudiantes depende a la vez de la **presión académica**, del **entorno social**, de los **hábitos digitales** y del **estado emocional**. Cada estudio o encuesta pública mide solo una parte: unas usan escalas clínicas, otras preguntas de opinión, otras el texto que la gente escribe en redes. Si se analiza una sola fuente, se ve una parte del fenómeno."),
   p("La motivación del proyecto, tal como se planteó en la propuesta, es **comprender mejor qué factores influyen en el estrés** y **demostrar que combinar varias fuentes de datos da una visión más completa** para tomar decisiones (por ejemplo, en servicios de bienestar universitarios)."),
@@ -740,12 +803,12 @@ const parte5 = [
 // ---------------- Preguntas transversales y anexos
 const transversales = [
   h1("Preguntas transversales (para todo el grupo)"),
-  p("Preguntas sobre el proyecto en conjunto, que puede responder cualquiera. Conviene acordar quién toma cada una."),
+  p("Preguntas sobre el proyecto en conjunto. Como todas las demás, las responde la persona a la que se le pregunte; los demás solo complementan si aportan algo nuevo."),
   ...preguntas([
     ["¿Qué es lo más original del proyecto?", "La integración de fuentes heterogéneas sin identificador común mediante dimensiones conformes y un constructo común, el tratamiento de la calidad del dato como resultado (detectar sintéticos y un dataset sospechoso) y la arquitectura completa: de MySQL local a la nube, al Power BI y a un servicio web, con las mismas cifras y todo versionado en GitHub."],
     ["¿Qué haríais diferente si empezarais de nuevo?", "Buscar o recoger datos con un identificador común y longitudinales, para estudiar causas y evolución; diseñar las dimensiones conformes desde el principio (llegaron tras la retroalimentación); diseñar el informe por preguntas desde la primera versión; fijar las versiones de las librerías desde el primer día; y priorizar fuentes estrictamente estudiantiles."],
     ["¿Qué aprendisteis de la retroalimentación de la tutora?", "Que sin dimensiones comunes un proyecto con muchas fuentes se fragmenta. La corrección (modelo v2, constructo común, política de sintéticos) es lo que permitió el informe unificado de la Entrega 3."],
-    ["¿Cómo os organizasteis como grupo?", "Por áreas, con un responsable y un apoyo en cada una (tabla de reparto de la memoria, apartado 3.3). Nicolas coordinó y llevó la calidad del dato, el modelado, la nube y el servicio web, y los insights; Raúl, la propuesta, el análisis exploratorio de los bloques 3 y 4 y el NLP; Roberto, el análisis de los bloques 1 y 2 y el ETL con los KPIs; Obed, el modelo de datos; Andrés apoyó la propuesta, el análisis exploratorio, la calidad y la nube. El Power BI y el repositorio fueron trabajo de todos. Usamos un repositorio en GitHub con una rama por entrega, unas cifras oficiales comunes y un registro de cambios que revisaba el coordinador."],
+    ["¿Cómo os organizasteis como grupo?", "Repartimos las tareas por áreas, con un responsable y un apoyo en cada una (tabla de reparto de la memoria, apartado 3.3), pero todo pasó por todo el grupo: revisábamos juntos cada entrega, el Power BI y el repositorio fueron trabajo de todos, y trabajábamos con unas cifras oficiales comunes y un registro de cambios. Por eso cualquiera de nosotros puede explicar cualquier parte. Usamos un repositorio en GitHub con una rama por entrega."],
     ["¿Cuánto costaría hacer este proyecto?", "En licencias, nada: todas las herramientas son gratuitas (Python, MySQL, Power BI Desktop, Supabase y GitHub). El coste es el tiempo: el TFM vale 10 ECTS, unas 250 horas por persona y 1.250 para el grupo (Real Decreto 1125/2003). A una tarifa de referencia de 13,17 €/hora, la de un analista de datos junior, serían unos 16.460 €."],
     ["¿Cuál es la utilidad práctica?", "Ayudar a servicios de bienestar universitarios a priorizar colectivos y factores, y apoyar la detección temprana por vías indirectas, como el lenguaje, justo donde la persona no pide ayuda."],
     ["¿Qué limitación os preocupa más?", "La comparabilidad entre fuentes: cada una mide el estrés a su manera y con poblaciones distintas. Lo mitigamos comparando tendencias dentro de cada fuente y documentando el criterio de cada una."],
@@ -797,7 +860,7 @@ const fuentes = [
     ["3", "Objetivo1\\Respuesta_Retroalimentacion_EntregaI_v3.pdf · Objetivo1\\Modelo MySQL · Objetivo2\\Sintesis_Entrega2_ETL_KPIs.pdf · Objetivo2\\KPIs_TFM.docx"],
     ["4", "Objetivo2\\Sintesis_Objetivo2_Modelado.pdf · Objetivo2\\Notebooks\\09_modelado_objetivo2.ipynb · Objetivo2\\figuras_modelado"],
     ["5", "Objetivo3\\Sintesis_Entrega3_PowerBI.pdf · Objetivo3\\insights\\v4\\Insights_PowerBI_TFM_Estres_v4.docx (vigente; el entregado es Objetivo3\\insights\\Insights_PowerBI_TFM_Estres.docx) · Objetivo3\\supabase\\powerbi\\Entrega\\TFM_Estres_supabase.pbix"],
-    ["Todas", "Memoria\\Finales\\Memoria_TFM_final_v4.pdf (memoria final, la que se entrega) · Memoria\\Diapositivas\\Presentacion_Defensa_TFM.pptx (presentación de la defensa) · Memoria\\Guia\\Indice_Memoria_TFM.docx (índice de trabajo de la memoria)"],
+    ["Todas", "Memoria\\Finales\\Memoria_TFM_final_v4.pdf (memoria final, la que se entrega) · Memoria\\Diapositivas\\Presentacion_Defensa_TFM_v2.pptx (presentación de la defensa, versión 2; la versión 1 se conserva) · Memoria\\Guia\\Guia_Defensa_TFM_v2.pdf (esta guía) · Memoria\\Guia\\Indice_Memoria_TFM.docx (índice de trabajo de la memoria)"],
   ], [900, 8170], { primeraNegrita: true, centrar: [0] }),
   p([t("Repositorio: "), enlace(URL_REPO, URL_REPO), t(" · Servicio web: "), enlace(URL_WEB, URL_WEB)], { alignment: AlignmentType.LEFT, spacing: { before: 160 } }),
 ];
@@ -827,8 +890,8 @@ const doc = new Document({
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1300, bottom: 1300, left: 1418, right: 1418 } } },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [
-      t("Grupo LUHN · Guía del proyecto para la defensa · ", { size: 16, color: GRIS }), new TextRun({ children: [PageNumber.CURRENT], font: SERIF, size: 16, color: GRIS })] })] }) },
-    children: [...portada, ...indice, ...comoUsar, ...resumen, ...lineaTiempo, ...parte1, ...parte2, ...parte3, ...parte4, ...parte5,
+      t("Grupo LUHN · Guía del proyecto para la defensa (versión 2) · ", { size: 16, color: GRIS }), new TextRun({ children: [PageNumber.CURRENT], font: SERIF, size: 16, color: GRIS })] })] }) },
+    children: [...portada, ...indice, ...comoUsar, ...resumen, ...historia, ...lineaTiempo, ...parte1, ...parte2, ...parte3, ...parte4, ...parte5,
       ...transversales, ...chuleta, ...glosario, ...fuentes],
   }],
 });
