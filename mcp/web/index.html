@@ -103,7 +103,11 @@ try { codigo = localStorage.getItem("tfm_codigo"); } catch (e) {}
 
 function escapar(t) { return t.replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c])); }
 function formato(t) {
-  return escapar(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+  return escapar(t)
+    .replace(/^\s*[*-]\s+/gm, "• ")          // viñetas en Markdown -> «•»
+    .replace(/^#+\s*/gm, "")                 // títulos en Markdown -> texto normal
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n/g, "<br>");
 }
 function burbuja(texto, quien) {
   const d = document.createElement("div");
@@ -188,7 +192,7 @@ async function enviar(texto) {
   }
 }
 $("#formulario").addEventListener("submit", e => { e.preventDefault(); enviar($("#mensaje").value); });
-$("#empezar").onclick = () => enviar("Hola, quiero hacer la evaluación.");
+$("#empezar").onclick = () => { modo = "gad7"; chips(); enviar("Hola, quiero hacer la evaluación."); };
 $("#nueva").onclick = () => { historial = []; modo = null; chips(); $("#chat").innerHTML = ""; $("#crisis").hidden = true;
   burbuja("Conversación nueva. No se ha guardado nada de la anterior.", "sistema"); };
 $("#guardarCodigo").onclick = () => {
