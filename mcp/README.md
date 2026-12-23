@@ -37,7 +37,7 @@ Tres herramientas, expuestas en el MCP y que usará también el chat web. **Orie
 
 ## API, agente y chat web (fase 3)
 
-`api.py` (FastAPI) sirve todo desde un único servicio de Render:
+`api.py` (FastAPI) sirve todo desde un único servicio de Render, desplegado en **https://tfm-agente.onrender.com** (plan gratuito; Root Directory `mcp`, arranque `uvicorn api:app --host 0.0.0.0 --port $PORT`, comprobación `/salud`). Se duerme tras 15 minutos sin uso y tarda unos 50 s en despertar: la tarea `.github/workflows/agente-activo.yml` lo mantiene despierto solo los días de la defensa, y se puede lanzar a mano desde Actions antes de usarlo.
 
 | Ruta | Qué es | Acceso |
 |---|---|---|
