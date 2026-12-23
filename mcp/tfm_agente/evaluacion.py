@@ -5,7 +5,7 @@ y el TFM la convierte a su constructo común con los cortes 0-4 Bajo, 5-9 Modera
 """
 from .cifras import FiltroNoValido, _resolver, prevalencia_estres
 from .db import consultar
-from .formato import num, pct
+from .formato import normalizar, num, pct
 
 AVISO = ("Esto es una orientación basada en los datos del TFM, no un diagnóstico. Si te preocupa cómo te sientes, "
          "habla con un profesional de la salud o con el servicio de atención psicológica de tu universidad. "
@@ -25,6 +25,32 @@ GAD7_PREGUNTAS = (
 )
 GAD7_OPCIONES = {0: "Nunca", 1: "Varios días", 2: "Más de la mitad de los días", 3: "Casi todos los días"}
 GAD7_FUENTE = "Student Anxiety GAD-7"
+
+
+def cuestionario(nombre: str) -> dict:
+    """Preguntas y opciones de respuesta de la GAD-7 («gad7») o del cuestionario de redes sociales («smmh»)."""
+    n = normalizar(nombre).replace(" ", "").replace("-", "")
+    if n in {"gad7", "gad"}:
+        return {"cuestionario": "GAD-7", "enunciado": GAD7_ENUNCIADO,
+                "preguntas": [{"numero": i + 1, "texto": t} for i, t in enumerate(GAD7_PREGUNTAS)],
+                "opciones": [{"valor": v, "texto": t} for v, t in GAD7_OPCIONES.items()],
+                "como_responder": "Una respuesta de 0 a 3 por pregunta, en este orden; después, evaluar_gad7.",
+                "aviso": AVISO}
+    if n in {"smmh", "redes", "redessociales"}:
+        from . import smmh   # importación diferida: smmh importa AVISO de este módulo
+        return {"cuestionario": "Redes sociales (SMMH)",
+                "datos_basicos": {"edad": "número entero de 13 a 90",
+                                  "genero": "Femenino, Masculino u Otro (opcional)",
+                                  "relacion": "soltero/a, en pareja, casado/a o divorciado/a (opcional)",
+                                  "ocupacion": "estudiante universitario, estudiante de secundaria, "
+                                               "trabajador/a asalariado/a o jubilado/a (opcional)"},
+                "tiempo_diario": {"pregunta": "¿Cuánto tiempo pasas de media al día en redes sociales?",
+                                  "opciones": list(smmh.TIEMPO_DIARIO)},
+                "preguntas_1_a_5": [{"clave": k, "texto": t} for k, t in smmh.PREGUNTAS_LIKERT.items()],
+                "plataformas": {"pregunta": "¿Qué redes sociales usas habitualmente?", "opciones": list(smmh.PLATAFORMAS)},
+                "como_responder": "Las 10 preguntas con un número entero de 1 a 5; después, predecir_smmh.",
+                "aviso": AVISO}
+    raise FiltroNoValido("Cuestionarios disponibles: «gad7» y «smmh».")
 
 
 def nivel_gad7(puntuacion: int) -> tuple[str, str]:

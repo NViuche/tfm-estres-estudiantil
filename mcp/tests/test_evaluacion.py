@@ -35,6 +35,16 @@ class Gad7(unittest.TestCase):
                          ["Bajo", "Bajo", "Moderado", "Moderado", "Alto", "Alto"])
         self.assertEqual([nivel_gad7(p)[1] for p in (4, 5, 10, 14, 15)], ["mínima", "leve", "moderada", "moderada", "grave"])
 
+    def test_cuestionarios(self):
+        from tfm_agente.evaluacion import cuestionario
+        g = cuestionario("GAD-7")
+        self.assertEqual((len(g["preguntas"]), [o["valor"] for o in g["opciones"]]), (7, [0, 1, 2, 3]))
+        self.assertIn("024", g["aviso"])
+        if HAY_SKLEARN:
+            self.assertEqual(len(cuestionario("smmh")["preguntas_1_a_5"]), 10)
+        with self.assertRaises(FiltroNoValido):
+            cuestionario("dass")
+
     def test_respuestas_no_validas(self):
         for malas in ([1] * 6, [1] * 6 + [4], [1] * 6 + [True], "1111111", [1] * 6 + [1.5]):
             with self.assertRaises(FiltroNoValido):

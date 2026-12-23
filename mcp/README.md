@@ -1,13 +1,13 @@
 # Agente interactivo y MCP del TFM
 
-Servicio que permite consultar el TFM con un asistente de IA. Tiene dos partes:
+Servicio para usar el TFM con un asistente de IA. **No es solo para consultar cifras:** un estudiante puede hacer, conversando, una evaluación orientativa de su nivel de ansiedad y estrés y ver cómo se compara con los datos del TFM. **Es una orientación, no un diagnóstico.**
 
-- **MCP (en construcción, fase 1 hecha):** un conector para Claude Code o Claude Desktop con las cifras oficiales del proyecto, leídas de Supabase en **solo lectura**.
-- **Agente interactivo (pendiente):** un chat web en el que un estudiante responde la GAD-7 y un cuestionario sobre redes sociales, y recibe su nivel orientativo comparado con el TFM. **Es una orientación, no un diagnóstico.**
+- **MCP (fases 1 y 2 hechas):** conector para Claude Code o Claude Desktop con 9 herramientas de solo lectura: las cifras oficiales del proyecto y la evaluación orientativa (GAD-7 y modelo SMMH).
+- **Chat web (pendiente, fase 3):** la misma evaluación en una página, con un agente que hace las preguntas.
 
-Especificación completa: `Entrega/MCP/especificacion_agente_mcp_v1.md`, en la carpeta de trabajo del grupo (aprobada el 23/12/2026).
+Especificación: `Entrega/MCP/especificacion_agente_mcp_v2.md`, en la carpeta de trabajo del grupo (la v1 se aprobó el 23/12/2026; la v2 recoge lo construido).
 
-## Herramientas disponibles (fase 1)
+## Herramientas de cifras
 
 | Herramienta | Qué devuelve | De dónde sale |
 |---|---|---|
@@ -22,10 +22,11 @@ Todas son de solo lectura: cada consulta usa una transacción `READ ONLY`, con p
 
 ## Evaluación orientativa del estudiante (fase 2)
 
-Dos funciones que usará el chat web (no se exponen en el MCP). **Orientación, no diagnóstico**: el resultado siempre incluye el aviso y los recursos de ayuda (024 y 112).
+Tres herramientas, expuestas en el MCP y que usará también el chat web. **Orientación, no diagnóstico**: el resultado siempre incluye el aviso y los recursos de ayuda (024 y 112), y las instrucciones del servidor piden al asistente hacer las preguntas de una en una y aplicar el protocolo de crisis.
 
-| Función | Entrada | Qué devuelve |
+| Herramienta | Entrada | Qué devuelve |
 |---|---|---|
+| `cuestionario` | «gad7» o «smmh» | Preguntas y opciones de respuesta |
 | `evaluacion.evaluar_gad7` | Las 7 respuestas de la GAD-7 (0-3) y, opcionales, género, rango de edad y estudios | Puntuación (0-21), gravedad de la escala, nivel del TFM (0-4 Bajo, 5-9 Moderado, 10-21 Alto), percentil en la fuente GAD-7 del TFM (13.464 respuestas, por su puntuación original) y % de nivel Alto en esa fuente y en las 9 fuentes reales con el mismo perfil |
 | `smmh.predecir_smmh` | Cuestionario de redes sociales: edad, tiempo diario, 10 preguntas de 1 a 5, plataformas, género, relación y ocupación | Probabilidad de sentirse deprimido/a o decaído/a con frecuencia (4-5 sobre 5) según el Random Forest del Objetivo 2 (`modelos/modelo_B2_SMMH.pkl`, AUC 0,797, n = 481), sus variables más influyentes y la comparación con la encuesta |
 
