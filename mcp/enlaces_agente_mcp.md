@@ -1,6 +1,6 @@
 # Enlaces del agente interactivo y del MCP
 
-Este documento reúne todas las direcciones del agente del TFM: dónde se abre, cómo se comprueba que funciona, cómo se conecta el MCP y dónde se administra. La especificación vigente es `Entrega/MCP/especificacion_agente_mcp_v3.md`, en la carpeta de trabajo del grupo. Los detalles técnicos están en el [README](README.md).
+Este documento reúne todas las direcciones del agente del TFM: dónde se abre, cómo se comprueba que funciona, cómo se conecta el MCP y dónde se administra. La especificación vigente es `Entrega/MCP/especificacion_agente_mcp_v4.md`, en la carpeta de trabajo del grupo. Los detalles técnicos están en el [README](README.md).
 
 > **Códigos de acceso.** El chat y el MCP piden un código personal: hay uno para cada integrante y otro para el tribunal. Nicolas los reparte en privado. No se escriben en este documento, ni en el registro, ni en un chat del grupo. Si un código se filtra, avisa a Nicolas para que lo cambie.
 
@@ -30,6 +30,7 @@ Si se despierta solo cuando se va a usar, no se gastan las horas gratuitas de Re
 2. Da el perfil (opcional).
 3. Comprueba que salen el resultado y la comparación con los datos del TFM.
 4. Acepta el cuestionario de redes (SMMH) y comprueba que da una probabilidad.
+5. Cuando pregunte si quieres guardar el resultado, responde **«No»**, para no dejar filas de prueba. Si respondes que sí por error, avisa a Nicolas para que la borre.
 
 ## 2. Conectar el MCP
 
@@ -67,7 +68,7 @@ curl -s https://tfm-agente.onrender.com/mcp \
 | https://dashboard.render.com | Servicio `tfm-agente`: registros, despliegues, variables de entorno y rama configurada (`main`). |
 | https://aistudio.google.com/apikey | Clave de la API de Gemini, en el nivel gratuito. |
 | https://ai.google.dev/gemini-api/docs/rate-limits | Límites del nivel gratuito. Si se supera el límite por minuto, el chat pasa solo a un modelo de reserva. |
-| https://supabase.com/dashboard | Base de datos. El agente solo lee, con el usuario de solo lectura. |
+| https://supabase.com/dashboard | Base de datos. El agente lee con el usuario de solo lectura y solo escribe a través de la función de inserción de respuestas anónimas (esquema `tfm_agente`). |
 
 ## 5. Fechas
 
@@ -75,7 +76,7 @@ curl -s https://tfm-agente.onrender.com/mcp \
 |---|---|
 | 26 y 27/01/2027 | Defensa: el agente se mantiene despierto. Hay un vídeo de respaldo por si falla la demo en directo. |
 | 28/01/2027 | Se revoca el código del tribunal. |
-| 28/02/2027 | Se borran los resultados anónimos guardados, si se llega a activar esa función. |
+| 28/02/2027 | Se borran solos los resultados anónimos guardados (tarea programada en Supabase). |
 
 ## 6. Aviso que muestra el agente
 
