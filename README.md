@@ -13,7 +13,7 @@ tfm-estres-estudiantil/
 ├── README.md
 ├── LICENSE                 MIT para el código; CC BY 4.0 para documentación y figuras
 ├── CITATION.cff            cómo citar el trabajo (GitHub muestra «Cite this repository»)
-├── .github/workflows/      tarea programada que mantiene activo el proyecto de Supabase
+├── .github/workflows/      tareas programadas: mantener activo Supabase y despertar el agente el día de la defensa
 ├── SEGUIMIENTO.md          retroalimentación de la tutora por entrega, limitaciones y pendientes
 ├── investigacion/
 │   └── problema.md         problema, enfoque, objetivos y hallazgos
@@ -27,6 +27,7 @@ tfm-estres-estudiantil/
 ├── scripts/                exportación de MySQL a CSV, generador de las páginas y de las imágenes del informe
 ├── supabase/               base de datos en la nube (PostgreSQL): esquema, migración y Power BI conectado
 ├── prototipo/              versión web del informe en un único HTML, una carpeta por versión (v1, v2…)
+├── mcp/                    agente interactivo (chat web con Gemini) y servidor MCP: cifras del TFM y evaluación orientativa
 ├── tests/
 │   └── pruebas.md          reglas de calidad, validación de la carga y del informe
 ├── recursos/               logos de UNIE e INESDI de origen (las versiones del informe salen de aquí)
@@ -44,6 +45,7 @@ tfm-estres-estudiantil/
 | `scripts/` | `exportar_mysql_cli.py` (MySQL → 18 CSV para Power BI), `cargar_calidad_dato.py` (tablas de calidad del dato: reglas y controles), `generar_imagenes.py` (iconos, logos, botones y el dibujo de los fondos de página) y `generar_paginas_pbir.py` (define las páginas y sus paneles, dibuja los fondos, registra las imágenes y ajusta el modelo, con los parámetros de campo del Explorador) |
 | `supabase/` | [Base de datos en Supabase](supabase/README.md): esquema PostgreSQL `tfm` (dimensiones, DWH y hechos de la capa estrella), migración validada contra MySQL, correcciones de texto y el informe de Power BI conectado con un usuario de solo lectura |
 | `prototipo/` | [Prototipo web](prototipo/README.md), [publicado aquí](https://claude.ai/artifact/7DuVNnNh38qLgELbcKAG8b): las páginas del informe en un HTML sin dependencias, con los datos de Supabase. Una carpeta por versión: `v1/` (primera), `v2/` (pestaña de arquitectura), `v3/`–`v8/` (mejoras del Power BI: Explorar, ficha del dataset, tooltip, logos), `v9/` (datos en vivo de Supabase), `v10/` (enlazada con este repositorio y con las fuentes de cada dataset), `v11/` (página de calidad del dato), `v12/` (la de la Entrega 3, con las páginas Fuentes y DASS-42 y la comparación de algoritmos), `v13/` (el diseño y las 4 páginas del informe rediseñado), `v14/` (página Factores), `v15/` (Factores interactivo) y `v16/`, la vigente (texto de alerta de Depression Student actualizado) |
+| `mcp/` | [Agente interactivo y MCP](mcp/README.md), desplegado en https://tfm-agente.onrender.com (con código de acceso): un estudiante responde la GAD-7 y, si quiere, un cuestionario de redes sociales (modelo SMMH del Objetivo 2) y recibe su nivel orientativo comparado con los datos del TFM. **Orientación, no diagnóstico.** El mismo servicio ofrece las cifras oficiales y la evaluación como servidor MCP para Claude Code o Claude Desktop. Lee Supabase en solo lectura; el chat usa Gemini en su nivel gratuito |
 | `docs/entrega3_objetivo3/` | [Síntesis de la Entrega 3](docs/entrega3_objetivo3/01_sintesis_entrega3_powerbi.md) (PDF y Markdown: arquitectura, modelos SQL, Power BI local y en la nube, servicio web, insights y verificación), [guía del informe de Power BI](docs/entrega3_objetivo3/guia_power_bi.md) (datos, modelo, medidas, páginas y valores de control), el informe exportado a PDF (entregado y rediseñado) y el [documento de insights](docs/entrega3_objetivo3/insights/README.md) en Word (el entregable de la Entrega 3 y la versión 2, con el informe rediseñado) |
 | `docs/memoria_final/` | [Memoria final y defensa](docs/memoria_final/README.md): memoria final (`Memoria_TFM_final_v4.pdf`), sus versiones anteriores y los borradores v1–v5 con el generador, índice de trabajo de la memoria, guía de estudio para la defensa en Word y PDF, y presentación de la defensa (guion de 25 minutos y una parte por integrante, con cifras y preguntas probables del tribunal), con sus generadores |
 

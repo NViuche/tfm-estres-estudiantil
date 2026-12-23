@@ -1,0 +1,25 @@
+# Despierta el agente del TFM en Render (plan gratuito: se duerme tras 15 minutos sin uso y tarda unos 50 s en arrancar).
+# Solo se programa para los días de la defensa (26 y 27 de enero), de 7:00 a 21:00 en España, para no gastar las horas
+# gratuitas de Render, que se comparten con otros servicios de la misma cuenta. El resto del tiempo el agente se despierta
+# solo al primer uso, o a mano desde la pestaña Actions (Run workflow) unos minutos antes de usarlo.
+# GitHub puede retrasar las ejecuciones programadas: el día de la defensa, abrir también /salud un par de minutos antes.
+# No usa secretos: /salud es pública y no consulta la base de datos.
+name: Agente activo (defensa)
+
+on:
+  schedule:
+    - cron: "*/14 6-19 26,27 1 *"   # 26 y 27 de enero, cada 14 min de 06:00 a 19:59 UTC (7:00-20:59 en España)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Llamar a /salud del agente
+        run: |
+          curl -fsS --max-time 90 --retry 2 --retry-delay 10 https://tfm-agente.onrender.com/salud
+          echo

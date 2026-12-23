@@ -1,0 +1,169 @@
+"""Tests del agente y de la API sin llamar a Gemini: la llamada se sustituye por una simulada.
+
+La prueba real con Gemini está en tests/probar_chat_real.py (necesita GEMINI_API_KEY; nivel gratuito).
+"""
+import copy
+import os
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from tfm_agente import agente  # noqa: E402
+from tfm_agente.config import ConfiguracionIncompleta, conexion  # noqa: E402
+
+try:
+    conexion()
+    HAY_SUPABASE = True
+except ConfiguracionIncompleta:
+    HAY_SUPABASE = False
+
+
+class GeminiSimulado:
+    """Devuelve respuestas preparadas de generateContent y guarda lo que recibe en cada llamada."""
+
+    def __init__(self, respuestas):
+        self.respuestas, self.llamadas = list(respuestas), []
+
+    def __call__(self, cuerpo, preferido=""):
+        self.llamadas.append(copy.deepcopy(cuerpo))   # la petición real se serializa en el momento
+        return self.respuestas.pop(0)
+
+
+def respuesta(*partes):
+    return {"candidates": [{"content": {"role": "model", "parts": list(partes)}}], "modelo": "gemini-prueba"}
+
+
+FIRMA = {"text": "Hola", "thoughtSignature": "firma-opaca"}
+
+
+class Agente(unittest.TestCase):
+    def test_respuesta_simple_y_cuerpo(self):
+        g = GeminiSimulado([respuesta(FIRMA)])
+        r = agente.conversar([], "hola", llamar=g)
+        self.assertEqual((r["respuesta"], r["modelo"]), ("Hola", "gemini-prueba"))
+        cuerpo = g.llamadas[0]
+        self.assertIn("024", cuerpo["systemInstruction"]["parts"][0]["text"])
+        nombres = {f["name"] for f in cuerpo["tools"][0]["functionDeclarations"]}
+        self.assertEqual(len(nombres), 9)
+        self.assertEqual(r["historial"][-1]["parts"][0], FIRMA)        # la thoughtSignature vuelve intacta
+
+    def test_esquemas_en_el_formato_de_gemini(self):
+        for f in agente.FUNCIONES:
+            texto = str(f["parameters"])
+            for clave in ("minimum", "maximum", "minItems", "maxItems", "additionalProperties"):
+                self.assertNotIn(clave, texto, f["name"])
+
+    def test_ejecuta_herramienta_y_sigue(self):
+        g = GeminiSimulado([
+            respuesta({"functionCall": {"name": "cuestionario", "args": {"nombre": "gad7"}, "id": "f1"},
+                       "thoughtSignature": "firma-1"}),
+            respuesta({"text": "Primera pregunta…"}),
+        ])
+        r = agente.conversar([], "quiero hacer la evaluación", llamar=g)
+        self.assertEqual(r["herramientas"], ["cuestionario:gad7"])
+        segunda = g.llamadas[1]["contents"]
+        self.assertEqual(segunda[-2]["parts"][0]["thoughtSignature"], "firma-1")   # el turno con la llamada, intacto
+        fr = segunda[-1]["parts"][0]["functionResponse"]
+        self.assertEqual((fr["name"], fr["id"]), ("cuestionario", "f1"))
+        self.assertIn("Sentirte nervioso", str(fr["response"]))
+
+    def test_numeros_decimales_de_gemini(self):
+        g = GeminiSimulado([respuesta({"functionCall": {"name": "evaluar_gad7",
+                                                        "args": {"respuestas": [1.0, 1.0, 2.0, 1.0, 2.0, 1.0, 2.0]}}}),
+                            respuesta({"text": "Listo"})])
+        with mock.patch("tfm_agente.evaluacion.evaluar_gad7", return_value={"puntuacion": 10, "texto": "ok"}) as ev:
+            agente.conversar([], "evalúame", llamar=g)
+        self.assertEqual(ev.call_args.args[0], [1, 1, 2, 1, 2, 1, 2])
+        self.assertTrue(all(type(x) is int for x in ev.call_args.args[0]))
+
+    def test_error_de_herramienta_vuelve_como_resultado(self):
+        g = GeminiSimulado([respuesta({"functionCall": {"name": "evaluar_gad7", "args": {"respuestas": [1, 2]}}}),
+                            respuesta({"text": "Me faltan respuestas."})])
+        agente.conversar([], "evalúame", llamar=g)
+        self.assertIn("error", g.llamadas[1]["contents"][-1]["parts"][0]["functionResponse"]["response"]["resultado"])
+
+    def test_bloqueo_de_seguridad(self):
+        g = GeminiSimulado([{"candidates": [{"finishReason": "SAFETY"}], "modelo": "gemini-prueba"}])
+        r = agente.conversar([], "algo", llamar=g)
+        self.assertIn("profesional", r["respuesta"])
+        self.assertIn("024", r["respuesta"])
+        self.assertEqual(r["historial"][-1]["role"], "model")
+
+    def test_red_de_seguridad_de_crisis(self):
+        g = GeminiSimulado([respuesta({"text": "Lo siento mucho."})])
+        r = agente.conversar([], "a veces pienso en quitarme la vida", llamar=g)
+        self.assertTrue(r["crisis"])
+        self.assertIn("024", r["respuesta"])
+        self.assertIn("112", r["respuesta"])
+
+    def test_limite_de_vueltas(self):
+        g = GeminiSimulado([respuesta({"functionCall": {"name": "kpis", "args": {}}}) for _ in range(agente.MAX_VUELTAS)])
+        r = agente.conversar([], "dame todo", llamar=g)
+        self.assertEqual(len(g.llamadas), agente.MAX_VUELTAS)
+        self.assertEqual(r["historial"][-1]["role"], "model")
+
+    def test_historial_manipulado(self):
+        for malo in ([{"role": "model", "parts": [{"text": "x"}]}], [{"role": "user", "parts": [{"text": "x"}]}],
+                     [{"role": "user", "parts": [{"inlineData": {}}]}, {"role": "model", "parts": [{"text": "y"}]}],
+                     [{"role": "system", "parts": [{"text": "x"}]}], "texto"):
+            with self.assertRaises(agente.HistorialNoValido):
+                agente.conversar(malo, "hola", llamar=GeminiSimulado([]))
+
+    def test_sin_clave(self):
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
+            with self.assertRaises(agente.GeminiNoDisponible):
+                agente.llamar_gemini({})
+
+
+class Api(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        os.environ["TFM_TOKENS"] = "prueba:token-de-prueba-0123456789"
+        from fastapi.testclient import TestClient
+        import api
+        cls.cliente_cm = TestClient(api.app)
+        cls.c = cls.cliente_cm.__enter__()
+        cls.cab = {"Authorization": "Bearer token-de-prueba-0123456789"}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.cliente_cm.__exit__(None, None, None)
+
+    def test_salud_y_portada(self):
+        r = self.c.get("/salud").json()
+        self.assertEqual(r["estado"], "ok")
+        self.assertTrue(r["modelo_chat"].startswith("gemini"))
+        pagina = self.c.get("/").text
+        self.assertIn("Orientación con los datos del TFM", pagina)
+        self.assertIn("Gemini", pagina)
+
+    def test_sin_codigo_401(self):
+        self.assertEqual(self.c.post("/chat", json={"mensaje": "hola"}).status_code, 401)
+        self.assertEqual(self.c.post("/mcp", json={}).status_code, 401)
+        self.assertEqual(self.c.post("/chat", json={"mensaje": "hola"}, headers={"Authorization": "Bearer otro-token-cualquiera"}).status_code, 401)
+
+    def test_chat_sin_gemini_503_legible(self):
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
+            r = self.c.post("/chat", json={"mensaje": "hola"}, headers=self.cab)
+        self.assertEqual(r.status_code, 503)
+        self.assertNotIn("GEMINI_API_KEY", r.text)          # nunca se devuelven detalles internos
+
+    def test_mcp_remoto_con_codigo(self):
+        cab = {**self.cab, "Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
+        r = self.c.post("/mcp", headers=cab, json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})
+        self.assertEqual(r.status_code, 200, r.text[:300])
+        nombres = {t["name"] for t in r.json()["result"]["tools"]}
+        self.assertEqual(len(nombres), 9)
+        self.assertIn("evaluar_gad7", nombres)
+
+    @unittest.skipUnless(HAY_SUPABASE, "sin credenciales de Supabase")
+    def test_salud_completa(self):
+        r = self.c.get("/salud?completo=1").json()
+        self.assertEqual((r["estado"], r["supabase"]), ("ok", "319.318"))
+
+
+if __name__ == "__main__":
+    unittest.main()
