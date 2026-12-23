@@ -1,11 +1,11 @@
 """Herramientas del agente del chat web (Gemini, function calling).
 
-Son las mismas funciones que expone el MCP, descritas aquí como esquemas JSON (agente.py las adapta al formato de Gemini).
+Son las funciones que expone el MCP (más guardar_resultado, que solo tiene el chat web), descritas aquí como esquemas JSON (agente.py las adapta al formato de Gemini).
 Ejecutar una herramienta nunca lanza excepciones hacia el agente: los errores vuelven como {"error": ...}.
 """
 import json
 
-from . import cifras, evaluacion
+from . import cifras, evaluacion, guardado
 from .cifras import FiltroNoValido
 from .db import SupabaseNoDisponible
 
@@ -62,6 +62,19 @@ ESQUEMAS = [
          "required": ["edad", "tiempo_diario", "uso_sin_proposito", "distraccion_redes", "inquietud_sin_redes",
                       "distraccion_facil", "preocupacion", "dificultad_concentracion", "comparacion_social",
                       "sentimiento_comparacion", "busqueda_validacion", "problemas_sueno"]}},
+    {"name": "guardar_resultado",
+     "description": "Guarda de forma anónima el resultado de la evaluación (puntuación GAD-7, probabilidad SMMH si la hay y "
+                    "bandas de perfil) para el estudio del TFM. Llámala SOLO si la persona ha dicho que sí de forma explícita "
+                    "cuando se lo has preguntado, y nunca más de una vez por conversación.",
+     "input_schema": {"type": "object", "properties": {
+         "consentimiento": {"type": "boolean", "description": "true solo si la persona ha aceptado de forma explícita"},
+         "respuestas": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 3}, "minItems": 7, "maxItems": 7,
+                        "description": "Las mismas 7 respuestas de la GAD-7 que se pasaron a evaluar_gad7"},
+         "smmh_probabilidad": {"type": "number", "description": "probabilidad_valor que devolvió predecir_smmh (0 a 1), si se hizo"},
+         "genero": _OPC("El mismo que en evaluar_gad7, si lo dijo"),
+         "rango_edad": _OPC("El mismo que en evaluar_gad7, si lo dijo"),
+         "nivel_educativo": _OPC("El mismo que en evaluar_gad7, si lo dijo")},
+         "required": ["consentimiento", "respuestas"]}},
 ]
 
 NOMBRES = {e["name"] for e in ESQUEMAS}
@@ -90,6 +103,10 @@ def _llamar(nombre: str, entrada: dict) -> dict:
     if nombre == "predecir_smmh":
         from . import smmh   # scikit-learn solo se carga si se usa
         return smmh.predecir_smmh(entrada)
+    if nombre == "guardar_resultado":
+        return guardado.guardar_resultado(entrada.get("respuestas"), entrada.get("consentimiento"),
+                                          entrada.get("smmh_probabilidad"), entrada.get("genero"),
+                                          entrada.get("rango_edad"), entrada.get("nivel_educativo"))
     raise FiltroNoValido(f"Herramienta desconocida: {nombre}")
 
 
