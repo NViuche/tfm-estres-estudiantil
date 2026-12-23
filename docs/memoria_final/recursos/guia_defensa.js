@@ -2,7 +2,9 @@
 // Versión 2 (22/12/2026): instrucciones de la tutora para la defensa presencial (sin presentaciones personales,
 // sin especialización: cualquiera responde cualquier pregunta), guion de storytelling de la presentación v2,
 // plan de ensayos y día de la defensa. La versión 1 está en ../Guia_Defensa_TFM.docx y en el historial del repositorio.
-// Uso: node guia_defensa.js <salida.docx>   (la versión 2 se escribe en ../Guia_Defensa_TFM_v2.docx)
+// Versión 3 (23/12/2026): presentación v3 con la demostración del agente interactivo (diapositiva 13), tiempos nuevos
+// (tramo 1 de 3 minutos y tramo 5 de 7), capítulo «La demostración del agente interactivo», chuleta y anexo C.
+// Uso: node guia_defensa.js <salida.docx>   (la versión 3 se escribe en ../Guia_Defensa_TFM_v3.docx; la v2 se conserva)
 // Las imágenes se leen de las carpetas de cada entrega (rutas relativas a este script).
 const fs = require("fs");
 const path = require("path");
@@ -174,14 +176,14 @@ const REPARTO = {
       "**GitHub Actions es un pipeline automatizado** y las validaciones entre bases son monitorización: así se garantiza que las cifras no cambian por el camino."] },
 };
 
-// En qué diapositivas de la presentación v2 aparece cada parte de estudio
-const EN_PRESENTACION = { 1: "Diapositivas 1-4", 2: "Diapositivas 5-6 · anexo", 3: "Diapositivas 4 y 11 · anexo", 4: "Diapositivas 5, 7 y 10 · anexo", 5: "Diapositivas 8, 9 y 11-13 · anexo" };
+// En qué diapositivas de la presentación v3 aparece cada parte de estudio
+const EN_PRESENTACION = { 1: "Diapositivas 1-4", 2: "Diapositivas 5-6 · anexo", 3: "Diapositivas 4 y 11 · anexo", 4: "Diapositivas 5, 7 y 10 · anexo", 5: "Diapositivas 8, 9 y 11-14 · anexo" };
 // Cabecera de cada parte: banda con número, título, entrega y dónde sale en la presentación
 const portadaParte = (n, titulo, entrega, minutos, objetivo) => [
   nuevaSeccion() || new Paragraph({ pageBreakBefore: true, heading: HeadingLevel.HEADING_1, spacing: { after: 60 },
     children: [new TextRun(`Parte ${n}. ${titulo}`)] }),
   new Table({ width: { size: ANCHO, type: WidthType.DXA }, columnWidths: [2900, 2290, 1830, 2050], rows: [new TableRow({ children:
-    [["Quién la domina", "Todo el grupo", 2900], ["Corresponde a", entrega, 2290], ["En la presentación v2", EN_PRESENTACION[n], 1830], ["Quién responde", "A quien pregunten", 2050]].map(([k, v, ancho]) =>
+    [["Quién la domina", "Todo el grupo", 2900], ["Corresponde a", entrega, 2290], ["En la presentación v3", EN_PRESENTACION[n], 1830], ["Quién responde", "A quien pregunten", 2050]].map(([k, v, ancho]) =>
       new TableCell({ width: { size: ancho, type: WidthType.DXA }, borders: bordes, shading: { type: ShadingType.CLEAR, color: "auto", fill: "F5F7FA" },
         margins: { top: 60, bottom: 60, left: 100, right: 100 },
         children: [new Paragraph({ spacing: { after: 0 }, children: [t(k, { size: 16, color: GRIS })] }),
@@ -209,7 +211,7 @@ const portada = [
   ...INTEGRANTES.map((n) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [t(n, { size: 23 })] })),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600, after: 40 }, children: [t("Máster en Business Analytics e Inteligencia Artificial", { size: 22 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [t("INESDI Business Techschool · UNIE", { size: 22 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t("Versión 2 · " + hoy, { size: 22, color: GRIS })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [t("Versión 3 · " + hoy, { size: 22, color: GRIS })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 900 }, children: [i("Documento interno de estudio del grupo. No forma parte de la memoria entregable.", { size: 18, color: GRIS })] }),
 ];
 
@@ -245,24 +247,24 @@ const comoUsar = [
   vi("**Las diapositivas no se generan metiendo el resumen del TFM en una IA.** Se evalúa sobre todo el **storytelling**, con lo que enseñaron la tutora (data storytelling) y el profesor de visualización: un mensaje por diapositiva, la decisión que permite cada gráfico, un color de acento, ética en los ejes."),
   vi("**Estudiar a fondo todo el proyecto** y reunirse al menos **una semana antes** para ensayar y coreografiar."),
   vi("**La presentación se sube el 14/01/2027 con la memoria** y después no hay más entregas: el canvas y las diapositivas se cierran **antes** de esa fecha. Los ensayos posteriores ajustan cómo se cuenta, no las diapositivas."),
-  h2("Guion de tiempos (presentación v2)"),
-  p("La exposición sigue la historia de la presentación v2 (Diapositivas\\Presentacion_Defensa_TFM_v2.pptx), en cinco tramos. **Los tramos no tienen dueño:** se asignan en el ensayo y conviene rotarlos para que cualquiera pueda llevar cualquiera."),
+  h2("Guion de tiempos (presentación v3)"),
+  p("La exposición sigue la historia de la presentación v3 (Diapositivas\\Presentacion_Defensa_TFM_v3.pptx), en cinco tramos. **Los tramos no tienen dueño:** se asignan en el ensayo y conviene rotarlos para que cualquiera pueda llevar cualquiera."),
   tabla(["Tramo", "Diapositivas", "Qué cuenta", "Minutos"], [
-    ["1", "1-3", "La pregunta, las cuatro capas del estrés y once fuentes que no se entienden", "4"],
+    ["1", "1-3", "La pregunta, las cuatro capas del estrés y once fuentes que no se entienden", "3"],
     ["2", "4-5", "El idioma común (constructo y dimensiones) y el primer giro: datos sintéticos y un resultado demasiado perfecto", "4"],
     ["3", "6-8", "Lo que descubrimos: presión y aislamiento, el lenguaje y quién lo sufre más", "5"],
     ["4", "9-10", "El hallazgo (la ayuda no sigue al estrés) y lo que podemos afirmar y lo que no", "4"],
-    ["5", "11-13", "Cómo lo hicimos, la demostración del Power BI (máximo 3 minutos) y tres acciones", "6"],
-    ["Cierre", "14", "Volver a la pregunta del principio, con su respuesta. Lo hace quien abrió", "1"],
+    ["5", "11-14", "Cómo lo hicimos, las demostraciones del Power BI (máximo 2 minutos) y del agente interactivo (máximo 1,5 minutos) y tres acciones", "7"],
+    ["Cierre", "15", "Volver a la pregunta del principio, con su respuesta. Lo hace quien abrió", "1"],
     ["**Total**", "", "", "**24**"],
   ], [1100, 1400, 5470, 1100], { centrar: [0, 1, 3] }),
-  nota("Un minuto de margen para los cambios de turno y cualquier imprevisto. Las diapositivas del anexo (15-26) no se presentan: se abren solo si el tribunal pregunta por un detalle técnico."),
+  nota("Un minuto de margen para los cambios de turno y cualquier imprevisto. Las diapositivas del anexo (16-28) no se presentan: se abren solo si el tribunal pregunta por un detalle técnico."),
   h2("Consejos para la exposición"),
   vi("**Ensayad con cronómetro:** mejor terminar en 23-24 minutos que pasarse."),
   vi("**Contad, no leáis:** las notas del orador son viñetas con el mensaje y la frase puente, no un texto para leer. Cada uno lo dice con sus palabras."),
   vi("Hablad de **decisiones**, no solo de tareas: «elegimos X porque Y» demuestra dominio; «hicimos X» no."),
   vi("Reconoced las limitaciones antes de que las señale el tribunal: el proyecto las tiene documentadas, y eso es una fortaleza."),
-  vi("Para la demostración del Power BI tened **plan B**: el servicio web y el PDF del informe abiertos en otra pestaña."),
+  vi("Para la demostración del Power BI tened **plan B**: el servicio web y el PDF del informe abiertos en otra pestaña. Para la del agente, el **vídeo de respaldo** (capítulo «La demostración del agente interactivo»)."),
   vi("Usad siempre las mismas cifras (anexo «Chuleta de cifras»). Un número distinto entre dos personas resta credibilidad."),
 ];
 
@@ -285,7 +287,7 @@ const resumen = [
 // ---------------- La historia de la defensa (presentación v2)
 const historia = [
   h1("La historia de la defensa"),
-  p("La presentación v2 (22/12/2026) cuenta el proyecto como una historia, no como una lista de entregas. Se construyó con el **canvas de data storytelling** de la tutora y las reglas de visualización de la asignatura. Esta es la historia que tiene que contar el grupo, y hay que repasar el canvas juntos y ajustarlo con vuestras palabras antes del 14/01/2027, porque la presentación se sube ese día con la memoria."),
+  p("La presentación v3 (23/12/2026; la historia de la v2 más la demostración del agente interactivo) cuenta el proyecto como una historia, no como una lista de entregas. Se construyó con el **canvas de data storytelling** de la tutora y las reglas de visualización de la asignatura. Esta es la historia que tiene que contar el grupo, y hay que repasar el canvas juntos y ajustarlo con vuestras palabras antes del 14/01/2027, porque la presentación se sube ese día con la memoria."),
   h2("El canvas, aplicado al TFM"),
   tabla(["Casilla", "En nuestro TFM"], [
     ["Propósito", "Mostrar que con datos públicos dispersos se puede saber dónde actuar contra el estrés estudiantil."],
@@ -295,8 +297,8 @@ const historia = [
     ["Descubre", "Primer giro: no todos los datos dicen la verdad. Después, presión y aislamiento, el lenguaje y los colectivos con más estrés (5-8)."],
     ["Destaca (clímax)", "La ayuda no sigue al estrés: sigue a la familia. ≈ 72 % frente a ≈ 35 %, igual en los tres niveles de estrés (9)."],
     ["Resuelve", "Lo que podemos afirmar y lo que no: asociaciones, no causas; señal real pero moderada (10)."],
-    ["Propón", "Tres acciones: priorizar colectivos, escuchar el lenguaje y acercar la ayuda a quien no tiene antecedentes (13)."],
-    ["Historia", "Arco clásico que empieza por la pregunta (in media res) y vuelve a ella al final para responderla (1 y 14)."],
+    ["Propón", "Los datos se pueden usar: el agente interactivo los acerca a un estudiante (13). Y tres acciones: priorizar colectivos, escuchar el lenguaje y acercar la ayuda a quien no tiene antecedentes (14)."],
+    ["Historia", "Arco clásico que empieza por la pregunta (in media res) y vuelve a ella al final para responderla (1 y 15)."],
     ["Visuales", "Un mensaje por diapositiva, como mucho una cifra destacada, un solo color de acento (coral = el grupo al que mirar), barras con el eje desde cero y pictogramas de personas."],
   ], [1900, 7170], { primeraNegrita: true }),
   h2("Las frases puente"),
@@ -306,14 +308,15 @@ const historia = [
     ["Tramo 2 (diapositiva 5)", "«Con los datos en los que sí podemos confiar, ¿qué nos dicen sobre el estrés?»"],
     ["Tramo 3 (diapositiva 8)", "«Ya sabemos quién lo sufre y cómo se nota. La pregunta clave es: ¿esas personas piden ayuda?»"],
     ["Tramo 4 (diapositiva 10)", "«¿Cómo convertimos todo esto en algo que se pueda consultar cada día?»"],
-    ["Tramo 5 (diapositiva 13)", "«Y con esto volvemos a la pregunta del principio.»"],
+    ["Dentro del tramo 5 (diapositiva 13)", "Tras la demostración del agente: «Y con lo que sabemos, ¿qué haría una universidad?»"],
+    ["Tramo 5 (diapositiva 14)", "«Y con esto volvemos a la pregunta del principio.»"],
   ], [2400, 6670], { primeraNegrita: true }),
   h2("Cómo abrir y cómo cerrar"),
   vi("**Apertura:** un saludo breve al tribunal y directamente la pregunta de la portada, «¿Por qué quien más estrés tiene no pide más ayuda?», con un segundo de silencio. Nada de presentar al grupo ni el índice."),
   vi("**Cierre:** quien abrió vuelve a la pregunta y da la respuesta: «Porque la ayuda llega por la familia, no por el malestar. Ahí es donde un servicio de bienestar puede marcar la diferencia». Una frase de trabajo futuro y «Gracias»."),
   h2("Preguntas del tribunal"),
   vi("**Responde la persona a la que se pregunta.** Los demás solo complementan si aportan algo nuevo, en una frase, sin corregir en público."),
-  vi("Si una pregunta pide un detalle técnico, se abre la diapositiva del anexo que corresponda (calidad, modelo v2, estrella, KPIs, modelado, AUC, arquitectura, informe, factores, insights o limitaciones)."),
+  vi("Si una pregunta pide un detalle técnico, se abre la diapositiva del anexo que corresponda (calidad, modelo v2, estrella, KPIs, modelado, AUC, arquitectura, informe, factores, insights, agente o limitaciones)."),
   vi("Si no se sabe algo, se dice con honestidad y se explica dónde está documentado en la memoria."),
   h1("Plan de ensayos y día de la defensa"),
   h2("Antes de la defensa"),
@@ -322,13 +325,39 @@ const historia = [
     ["Hasta la defensa", "Cada persona estudia las cinco partes de esta guía y la memoria final, no solo un tramo. Repasar la chuleta de cifras hasta decirlas sin dudar."],
     ["Una semana antes (hacia el 19-20/01/2027)", "Primer ensayo juntos: asignar los tramos, decir las frases con vuestras palabras (sin cambiar las diapositivas entregadas) y ensayo completo con cronómetro."],
     ["Durante esa semana", "Al menos dos ensayos más, rotando los tramos para que cualquiera pueda llevar cualquiera. Simulacro de preguntas cruzadas: se pregunta sobre cada parte a quien menos la trabajó."],
-    ["Dos días antes", "Ensayo técnico de la demostración del Power BI y del plan B (servicio web y PDF). Último ensayo completo, con los tiempos definitivos."],
+    ["Dos días antes", "Ensayo técnico de las dos demostraciones (Power BI y agente) y de sus planes B (servicio web, PDF y vídeo de respaldo). Último ensayo completo, con los tiempos definitivos."],
   ], [2700, 6370], { primeraNegrita: true }),
   h2("El día de la defensa"),
   vi("**Llegar temprano**, con margen para preparar el equipo y probar el proyector."),
   vi("**Vestir formal** (traje)."),
-  vi("Llevar el .pbix de Supabase abierto desde antes de empezar, el servicio web en otra pestaña y la presentación v2 en el equipo y en una memoria USB."),
+  vi("Llevar el .pbix de Supabase abierto desde antes de empezar, el servicio web y el chat del agente (ya despierto) en otras pestañas, y la presentación v3 y el vídeo de respaldo en el equipo y en una memoria USB."),
   vi("Durante la exposición, quien no habla mira al tribunal y a la pantalla, no el móvil ni sus notas: también se evalúa."),
+  h1("La demostración del agente interactivo"),
+  p("La diapositiva 13, dentro del tramo 5, enseña que los datos y los modelos del TFM se pueden **usar**, no solo ver: un agente interactivo hace a un estudiante la escala GAD-7, compara su resultado con el TFM y, si quiere, calcula un segundo indicador con el modelo de redes sociales del Objetivo 2. Está explicado en la memoria final v5 (apartado 4.4.7) y en Entrega\\MCP (especificación y enlaces). La demostración dura **como mucho 1,5 minutos**."),
+  h2("Antes de la demostración"),
+  vi("**Despertarlo 10-15 minutos antes:** abrir https://tfm-agente.onrender.com/salud y esperar a que salga «estado: ok» (la primera vez tarda unos 50 segundos, porque el plan gratuito de Render lo apaga tras 15 minutos sin uso). Después, /salud?completo=1, que debe dar 319.318 registros y el modelo SMMH cargado, y dejar abierto el chat. El 26 y el 27/01/2027 una tarea de GitHub lo mantiene despierto de 7:00 a 21:00."),
+  vi("**Código de acceso:** se usa el de un integrante. El tribunal tiene el suyo, que Nicolas le da por un canal privado y se revoca el 28/01/2027. Los códigos no se enseñan ni se escriben en ningún documento."),
+  vi("**No gastar la cuota gratuita de Gemini** con pruebas el mismo día: basta con una evaluación completa de ensayo."),
+  vi("**Plan B:** el vídeo de respaldo, en el equipo y en la memoria USB, o la captura de la propia diapositiva 13."),
+  h2("Guion de la demostración (1,5 minutos)"),
+  tabla(["Paso", "Qué hacer", "Qué decir"], [
+    ["1", "Pulsar «Empezar la evaluación»", "«Es una orientación con los datos del TFM, no un diagnóstico.»"],
+    ["2", "Responder las 7 preguntas con los botones: 1, 2, 1, 2, 1, 1, 2", "«Son las preguntas literales de la GAD-7, la escala del dataset Student Anxiety.»"],
+    ["3", "Dar el perfil: «Mujer, 22 años, grado»", "«Con el perfil se compara con personas parecidas, gracias a las dimensiones conformes.»"],
+    ["4", "Señalar la tarjeta: 10 de 21, nivel Alto; el 64,8 % de su perfil puntúa menos; el 35,70 % de nivel Alto en las 9 fuentes", "«No contesta de memoria: llama a herramientas que leen las mismas cifras que el Power BI.»"],
+    ["5", "Si pregunta si se quiere guardar el resultado, responder «No, gracias»", "«Hay un segundo indicador con nuestro modelo de redes y un MCP para asistentes como Claude. Ante cualquier señal de riesgo, da el 024 y el 112.»"],
+  ], [700, 3900, 4470], { primeraNegrita: true, centrar: [0] }),
+  nota("Las cifras del paso 4 son las que devuelven las herramientas con esas respuestas y ese perfil; salen de Supabase, igual que las del informe. En la demostración no se hace el segundo indicador por tiempo: se menciona."),
+  h2("Preguntas probables del tribunal sobre el agente"),
+  ...preguntas([
+    ["¿Es un diagnóstico?", "No. Es una orientación basada en los datos del TFM, que mide estrés en tres niveles, no trastornos clínicos. El agente lo dice antes de empezar y junto a cada resultado, no da consejos médicos y remite a un profesional o al servicio de atención psicológica de la universidad."],
+    ["¿Cómo evitáis que el modelo invente cifras?", "No responde de memoria: para cualquier cifra llama a herramientas que leen Supabase con el usuario de solo lectura, y las preguntas de los cuestionarios salen también de una herramienta. 43 pruebas automáticas comprueban que las herramientas devuelven las cifras oficiales (319.318 registros, 33,68 %, 7.446, los KPIs y los AUC)."],
+    ["¿Por qué Gemini y en su versión gratuita?", "Porque tiene un nivel gratuito y el proyecto se ha hecho con coste 0 €. Tiene modelos de reserva si uno falla o llega al límite, y el modelo se cambia con una variable sin tocar el código. La contrapartida es la privacidad: en el nivel gratuito Google puede usar las conversaciones, así que la web lo avisa y pide aceptarlo antes de empezar, y nunca se piden datos identificativos."],
+    ["¿Qué datos guardáis?", "La conversación, ninguno: vive en el navegador y se borra al cerrar la pestaña. Solo si la persona lo acepta al final se guarda su resultado de forma anónima (puntuación, nivel, probabilidad y bandas de perfil, sin texto, IP ni hora) en una tabla aparte de Supabase en la que solo se puede insertar mediante una función. Se borra sola el 28/02/2027."],
+    ["¿Qué es un MCP y para qué lo queréis?", "Model Context Protocol: un estándar abierto para conectar asistentes de IA con herramientas y datos. Publicamos las mismas herramientas (9, todas de solo lectura) para que un asistente como Claude responda sobre el TFM con las cifras oficiales o haga la evaluación sin depender de nuestra web."],
+    ["¿Por qué usáis el modelo SMMH si solo tiene 481 personas?", "Por eso es un segundo indicador y no el principal: se presenta con su AUC (0,797) y su n, y el agente avisa de que es una encuesta pequeña sobre redes sociales que mide algo distinto de la GAD-7. Su valor está en mostrar que un modelo del Objetivo 2 se puede usar de verdad."],
+    ["¿Y si alguien escribe que está en crisis?", "El agente detiene la evaluación y da el 024 (atención a la conducta suicida) y el 112. Además, el servidor añade esos teléfonos a la respuesta siempre que el mensaje tenga señales de riesgo, haga lo que haga el modelo."],
+  ]),
 ];
 
 // ---------------- Línea de tiempo
@@ -841,6 +870,9 @@ const chuleta = [
     ["Modelos", "0,838 · 0,82 · 0,998", "NLP híbrido · NLP solo texto · Depression Student"],
     ["Power BI", "5 + 3 páginas · 20 tablas · 56 medidas", "Informe (versión 2) y modelo semántico"],
     ["Insights", "9 · 81,8 %", "Insights · peso de la mayor fuente"],
+    ["Agente", "0-4 Bajo · 5-9 Moderado · 10-21 Alto", "Cortes de la GAD-7 en el constructo común (máximo 21 puntos)"],
+    ["Agente", "13.464 · AUC 0,797 · n = 481", "Respuestas de la fuente GAD-7 · modelo SMMH (Random Forest) del segundo indicador"],
+    ["Agente", "9 herramientas · 43 pruebas · 0 €", "Herramientas de solo lectura del MCP (el chat añade guardar_resultado) · pruebas automáticas · coste"],
   ], [1400, 3800, 3870], { primeraNegrita: true }),
 ];
 
@@ -862,9 +894,10 @@ const fuentes = [
     ["3", "Objetivo1\\Respuesta_Retroalimentacion_EntregaI_v3.pdf · Objetivo1\\Modelo MySQL · Objetivo2\\Sintesis_Entrega2_ETL_KPIs.pdf · Objetivo2\\KPIs_TFM.docx"],
     ["4", "Objetivo2\\Sintesis_Objetivo2_Modelado.pdf · Objetivo2\\Notebooks\\09_modelado_objetivo2.ipynb · Objetivo2\\figuras_modelado"],
     ["5", "Objetivo3\\Sintesis_Entrega3_PowerBI.pdf · Objetivo3\\insights\\v4\\Insights_PowerBI_TFM_Estres_v4.docx (vigente; el entregado es Objetivo3\\insights\\Insights_PowerBI_TFM_Estres.docx) · Objetivo3\\supabase\\powerbi\\Entrega\\TFM_Estres_supabase.pbix"],
-    ["Todas", "Memoria\\Finales\\Memoria_TFM_final_v4.pdf (memoria final, la que se entrega) · Memoria\\Diapositivas\\Presentacion_Defensa_TFM_v2.pptx (presentación de la defensa, versión 2; la versión 1 se conserva) · Memoria\\Guia\\Guia_Defensa_TFM_v2.pdf (esta guía) · Memoria\\Guia\\Indice_Memoria_TFM.docx (índice de trabajo de la memoria)"],
+    ["Todas", "Memoria\\Finales\\Memoria_TFM_final_v5.pdf (memoria final, la que se entrega) · Memoria\\Diapositivas\\Presentacion_Defensa_TFM_v3.pptx (presentación de la defensa, versión 3; las anteriores se conservan) · Memoria\\Guia\\Guia_Defensa_TFM_v3.pdf (esta guía) · Memoria\\Guia\\Indice_Memoria_TFM.docx (índice de trabajo de la memoria)"],
+    ["Agente", "MCP\\especificacion_agente_mcp_v4.md (especificación vigente) · MCP\\enlaces_agente_mcp.md (direcciones y cómo comprobarlo; los códigos de acceso no se escriben) · repositorio, carpeta mcp"],
   ], [900, 8170], { primeraNegrita: true, centrar: [0] }),
-  p([t("Repositorio: "), enlace(URL_REPO, URL_REPO), t(" · Servicio web: "), enlace(URL_WEB, URL_WEB)], { alignment: AlignmentType.LEFT, spacing: { before: 160 } }),
+  p([t("Repositorio: "), enlace(URL_REPO, URL_REPO), t(" · Servicio web: "), enlace(URL_WEB, URL_WEB), t(" · Agente: "), enlace("https://tfm-agente.onrender.com", "https://tfm-agente.onrender.com")], { alignment: AlignmentType.LEFT, spacing: { before: 160 } }),
 ];
 
 // ------------------------------------------------------------------ documento
@@ -892,7 +925,7 @@ const doc = new Document({
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1300, bottom: 1300, left: 1418, right: 1418 } } },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [
-      t("Grupo LUHN · Guía del proyecto para la defensa (versión 2) · ", { size: 16, color: GRIS }), new TextRun({ children: [PageNumber.CURRENT], font: SERIF, size: 16, color: GRIS })] })] }) },
+      t("Grupo LUHN · Guía del proyecto para la defensa (versión 3) · ", { size: 16, color: GRIS }), new TextRun({ children: [PageNumber.CURRENT], font: SERIF, size: 16, color: GRIS })] })] }) },
     children: [...portada, ...indice, ...comoUsar, ...resumen, ...historia, ...lineaTiempo, ...parte1, ...parte2, ...parte3, ...parte4, ...parte5,
       ...transversales, ...chuleta, ...glosario, ...fuentes],
   }],

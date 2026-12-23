@@ -141,6 +141,10 @@ module.exports = [
   ["GitHub Actions", "GitHub Actions", "Servicio de GitHub que ejecuta tareas automáticas programadas. Aquí consulta la base cada día para que Supabase no la pause."],
   ["Ramas", "ramas", "Líneas de trabajo paralelas en git que, al terminar, se fusionan con la versión principal."],
   ["Versionar", "versiona\\w*", "Guardar cada cambio con su fecha y autor para poder ver el historial y volver atrás."],
+  ["Agente de IA", "agentes? (?:de IA|interactivos?|conversacional(?:es)?)", "Asistente basado en un modelo de lenguaje que conversa con la persona y, para responder, llama a herramientas (funciones del proyecto) en lugar de contestar de memoria."],
+  ["MCP (Model Context Protocol)", "MCP", "Estándar abierto para conectar asistentes de IA (como Claude) con herramientas y datos externos. El del proyecto da acceso de solo lectura a las cifras y a la evaluación orientativa."],
+  ["Gemini", "Gemini", "Familia de modelos de lenguaje de Google. El agente usa su nivel gratuito a través de su API."],
+  ["Render", "Render\\b", "Servicio en la nube que aloja aplicaciones web. El agente está en su plan gratuito, que apaga el servicio tras 15 minutos sin uso."],
 
   // ---- Gobierno del dato
   ["Gobierno del dato", "gobierno del dato", "Reglas, responsables y controles para que los datos sean fiables, seguros y se usen bien."],
