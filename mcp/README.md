@@ -20,6 +20,20 @@ Especificación completa: `Entrega/MCP/especificacion_agente_mcp_v1.md`, en la c
 
 Todas son de solo lectura: cada consulta usa una transacción `READ ONLY`, con parámetros y filtros de lista cerrada (no hay SQL libre). Las cifras salen ya redondeadas como en `cifras.md` (coma decimal, redondeo medio hacia arriba).
 
+## Evaluación orientativa del estudiante (fase 2)
+
+Dos funciones que usará el chat web (no se exponen en el MCP). **Orientación, no diagnóstico**: el resultado siempre incluye el aviso y los recursos de ayuda (024 y 112).
+
+| Función | Entrada | Qué devuelve |
+|---|---|---|
+| `evaluacion.evaluar_gad7` | Las 7 respuestas de la GAD-7 (0-3) y, opcionales, género, rango de edad y estudios | Puntuación (0-21), gravedad de la escala, nivel del TFM (0-4 Bajo, 5-9 Moderado, 10-21 Alto), percentil en la fuente GAD-7 del TFM (13.464 respuestas, por su puntuación original) y % de nivel Alto en esa fuente y en las 9 fuentes reales con el mismo perfil |
+| `smmh.predecir_smmh` | Cuestionario de redes sociales: edad, tiempo diario, 10 preguntas de 1 a 5, plataformas, género, relación y ocupación | Probabilidad de sentirse deprimido/a o decaído/a con frecuencia (4-5 sobre 5) según el Random Forest del Objetivo 2 (`modelos/modelo_B2_SMMH.pkl`, AUC 0,797, n = 481), sus variables más influyentes y la comparación con la encuesta |
+
+- Las preguntas de la GAD-7 están en `evaluacion.py` y las del cuestionario SMMH, traducidas del original, en `smmh.py`.
+- El `.pkl` necesita **scikit-learn 1.9.1**, la versión con que se entrenó.
+- `tests/test_evaluacion.py` comprueba con las 470 respuestas válidas del CSV original que el cuestionario produce **las mismas variables y la misma probabilidad** que el notebook 09. Ese test necesita el CSV, que no se versiona: `set TFM_SMMH_CSV=<ruta a smmh.csv>`.
+- Limitación: la fuente GAD-7 del TFM es sobre todo masculina (encuesta a jugadores) y el aviso lo indica; la pregunta 16 del cuestionario original («¿cómo te sientes con esas comparaciones?») no documenta qué significan el 1 y el 5.
+
 ## Uso en local
 
 ```

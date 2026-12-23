@@ -38,7 +38,8 @@ NOTA_12_DATASETS = ("El TFM integra 11 datasets en 12 ficheros: Dreaddit tiene u
                     "de prueba, por eso el catálogo muestra 12 entradas.")
 
 
-ETIQUETAS = {"bloque": "bloque", "genero": "género", "rango_edad": "rango de edad", "nivel_educativo": "nivel de estudios"}
+ETIQUETAS = {"bloque": "bloque", "genero": "género", "rango_edad": "rango de edad", "nivel_educativo": "nivel de estudios",
+             "dataset": "dataset"}
 
 
 class FiltroNoValido(ValueError):
@@ -162,8 +163,15 @@ def cifra_oficial(tema: str | None = None) -> dict:
 # ---------------------------------------------------------------- 3. Prevalencia
 
 def prevalencia_estres(bloque: str | None = None, genero: str | None = None, rango_edad: str | None = None,
-                       nivel_educativo: str | None = None, incluir_sinteticos: bool = False) -> dict:
+                       nivel_educativo: str | None = None, incluir_sinteticos: bool = False,
+                       dataset: str | None = None) -> dict:
     filtros, condiciones, params = {}, [], []
+    if dataset:
+        d = _buscar_dataset(dataset)
+        condiciones.append("h.id_dataset = %s")
+        params.append(d["id_dataset"])
+        filtros["dataset"] = d["dataset"]
+        incluir_sinteticos = incluir_sinteticos or d["uso_modelado"] != "incluido"
     for nombre, columna, valor in (("bloque", "d.id_bloque", bloque), ("genero", "h.id_genero", genero),
                                    ("rango_edad", "h.id_rango_edad", rango_edad),
                                    ("nivel_educativo", "h.id_nivel_educativo", nivel_educativo)):
@@ -196,10 +204,11 @@ def prevalencia_estres(bloque: str | None = None, genero: str | None = None, ran
         avisos.append("No hay registros con esos filtros: esa combinación no aparece en ninguna fuente.")
     elif total < MUESTRA_PEQUENA:
         avisos.append(f"Muestra pequeña (n = {total}): el porcentaje es poco estable.")
-    if total and 100 * por_fuente.most_common(1)[0][1] / total >= FUENTE_DOMINANTE:
+    if total and not dataset and 100 * por_fuente.most_common(1)[0][1] / total >= FUENTE_DOMINANTE:
         d, n = por_fuente.most_common(1)[0]
         avisos.append(f"El {num(100 * n / total, 1)} % de los registros sale de {d}: el resultado refleja sobre todo esa fuente.")
-    alcance = "todas las fuentes, sintéticas incluidas" if incluir_sinteticos else "las 9 fuentes reales (incluidas en el modelado)"
+    alcance = ("una sola fuente" if dataset else
+               "todas las fuentes, sintéticas incluidas" if incluir_sinteticos else "las 9 fuentes reales (incluidas en el modelado)")
     desc = ", ".join(f"{ETIQUETAS[k]} = {v}" for k, v in filtros.items()) or "sin filtros"
     texto = (f"Prevalencia de estrés ({desc}; {alcance}): {num(total)} registros. "
              + ", ".join(f"{nv} {niveles[nv]['pct']} ({niveles[nv]['n']})" for nv in NIVELES if total)
