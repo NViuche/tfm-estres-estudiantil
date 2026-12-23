@@ -1,6 +1,6 @@
-"""Prueba REAL del agente con Claude Haiku 5.5 (gasta unos céntimos de crédito). No es un test automático.
+"""Prueba REAL del agente con Gemini (nivel gratuito: consume cuota, no dinero). No es un test automático.
 
-    python tests/probar_chat_real.py            (desde mcp, con TFM_DOTENV apuntando al .env con ANTHROPIC_API_KEY)
+    python tests/probar_chat_real.py            (desde mcp, con TFM_DOTENV apuntando al .env con GEMINI_API_KEY)
 
 Simula a un estudiante: pide la evaluación, responde las 7 preguntas de la GAD-7 (1+1+2+1+2+1+2 = 10, nivel Alto)
 y comprueba que el agente llama a evaluar_gad7 con esas respuestas. Después prueba el protocolo de crisis.

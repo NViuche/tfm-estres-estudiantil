@@ -1,6 +1,6 @@
-"""Herramientas del agente del chat web (API de Mensajes de Anthropic).
+"""Herramientas del agente del chat web (Gemini, function calling).
 
-Son las mismas funciones que expone el MCP, descritas aquí como esquemas JSON para la API.
+Son las mismas funciones que expone el MCP, descritas aquí como esquemas JSON (agente.py las adapta al formato de Gemini).
 Ejecutar una herramienta nunca lanza excepciones hacia el agente: los errores vuelven como {"error": ...}.
 """
 import json
@@ -93,12 +93,23 @@ def _llamar(nombre: str, entrada: dict) -> dict:
     raise FiltroNoValido(f"Herramienta desconocida: {nombre}")
 
 
+def _enteros(v):
+    """Gemini puede mandar los números como decimales (1.0): los enteros vuelven a ser int."""
+    if isinstance(v, float) and v.is_integer():
+        return int(v)
+    if isinstance(v, list):
+        return [_enteros(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _enteros(x) for k, x in v.items()}
+    return v
+
+
 def ejecutar(nombre: str, entrada: dict) -> dict:
     """Ejecuta una herramienta. Devuelve siempre un dict; los errores esperables, como {"error": ...}."""
     if not isinstance(entrada, dict):
         return {"error": "La entrada de la herramienta debe ser un objeto JSON."}
     try:
-        return _llamar(nombre, entrada)
+        return _llamar(nombre, _enteros(entrada))
     except (FiltroNoValido, SupabaseNoDisponible) as x:
         return {"error": str(x)}
     except (TypeError, ValueError) as x:

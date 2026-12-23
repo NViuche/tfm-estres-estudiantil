@@ -29,6 +29,8 @@ main { padding: 16px; display: grid; gap: 12px }
   padding: 10px 14px; font-size: 13.5px; color: var(--ink-2) }
 .crisis { background: var(--alerta-bg); color: var(--alerta-ink); border-radius: 8px; padding: 10px 14px; font-weight: 600 }
 .crisis a { color: inherit }
+#privacidad { display: block; cursor: pointer; border-left-color: var(--mod) }
+#privacidad input { margin-right: 6px; vertical-align: -2px }
 #acceso { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 8px }
 #chat { display: grid; gap: 10px; min-height: 120px }
 .msg { max-width: 88%; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
@@ -64,8 +66,11 @@ footer { padding: 8px 16px 24px; font-size: 12px; color: var(--muted) }
 </div></header>
 <main>
   <div class="aviso"><strong>Es una orientación, no un diagnóstico.</strong> El asistente te hace la escala GAD-7 (7 preguntas, unos 2 minutos)
-    y compara tu resultado con más de 300.000 registros del TFM. No guarda tus respuestas. Si estás en crisis o piensas en hacerte daño,
+    y compara tu resultado con más de 300.000 registros del TFM. Esta página no guarda tus respuestas. Si estás en crisis o piensas en hacerte daño,
     llama al <strong>024</strong> o al <strong>112</strong>.</div>
+  <label class="aviso" id="privacidad"><input type="checkbox" id="acepto"> <strong>Privacidad:</strong> el asistente funciona con Gemini (Google)
+    en su nivel gratuito. Según sus condiciones, Google puede usar las conversaciones para mejorar sus productos.
+    No escribas tu nombre ni datos que te identifiquen. Marca la casilla para aceptarlo y empezar.</label>
   <div id="crisis" class="crisis" hidden>Si estás pasando por un momento muy difícil, no estás solo/a: llama ahora al
     <a href="tel:024">024</a> (atención a la conducta suicida, gratuito, 24 horas) o al <a href="tel:112">112</a>.</div>
 
@@ -86,7 +91,7 @@ footer { padding: 8px 16px 24px; font-size: 12px; color: var(--muted) }
   </div>
 </main>
 <footer><div>Prototipo académico. Las cifras salen de la base de datos del TFM en Supabase (solo lectura).
-  Modelo de lenguaje: Claude Haiku 5.5. Orientación, no diagnóstico.</div></footer>
+  Modelo de lenguaje: Gemini (Google), nivel gratuito. Orientación, no diagnóstico.</div></footer>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -148,6 +153,7 @@ async function enviar(texto) {
   texto = (texto || "").trim();
   if (!texto) return;
   if (!codigo) { pedirCodigo("Primero escribe tu código de acceso."); return; }
+  if (!$("#acepto").checked) { burbuja("Antes de empezar, lee el aviso de privacidad y marca la casilla.", "sistema"); $("#acepto").focus(); return; }
   burbuja(texto, "yo");
   $("#mensaje").value = "";
   $("#enviar").disabled = true;

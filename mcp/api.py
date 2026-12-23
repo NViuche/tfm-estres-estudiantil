@@ -2,7 +2,7 @@
 
     /         página del chat (web/index.html)
     /salud    comprobación para Render y para la tarea que lo mantiene despierto (?completo=1 consulta Supabase)
-    /chat     agente con Claude Haiku 5.5 (POST, con código de acceso)
+    /chat     agente con Gemini, nivel gratuito (POST, con código de acceso)
     /mcp      servidor MCP remoto (con código de acceso)
 
 En local:  uvicorn api:app --port 8011     (desde la carpeta mcp, con TFM_DOTENV apuntando al .env privado)
@@ -62,8 +62,10 @@ app = FastAPI(title="TFM · estrés estudiantil: agente y MCP", version=VERSION,
 
 @app.get("/salud")
 def salud(completo: bool = False):
-    estado = {"estado": "ok", "version": VERSION, "modelo_chat": "claude-haiku-5-5",
-              "chat_configurado": bool(os.environ.get("ANTHROPIC_API_KEY")), "tokens_configurados": len(acceso._tokens())}
+    from tfm_agente import agente
+    estado = {"estado": "ok", "version": VERSION,
+              "modelo_chat": os.environ.get("GEMINI_MODEL") or agente.MODELO_POR_DEFECTO,
+              "chat_configurado": bool(os.environ.get("GEMINI_API_KEY")), "tokens_configurados": len(acceso._tokens())}
     if completo:
         try:
             conexion()
@@ -96,11 +98,13 @@ def chat(peticion: PeticionChat, request: Request):
         return agente.conversar(peticion.historial, peticion.mensaje)
     except agente.HistorialNoValido as x:
         return JSONResponse(status_code=400, content={"error": str(x)})
-    except Exception as x:  # noqa: BLE001 - nunca se devuelven detalles internos ni credenciales
-        nombre = type(x).__name__
-        mensaje = ("El asistente está muy solicitado ahora mismo. Prueba en un minuto." if nombre == "RateLimitError" else
+    except agente.GeminiNoDisponible as x:
+        mensaje = ("El asistente ha llegado al límite de uso gratuito por ahora. Prueba en un minuto." if x.limite else
                    "El asistente no está disponible en este momento. Prueba en un rato.")
-        return JSONResponse(status_code=503, content={"error": mensaje, "tipo": nombre})
+        return JSONResponse(status_code=503, content={"error": mensaje})
+    except Exception as x:  # noqa: BLE001 - nunca se devuelven detalles internos ni credenciales
+        return JSONResponse(status_code=503, content={"error": "El asistente no está disponible en este momento. "
+                                                               "Prueba en un rato.", "tipo": type(x).__name__})
 
 
 @app.get("/")
