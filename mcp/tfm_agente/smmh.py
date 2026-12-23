@@ -24,7 +24,10 @@ PREGUNTAS_LIKERT = {
     "preocupacion": "Del 1 al 5, ¿cuánto te molestan las preocupaciones?",
     "dificultad_concentracion": "¿Te cuesta concentrarte en las cosas?",
     "comparacion_social": "Del 1 al 5, ¿con qué frecuencia te comparas con personas de éxito a través de las redes?",
-    "sentimiento_comparacion": "Siguiendo con la anterior, en general, ¿cómo te sientes con esas comparaciones?",
+    # Supuesto (decisión de Nicolas, 23/12/2026): la encuesta original no documenta la escala de esta pregunta.
+    # En los datos apenas se relaciona con el objetivo (r = 0,035) y mueve la probabilidad entre 4 y 6 puntos.
+    "sentimiento_comparacion": "Siguiendo con la anterior, en general, ¿cómo te sientes con esas comparaciones? "
+                               "(1 muy mal - 5 muy bien)",
     "busqueda_validacion": "¿Con qué frecuencia buscas validación en las funciones de las redes (likes, comentarios)?",
     "problemas_sueno": "Del 1 al 5, ¿con qué frecuencia tienes problemas de sueño?",
 }

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cómo estás? · TFM estrés estudiantil</title>
+<meta name="description" content="Orientación sobre tu nivel de ansiedad y estrés con los datos del TFM del Grupo LUHN (INESDI y UNIE). No es un diagnóstico.">
+<style>
+:root {
+  --bg: #FAF6F0; --surface: #FFFFFF; --line: #E6DED3; --ink: #264653; --ink-2: #4F5D63; --muted: #7A868A;
+  --band: #2A7F7F; --band-ink: #FFFFFF; --mine: #E3F1EF; --chip: #F2F8F7;
+  --bajo: #2A9D8F; --mod: #C9A227; --alto: #E76F51; --alerta-bg: #FDECE7; --alerta-ink: #8A2E17;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111A1A; --surface: #1A2626; --line: #2C3B3A; --ink: #E4EDEC; --ink-2: #B6C4C2; --muted: #8B9C9A;
+  --band: #1E5E5E; --mine: #21403D; --chip: #1F2D2D; --alerta-bg: #3A1E17; --alerta-ink: #F6C3B3; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111A1A; --surface: #1A2626; --line: #2C3B3A; --ink: #E4EDEC; --ink-2: #B6C4C2; --muted: #8B9C9A;
+  --band: #1E5E5E; --mine: #21403D; --chip: #1F2D2D; --alerta-bg: #3A1E17; --alerta-ink: #F6C3B3; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); }
+header { background: var(--band); color: var(--band-ink); padding: 18px 16px }
+header div, main, footer { max-width: 760px; margin: 0 auto }
+h1 { font-size: 21px; margin: 0 0 4px; font-weight: 600 }
+header p { margin: 0; opacity: .9; font-size: 13.5px }
+main { padding: 16px; display: grid; gap: 12px }
+.aviso { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--band); border-radius: 8px;
+  padding: 10px 14px; font-size: 13.5px; color: var(--ink-2) }
+.crisis { background: var(--alerta-bg); color: var(--alerta-ink); border-radius: 8px; padding: 10px 14px; font-weight: 600 }
+.crisis a { color: inherit }
+#acceso { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 8px }
+#chat { display: grid; gap: 10px; min-height: 120px }
+.msg { max-width: 88%; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+  overflow-wrap: anywhere }
+.msg.yo { justify-self: end; background: var(--mine); border-color: transparent }
+.msg.sistema { justify-self: center; color: var(--muted); font-size: 13px; background: none; border: none }
+.tarjeta { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px }
+.tarjeta h2 { font-size: 15px; margin: 0 }
+.cifra { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums }
+.nivel { display: inline-block; padding: 2px 10px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 13px }
+.Bajo { background: var(--bajo) } .Moderado { background: var(--mod) } .Alto { background: var(--alto) }
+.tarjeta ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 13.5px }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chips button { background: var(--chip); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 6px 12px;
+  font: inherit; font-size: 13.5px; cursor: pointer }
+form { display: flex; gap: 8px; position: sticky; bottom: 0; background: var(--bg); padding: 8px 0 }
+input[type=text], input[type=password] { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--ink); font: inherit }
+button.primario { background: var(--band); color: var(--band-ink); border: 0; border-radius: 8px; padding: 10px 16px; font: inherit;
+  font-weight: 600; cursor: pointer }
+button.secundario { background: none; color: var(--ink-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px;
+  font: inherit; font-size: 13.5px; cursor: pointer }
+button:disabled { opacity: .5; cursor: default }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--alto); outline-offset: 2px }
+.acciones { display: flex; gap: 8px; flex-wrap: wrap }
+footer { padding: 8px 16px 24px; font-size: 12px; color: var(--muted) }
+</style>
+</head>
+<body>
+<header><div>
+  <h1>¿Cómo estás? Orientación con los datos del TFM</h1>
+  <p>Ansiedad y estrés estudiantil · TFM del Grupo LUHN · INESDI y UNIE</p>
+</div></header>
+<main>
+  <div class="aviso"><strong>Es una orientación, no un diagnóstico.</strong> El asistente te hace la escala GAD-7 (7 preguntas, unos 2 minutos)
+    y compara tu resultado con más de 300.000 registros del TFM. No guarda tus respuestas. Si estás en crisis o piensas en hacerte daño,
+    llama al <strong>024</strong> o al <strong>112</strong>.</div>
+  <div id="crisis" class="crisis" hidden>Si estás pasando por un momento muy difícil, no estás solo/a: llama ahora al
+    <a href="tel:024">024</a> (atención a la conducta suicida, gratuito, 24 horas) o al <a href="tel:112">112</a>.</div>
+
+  <section id="acceso" hidden>
+    <label for="codigo"><strong>Código de acceso</strong> (te lo da el Grupo LUHN)</label>
+    <div class="acciones"><input id="codigo" type="password" autocomplete="off"><button class="primario" id="guardarCodigo">Entrar</button></div>
+  </section>
+
+  <div id="chat" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form id="formulario">
+    <input id="mensaje" type="text" placeholder="Escribe aquí…" autocomplete="off" maxlength="2000" aria-label="Mensaje">
+    <button class="primario" id="enviar">Enviar</button>
+  </form>
+  <div class="acciones">
+    <button class="secundario" id="empezar">Empezar la evaluación</button>
+    <button class="secundario" id="nueva">Nueva conversación</button>
+  </div>
+</main>
+<footer><div>Prototipo académico. Las cifras salen de la base de datos del TFM en Supabase (solo lectura).
+  Modelo de lenguaje: Claude Haiku 5.5. Orientación, no diagnóstico.</div></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const OPCIONES_GAD7 = ["Nunca", "Varios días", "Más de la mitad de los días", "Casi todos los días"];
+let historial = [];            // solo en memoria: se borra al cerrar la pestaña
+let modo = null;               // "gad7" | "smmh" | null, para los botones rápidos
+let codigo = null;
+try { codigo = localStorage.getItem("tfm_codigo"); } catch (e) {}
+
+function escapar(t) { return t.replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c])); }
+function formato(t) {
+  return escapar(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+}
+function burbuja(texto, quien) {
+  const d = document.createElement("div");
+  d.className = "msg " + quien;
+  d.innerHTML = quien === "yo" ? escapar(texto) : formato(texto);
+  $("#chat").appendChild(d);
+  d.scrollIntoView({behavior: "smooth", block: "end"});
+  return d;
+}
+function tarjeta(r) {
+  const t = document.createElement("div");
+  t.className = "tarjeta";
+  if (r.herramienta === "evaluar_gad7") {
+    const c = r.comparacion;
+    t.innerHTML = `<h2>Tu resultado GAD-7</h2>
+      <div><span class="cifra">${r.puntuacion}</span> / 21 · ansiedad ${escapar(r.gravedad_gad7)}
+      · <span class="nivel ${r.nivel_tfm}">Nivel ${r.nivel_tfm}</span></div>
+      <ul><li>En la fuente GAD-7 del TFM (${escapar(c.perfil)}), el ${escapar(c.misma_fuente.pct_con_puntuacion_menor || "—")} tiene una puntuación menor que la tuya.</li>
+      <li>En las 9 fuentes del TFM con tu perfil, el ${escapar(c.nueve_fuentes.pct_alto)} está en nivel Alto (${escapar(c.nueve_fuentes.n)} registros).</li></ul>
+      <small>${escapar(r.aviso)}</small>`;
+  } else {
+    t.innerHTML = `<h2>Segundo indicador: redes sociales</h2>
+      <div><span class="cifra">${escapar(r.probabilidad)}</span> de probabilidad de sentirte decaído/a con frecuencia</div>
+      <ul><li>Modelo del TFM: ${escapar(r.modelo.nombre)}, AUC ${escapar(r.modelo.auc)}, entrenado con ${escapar(r.modelo.n)} personas.</li>
+      <li>En esa encuesta, el ${escapar(r.comparacion.pct_alto)} estaba en ese nivel.</li></ul>
+      <small>${escapar(r.aviso)}</small>`;
+  }
+  $("#chat").appendChild(t);
+}
+function chips() {
+  const caja = $("#chips");
+  caja.innerHTML = "";
+  const valores = modo === "gad7" ? OPCIONES_GAD7 : modo === "smmh" ? ["1", "2", "3", "4", "5"] : [];
+  for (const v of valores) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = v;
+    b.onclick = () => enviar(v);
+    caja.appendChild(b);
+  }
+}
+function pedirCodigo(mensaje) {
+  $("#acceso").hidden = false;
+  if (mensaje) burbuja(mensaje, "sistema");
+  $("#codigo").focus();
+}
+async function enviar(texto) {
+  texto = (texto || "").trim();
+  if (!texto) return;
+  if (!codigo) { pedirCodigo("Primero escribe tu código de acceso."); return; }
+  burbuja(texto, "yo");
+  $("#mensaje").value = "";
+  $("#enviar").disabled = true;
+  const espera = burbuja("Pensando…", "sistema");
+  try {
+    const r = await fetch("/chat", {method: "POST", headers: {"Content-Type": "application/json", "Authorization": "Bearer " + codigo},
+                                   body: JSON.stringify({mensaje: texto, historial})});
+    const datos = await r.json().catch(() => ({}));
+    espera.remove();
+    if (r.status === 401) {
+      codigo = null; try { localStorage.removeItem("tfm_codigo"); } catch (e) {}
+      pedirCodigo(datos.error || "El código de acceso no es correcto.");
+      return;
+    }
+    if (!r.ok) { burbuja(datos.error || "Algo ha fallado. Prueba de nuevo en un momento.", "sistema"); if (r.status === 400) historial = []; return; }
+    historial = datos.historial;
+    burbuja(datos.respuesta, "bot");
+    (datos.resultados || []).forEach(tarjeta);
+    for (const h of datos.herramientas || []) {
+      if (h === "cuestionario:gad7") modo = "gad7";
+      if (h === "cuestionario:smmh") modo = "smmh";
+      if (h === "evaluar_gad7" || h === "predecir_smmh") modo = null;
+    }
+    chips();
+    if (datos.crisis) $("#crisis").hidden = false;
+  } catch (e) {
+    espera.remove();
+    burbuja("No hay conexión con el asistente. Si es la primera vez en un rato, el servidor se está despertando: prueba en 30 segundos.", "sistema");
+  } finally {
+    $("#enviar").disabled = false;
+    $("#mensaje").focus();
+  }
+}
+$("#formulario").addEventListener("submit", e => { e.preventDefault(); enviar($("#mensaje").value); });
+$("#empezar").onclick = () => enviar("Hola, quiero hacer la evaluación.");
+$("#nueva").onclick = () => { historial = []; modo = null; chips(); $("#chat").innerHTML = ""; $("#crisis").hidden = true;
+  burbuja("Conversación nueva. No se ha guardado nada de la anterior.", "sistema"); };
+$("#guardarCodigo").onclick = () => {
+  const v = $("#codigo").value.trim();
+  if (!v) return;
+  codigo = v; try { localStorage.setItem("tfm_codigo", v); } catch (e) {}
+  $("#acceso").hidden = true; $("#codigo").value = "";
+  burbuja("Código guardado en este navegador. Ya puedes empezar.", "sistema");
+};
+if (!codigo) pedirCodigo(); else burbuja("Hola. Pulsa «Empezar la evaluación» o pregúntame lo que quieras sobre el TFM.", "sistema");
+</script>
+</body>
+</html>

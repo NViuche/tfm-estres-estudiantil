@@ -33,7 +33,24 @@ Tres herramientas, expuestas en el MCP y que usará también el chat web. **Orie
 - Las preguntas de la GAD-7 están en `evaluacion.py` y las del cuestionario SMMH, traducidas del original, en `smmh.py`.
 - El `.pkl` necesita **scikit-learn 1.9.1**, la versión con que se entrenó.
 - `tests/test_evaluacion.py` comprueba con las 470 respuestas válidas del CSV original que el cuestionario produce **las mismas variables y la misma probabilidad** que el notebook 09. Ese test necesita el CSV, que no se versiona: `set TFM_SMMH_CSV=<ruta a smmh.csv>`.
-- Limitación: la fuente GAD-7 del TFM es sobre todo masculina (encuesta a jugadores) y el aviso lo indica; la pregunta 16 del cuestionario original («¿cómo te sientes con esas comparaciones?») no documenta qué significan el 1 y el 5.
+- Limitación: la fuente GAD-7 del TFM es sobre todo masculina (encuesta a jugadores) y el aviso lo indica; la pregunta 16 del cuestionario original («¿cómo te sientes con esas comparaciones?») no documenta qué significan el 1 y el 5. Se presenta como «1 muy mal - 5 muy bien» (supuesto decidido el 23/12/2026); en los datos apenas se relaciona con el objetivo (r = 0,035) y mueve la probabilidad entre 4 y 6 puntos.
+
+## API, agente y chat web (fase 3)
+
+`api.py` (FastAPI) sirve todo desde un único servicio de Render:
+
+| Ruta | Qué es | Acceso |
+|---|---|---|
+| `/` | Página del chat (`web/index.html`): aviso de orientación, botones de respuesta, tarjetas con el resultado y aviso de crisis | Pide el código al entrar |
+| `/chat` | Agente con **Claude Haiku 5.5** (API de Mensajes) y las 9 herramientas | Código de acceso |
+| `/mcp` | El mismo MCP, en remoto | Código de acceso |
+| `/salud` | Comprobación; `?completo=1` consulta Supabase y carga el modelo | Abierta |
+
+- **Sin estado en el servidor:** el navegador guarda la conversación en memoria (se borra al cerrar la pestaña) y la reenvía en cada mensaje; los bloques de razonamiento vuelven intactos, como exige la API. No se guarda nada en el servidor ni en Anthropic como sesión.
+- **Seguridad:** un código por persona (`TFM_TOKENS`), límite de 40 mensajes por hora y persona, límite de gasto en la consola de Anthropic, y red de seguridad de crisis en el servidor (si el mensaje tiene señales de riesgo, la respuesta incluye siempre el 024 y el 112).
+- **Pruebas:** `tests/test_agente.py` prueba el bucle con un cliente simulado (sin gastar crédito) y la API (401 sin código, MCP remoto, `/salud`). `tests/probar_chat_real.py` hace una evaluación completa con Claude de verdad (cuesta céntimos).
+
+En local: `uvicorn api:app --port 8011` desde esta carpeta, con `TFM_DOTENV` apuntando al `.env`, y abrir http://localhost:8011.
 
 ## Uso en local
 

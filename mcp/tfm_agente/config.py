@@ -31,7 +31,8 @@ class Conexion:
         return f"Conexion(host=<oculto>, port={self.port}, dbname={self.dbname!r}, user=<oculto>)"
 
 
-def _cargar_dotenv() -> None:
+def cargar_entorno() -> None:
+    """En local, carga el .env privado que indica TFM_DOTENV (en Render, las variables ya están en el entorno)."""
     ruta = os.environ.get("TFM_DOTENV")
     if ruta:
         from dotenv import load_dotenv
@@ -39,7 +40,7 @@ def _cargar_dotenv() -> None:
 
 
 def conexion() -> Conexion:
-    _cargar_dotenv()
+    cargar_entorno()
     e = os.environ.get
     user = e("TFM_LECTOR_USER")
     if not user and e("SUPABASE_DB_USER") and "." in e("SUPABASE_DB_USER"):
