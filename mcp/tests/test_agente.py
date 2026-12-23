@@ -47,7 +47,8 @@ class Agente(unittest.TestCase):
         cuerpo = g.llamadas[0]
         self.assertIn("024", cuerpo["systemInstruction"]["parts"][0]["text"])
         nombres = {f["name"] for f in cuerpo["tools"][0]["functionDeclarations"]}
-        self.assertEqual(len(nombres), 9)
+        self.assertEqual(len(nombres), 10)
+        self.assertIn("guardar_resultado", nombres)
         self.assertEqual(r["historial"][-1]["parts"][0], FIRMA)        # la thoughtSignature vuelve intacta
 
     def test_esquemas_en_el_formato_de_gemini(self):
@@ -157,6 +158,7 @@ class Api(unittest.TestCase):
         self.assertEqual(r.status_code, 200, r.text[:300])
         nombres = {t["name"] for t in r.json()["result"]["tools"]}
         self.assertEqual(len(nombres), 9)
+        self.assertNotIn("guardar_resultado", nombres)     # solo el chat web guarda resultados
         self.assertIn("evaluar_gad7", nombres)
 
     @unittest.skipUnless(HAY_SUPABASE, "sin credenciales de Supabase")
