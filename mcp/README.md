@@ -5,7 +5,7 @@ Servicio para usar el TFM con un asistente de IA. **No es solo para consultar ci
 - **MCP (fases 1 y 2 hechas):** conector para Claude Code o Claude Desktop con 9 herramientas de solo lectura: las cifras oficiales del proyecto y la evaluación orientativa (GAD-7 y modelo SMMH).
 - **Chat web (pendiente, fase 3):** la misma evaluación en una página, con un agente que hace las preguntas.
 
-Especificación: `Entrega/MCP/especificacion_agente_mcp_v2.md`, en la carpeta de trabajo del grupo (la v1 se aprobó el 23/12/2026; la v2 recoge lo construido).
+Especificación: `Entrega/MCP/especificacion_agente_mcp_v3.md`, en la carpeta de trabajo del grupo (la v1 se aprobó el 23/12/2026; la v2 recoge lo construido y la v3, el cambio a Gemini).
 
 ## Herramientas de cifras
 
