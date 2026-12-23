@@ -1,6 +1,6 @@
 # Pruebas y validación
 
-El proyecto no es una aplicación con tests unitarios: sus pruebas son **comprobaciones sobre los datos, sobre la carga en MySQL, sobre el informe de Power BI y sobre la migración a Supabase**. Hay cuatro niveles.
+Las pruebas del análisis son **comprobaciones sobre los datos, sobre la carga en MySQL, sobre el informe de Power BI y sobre la migración a Supabase**. El agente interactivo y el MCP de `mcp/` son la única parte con tests unitarios (apartado 7).
 
 ## 1. Reglas de calidad del dato (antes de la carga)
 
@@ -109,6 +109,32 @@ Tras la retroalimentación de la Entrega 3, el informe pasó a 5 páginas + 3 oc
 | Alerta de Depression Student (06/12/2026) | Texto nuevo en las 4 filas de `dwh_modelo_resultados`, en MySQL y en Supabase (0 filas con el texto anterior); CSV del Power BI local exportados de nuevo; MySQL y Supabase siguen coincidiendo en 20 de 20 tablas y vistas |
 | Prototipo web v16 | Reconstruido desde Supabase (304 celdas, 319.318 registros, 33,7 % de estrés Alto); la tabla de modelos de Señales muestra el texto nuevo de la alerta |
 | Presentación de la defensa | El .pptx (30 diapositivas) se exportó a PDF con PowerPoint y se revisaron todas: sin textos cortados ni solapados, y las cifras coinciden con la chuleta de la guía |
+
+## 7. Validación del agente interactivo y del MCP (diciembre de 2026)
+
+Código: [`mcp/`](../mcp/README.md). Servicio: https://tfm-agente.onrender.com. Direcciones y forma de comprobarlo: [`mcp/enlaces_agente_mcp.md`](../mcp/enlaces_agente_mcp.md).
+
+**Tests unitarios** (`mcp/tests/`, con `python -m unittest discover -s tests` desde `mcp/`). Resultado del 23/12/2026: **35 tests OK**. Se omite 1: la equivalencia con el notebook 09, que necesita el CSV de SMMH (`TFM_SMMH_CSV`). En local dio las mismas probabilidades en las 470 filas.
+
+| Archivo | Qué comprueba |
+|---|---|
+| `test_cifras.py` | Formato español (coma decimal, punto de millar, ROUND_HALF_UP) y las cifras oficiales: 33,68 %, 319.318, AUC 0,765 de Anxiety, 49 reglas y 17 controles |
+| `test_evaluacion.py` | Cortes de la GAD-7 (0-4, 5-9, 10-21), respuestas no válidas, comparación con la fuente GAD-7 (13.464 respuestas, 17,47 % Alto, percentil 69,2 % con 7 puntos), aviso de fuente mayoritariamente masculina y validación del cuestionario SMMH |
+| `test_agente.py` | Bucle del agente con un Gemini simulado: llamadas a herramientas, `thoughtSignature` intacta, números en coma flotante, bloqueo por seguridad, protocolo de crisis (024 y 112), historial manipulado y falta de clave. API: `/salud`, 401 sin código, 503 sin Gemini sin revelar nombres de variables, MCP remoto con 9 herramientas |
+
+**Prueba real con Gemini** (`mcp/tests/probar_chat_real.py`): el agente usa los textos literales de la GAD-7, pide el perfil antes de calcular, 10 puntos dan nivel Alto y un mensaje de crisis activa el protocolo. Resultado: OK.
+
+**Comprobación del servicio en Render** (23/12/2026, desplegado desde `main`): todo OK.
+
+| Comprobación | Resultado |
+|---|---|
+| `/salud` | `ok`, chat configurado, 6 códigos de acceso |
+| `/salud?completo=1` | Supabase 319.318 y modelo SMMH cargado |
+| `/chat` y `/mcp` sin código | 401 |
+| MCP `tools/list` con código | 9 herramientas |
+| `kpis` y respuesta del chat | 33,68 % de estrés Alto |
+
+Si se supera el límite por minuto del nivel gratuito, el chat pasa solo a un modelo de reserva de Gemini.
 
 ## Detalle de las 49 reglas
 
