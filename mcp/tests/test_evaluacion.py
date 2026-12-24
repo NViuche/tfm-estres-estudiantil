@@ -59,11 +59,31 @@ class Gad7(unittest.TestCase):
         self.assertEqual(misma["pct_alto"], "17,47 %")                  # 2.352 de 13.464 con GAD-7 >= 10
         self.assertEqual(misma["pct_con_puntuacion_menor"], "69,2 %")   # 9.319 con 0-6 puntos
         self.assertEqual(r["comparacion"]["nueve_fuentes"]["pct_alto"], "33,68 %")
+        # Sin perfil, el 33,68 % es el total de las 9 fuentes: el texto no puede decir «con tu perfil»
+        self.assertEqual(r["comparacion"]["nueve_fuentes"]["perfil"], "en conjunto, sin filtrar por perfil")
+        self.assertNotIn("con tu perfil", r["texto"])
 
     @unittest.skipUnless(HAY_SUPABASE, "sin credenciales de Supabase")
     def test_aviso_fuente_masculina(self):
         r = evaluar_gad7([0] * 7, genero="mujer", rango_edad="18-25")
         self.assertTrue(any("masculina" in a for a in r["avisos"]))
+        self.assertEqual(r["comparacion"]["nueve_fuentes"]["perfil"], "con tu perfil (Femenino, 18-25)")
+
+    @unittest.skipUnless(HAY_SUPABASE, "sin credenciales de Supabase")
+    def test_perfil_sin_respuestas_en_la_fuente_gad7(self):
+        # Simulación del 24/12/2026: con Masculino y <18 no hay ninguna respuesta en la fuente GAD-7
+        r = evaluar_gad7([3] * 7, genero="Masculino", rango_edad="<18")
+        misma = r["comparacion"]["misma_fuente"]
+        self.assertEqual(misma["n_puntuaciones"], 13464)                       # se compara con toda la fuente
+        self.assertIsNotNone(misma["pct_con_puntuacion_menor"])
+        self.assertIn("no hay respuestas con tu perfil", r["comparacion"]["perfil"])
+        self.assertTrue(any("no hay ninguna respuesta con tu perfil" in a for a in r["avisos"]))
+
+    @unittest.skipUnless(HAY_SUPABASE, "sin credenciales de Supabase")
+    def test_perfil_con_estudios(self):
+        r = evaluar_gad7([2] * 7, nivel_educativo="Grado universitario")
+        self.assertEqual(r["comparacion"]["nueve_fuentes"]["perfil"], "con tu perfil (Grado universitario)")
+        self.assertEqual(r["comparacion"]["perfil"], "todos los participantes")   # la fuente GAD-7 no tiene estudios
 
 
 @unittest.skipUnless(HAY_SKLEARN, "sin scikit-learn")

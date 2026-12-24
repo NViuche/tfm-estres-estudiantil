@@ -19,6 +19,7 @@
   --bg: #111A1A; --surface: #1A2626; --line: #2C3B3A; --ink: #E4EDEC; --ink-2: #B6C4C2; --muted: #8B9C9A;
   --band: #1E5E5E; --mine: #21403D; --chip: #1F2D2D; --alerta-bg: #3A1E17; --alerta-ink: #F6C3B3; color-scheme: dark }
 * { box-sizing: border-box }
+[hidden] { display: none !important }   /* si no, el display: grid de las tarjetas anula el atributo hidden */
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); }
 header { background: var(--band); color: var(--band-ink); padding: 18px 16px }
 header div, main, footer { max-width: 760px; margin: 0 auto }
@@ -56,6 +57,26 @@ button.secundario { background: none; color: var(--ink-2); border: 1px solid var
 button:disabled { opacity: .5; cursor: default }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--alto); outline-offset: 2px }
 .acciones { display: flex; gap: 8px; flex-wrap: wrap }
+#perfil { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px }
+#perfil h2 { font-size: 15px; margin: 0 }
+#perfil p { margin: 0; font-size: 13.5px; color: var(--ink-2) }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px }
+.campos label { display: grid; gap: 4px; font-size: 13.5px; color: var(--ink-2) }
+select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit }
+#smmh { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 12px }
+#smmh h2 { font-size: 15px; margin: 0 } #smmh p { margin: 0; font-size: 13.5px; color: var(--ink-2) }
+#smmh input[type=number] { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit }
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0; padding: 8px 12px 10px }
+legend { font-size: 13.5px; color: var(--ink); padding: 0 4px }
+.casillas { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px }
+.escala { display: flex; flex-wrap: wrap; gap: 6px }
+.escala label { display: inline-flex; align-items: center; gap: 4px; background: var(--chip); border: 1px solid var(--line);
+  border-radius: 16px; padding: 4px 12px; font-size: 13.5px; cursor: pointer }
+.ancla { font-size: 12.5px; color: var(--muted) }
+#falta { justify-self: center; color: var(--muted); font-size: 13.5px; margin: 0 }
+.falta { border-color: var(--alto) !important; outline: 1px solid var(--alto) }
+.error { color: var(--alerta-ink); background: var(--alerta-bg); border-radius: 8px; padding: 6px 10px; font-size: 13.5px }
+.chips button.accion { background: var(--band); color: var(--band-ink); border-color: transparent; font-weight: 600 }
 footer { padding: 8px 16px 24px; font-size: 12px; color: var(--muted) }
 </style>
 </head>
@@ -79,15 +100,47 @@ footer { padding: 8px 16px 24px; font-size: 12px; color: var(--muted) }
     <div class="acciones"><input id="codigo" type="password" autocomplete="off"><button class="primario" id="guardarCodigo">Entrar</button></div>
   </section>
 
+  <section id="perfil" hidden>
+    <h2>Antes de empezar: tu perfil (opcional)</h2>
+    <p>Sirve para compararte con personas parecidas en los datos del TFM. No se pide nada que te identifique. Puedes dejarlo en «Prefiero no decirlo».</p>
+    <div class="campos">
+      <label>Género <select id="pGenero"><option value="">Prefiero no decirlo</option><option>Femenino</option><option>Masculino</option><option>Otro</option></select></label>
+      <label>Edad <select id="pEdad"><option value="">Prefiero no decirlo</option><option value="<18">Menos de 18</option><option>18-25</option><option>26-35</option><option>36-50</option><option value=">50">Más de 50</option></select></label>
+      <label>Estudios <select id="pEstudios"><option value="">Prefiero no decirlo</option><option value="Secundaria o menos">Secundaria o menos</option><option value="Grado universitario">Grado universitario</option><option>Posgrado</option></select></label>
+    </div>
+    <div id="pError" class="error" hidden></div>
+    <div class="acciones"><button class="primario" id="perfilEmpezar">Empezar las 7 preguntas</button></div>
+  </section>
+
   <div id="chat" aria-live="polite"></div>
-  <div class="chips" id="chips"></div>
-  <form id="formulario">
+
+  <section id="smmh" hidden>
+    <h2>Segundo indicador: cuestionario de redes sociales</h2>
+    <p>Unas 14 preguntas sobre cómo usas las redes. Los campos marcados como opcionales se pueden dejar en blanco.</p>
+    <div class="campos">
+      <label><span>Edad <span id="sEdadNota"></span></span> <input type="number" id="sEdad" min="13" max="90" step="1" inputmode="numeric"></label>
+      <label><span>Género <span id="sGeneroNota">(opcional)</span></span> <select id="sGenero"><option value="">Prefiero no decirlo</option><option>Femenino</option><option>Masculino</option><option>Otro</option></select></label>
+      <label>Situación sentimental (opcional) <select id="sRelacion"><option value="">Prefiero no decirlo</option><option>soltero/a</option><option>en pareja</option><option>casado/a</option><option>divorciado/a</option></select></label>
+      <label><span>Ocupación <span id="sOcupacionNota">(opcional)</span></span> <select id="sOcupacion"><option value="">Prefiero no decirlo</option><option>estudiante universitario</option><option>estudiante de secundaria</option><option>trabajador/a asalariado/a</option><option>jubilado/a</option></select></label>
+      <label><span id="sTiempoTexto">Tiempo al día en redes</span> <select id="sTiempo"></select></label>
+    </div>
+    <fieldset><legend id="sPlataformasTexto">¿Qué redes sociales usas habitualmente?</legend><div class="casillas" id="sPlataformas"></div></fieldset>
+    <p class="ancla">En las preguntas de 1 a 5: 1 es nada o nunca y 5 es mucho o muy a menudo, salvo donde se indique otra cosa.</p>
+    <div id="sLikert" style="display:grid; gap:8px"></div>
+    <div id="sError" class="error" hidden></div>
+    <div class="acciones"><button class="primario" id="sCalcular" type="button">Calcular el segundo indicador</button>
+      <button class="secundario" id="sCancelar" type="button">Cancelar</button></div>
+  </section>
+  <p id="falta" hidden></p>
+  <div class="chips" id="chips" hidden></div>
+  <form id="formulario" hidden>
     <input id="mensaje" type="text" placeholder="Escribe aquí…" autocomplete="off" maxlength="2000" aria-label="Mensaje">
     <button class="primario" id="enviar">Enviar</button>
   </form>
-  <div class="acciones">
+  <div class="acciones" id="botonesChat" hidden>
     <button class="secundario" id="empezar">Empezar la evaluación</button>
     <button class="secundario" id="nueva">Nueva conversación</button>
+    <button class="secundario" id="olvidar" hidden>Cambiar código</button>
   </div>
 </main>
 <footer><div>Prototipo académico. Las cifras salen de la base de datos del TFM en Supabase (solo lectura).
@@ -95,9 +148,19 @@ footer { padding: 8px 16px 24px; font-size: 12px; color: var(--muted) }
 
 <script>
 const $ = s => document.querySelector(s);
-const OPCIONES_GAD7 = ["Nunca", "Varios días", "Más de la mitad de los días", "Casi todos los días"];
 let historial = [];            // solo en memoria: se borra al cerrar la pestaña
-let modo = null;               // "gad7" | "smmh" | null, para los botones rápidos
+let modo = null;               // "gad7" | "smmh" | "tras_gad7" | "guardar" | null, para los botones rápidos
+let siguiente = null;          // modo que toca tras la respuesta, si el botón pulsado lo indica
+let smmhHecho = false;
+let gad7 = null;               // la GAD-7 la pasa la página: {preguntas, opciones, respuestas, perfil}
+let gad7Textos = null;
+// Botones de acción: [texto del botón, mensaje que se envía, modo siguiente]
+const ACCIONES = {
+  tras_gad7: [["Hacer el cuestionario de redes (14 preguntas)", null, "abrir_smmh"],
+              ["No, terminar", "No quiero hacer el cuestionario de redes sociales.", "guardar"]],
+  guardar: [["Sí, guardar mi resultado", "Sí, quiero guardar mi resultado sin datos identificativos.", null],
+            ["No guardar", "No, no quiero guardar mi resultado.", null]],
+};
 let codigo = null;
 try { codigo = localStorage.getItem("tfm_codigo"); } catch (e) {}
 
@@ -114,8 +177,15 @@ function burbuja(texto, quien) {
   d.className = "msg " + quien;
   d.innerHTML = quien === "yo" ? escapar(texto) : formato(texto);
   $("#chat").appendChild(d);
-  d.scrollIntoView({behavior: "smooth", block: "end"});
+  alFinal();
   return d;
+}
+// Lleva la vista al final (última pregunta y sus botones). Se agrupa en un solo desplazamiento por fotograma.
+let desplazando = false;
+function alFinal() {
+  if (desplazando) return;
+  desplazando = true;
+  requestAnimationFrame(() => { desplazando = false; window.scrollTo({top: document.documentElement.scrollHeight, behavior: "smooth"}); });
 }
 function tarjeta(r) {
   const t = document.createElement("div");
@@ -126,7 +196,7 @@ function tarjeta(r) {
       <div><span class="cifra">${r.puntuacion}</span> / 21 · ansiedad ${escapar(r.gravedad_gad7)}
       · <span class="nivel ${r.nivel_tfm}">Nivel ${r.nivel_tfm}</span></div>
       <ul><li>En la fuente GAD-7 del TFM (${escapar(c.perfil)}), el ${escapar(c.misma_fuente.pct_con_puntuacion_menor || "—")} tiene una puntuación menor que la tuya.</li>
-      <li>En las 9 fuentes del TFM con tu perfil, el ${escapar(c.nueve_fuentes.pct_alto)} está en nivel Alto (${escapar(c.nueve_fuentes.n)} registros).</li></ul>
+      <li>En las 9 fuentes del TFM, ${escapar(c.nueve_fuentes.perfil || "en conjunto")}, el ${escapar(c.nueve_fuentes.pct_alto)} está en nivel Alto (${escapar(c.nueve_fuentes.n)} registros).</li></ul>
       <small>${escapar(r.aviso)}</small>`;
   } else {
     t.innerHTML = `<h2>Segundo indicador: redes sociales</h2>
@@ -136,29 +206,54 @@ function tarjeta(r) {
       <small>${escapar(r.aviso)}</small>`;
   }
   $("#chat").appendChild(t);
+  alFinal();
 }
 function chips() {
   const caja = $("#chips");
   caja.innerHTML = "";
-  const valores = modo === "gad7" ? OPCIONES_GAD7 : modo === "smmh" ? ["1", "2", "3", "4", "5"] : [];
-  for (const v of valores) {
-    const b = document.createElement("button");
-    b.type = "button"; b.textContent = v;
-    b.onclick = () => enviar(v);
-    caja.appendChild(b);
+  if (ACCIONES[modo]) {
+    for (const [etiqueta, mensaje, despues] of ACCIONES[modo]) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = etiqueta; b.className = "accion";
+      b.onclick = () => {
+        if (despues === "abrir_smmh") { abrirSmmh(); return; }   // el formulario no gasta una llamada a Gemini
+        siguiente = despues; modo = null; chips(); enviar(mensaje);
+      };
+      caja.appendChild(b);
+    }
+    return;
   }
+  if (modo === "gad7" && gad7) {
+    gad7.opciones.forEach(o => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = o.texto;
+      b.onclick = () => responderGad7(o.valor);
+      caja.appendChild(b);
+    });
+  }
+  if (caja.children.length) alFinal();
+}
+// La caja de escribir y los botones solo aparecen con el código guardado y la casilla de privacidad marcada
+function actualizarAcceso() {
+  const listo = Boolean(codigo) && $("#acepto").checked;
+  for (const id of ["#formulario", "#botonesChat", "#chips"]) $(id).hidden = !listo;
+  $("#falta").hidden = listo;
+  $("#falta").textContent = !codigo && !$("#acepto").checked ? "Para empezar, marca la casilla de privacidad y escribe tu código de acceso."
+    : !codigo ? "Para empezar, escribe tu código de acceso." : "Para empezar, marca la casilla de privacidad.";
+  if (!listo) { $("#perfil").hidden = true; $("#smmh").hidden = true; }
 }
 function pedirCodigo(mensaje) {
-  $("#acceso").hidden = false;
+  $("#acceso").hidden = false; $("#olvidar").hidden = true;
   if (mensaje) burbuja(mensaje, "sistema");
+  actualizarAcceso();
   $("#codigo").focus();
 }
-async function enviar(texto) {
+async function enviar(texto, mostrar) {
   texto = (texto || "").trim();
   if (!texto) return;
   if (!codigo) { pedirCodigo("Primero escribe tu código de acceso."); return; }
   if (!$("#acepto").checked) { burbuja("Antes de empezar, lee el aviso de privacidad y marca la casilla.", "sistema"); $("#acepto").focus(); return; }
-  burbuja(texto, "yo");
+  burbuja(mostrar || texto, "yo");
   $("#mensaje").value = "";
   $("#enviar").disabled = true;
   const espera = burbuja("Pensando…", "sistema");
@@ -176,10 +271,14 @@ async function enviar(texto) {
     historial = datos.historial;
     burbuja(datos.respuesta, "bot");
     (datos.resultados || []).forEach(tarjeta);
-    for (const h of datos.herramientas || []) {
-      if (h === "cuestionario:gad7") modo = "gad7";
-      if (h === "cuestionario:smmh") modo = "smmh";
-      if (h === "evaluar_gad7" || h === "predecir_smmh") modo = null;
+    const usadas = datos.herramientas || [];
+    if (siguiente !== null) modo = siguiente;
+    siguiente = null;
+    for (const h of usadas) {
+      if (h === "cuestionario:smmh") { modo = null; abrirSmmh(); }
+      if (h === "evaluar_gad7") modo = smmhHecho ? "guardar" : "tras_gad7";
+      if (h === "predecir_smmh") { smmhHecho = true; modo = "guardar"; }
+      if (h === "guardar_resultado") modo = null;
     }
     chips();
     if (datos.crisis) $("#crisis").hidden = false;
@@ -191,17 +290,196 @@ async function enviar(texto) {
     $("#mensaje").focus();
   }
 }
-$("#formulario").addEventListener("submit", e => { e.preventDefault(); enviar($("#mensaje").value); });
-$("#empezar").onclick = () => { modo = "gad7"; chips(); enviar("Hola, quiero hacer la evaluación."); };
-$("#nueva").onclick = () => { historial = []; modo = null; chips(); $("#chat").innerHTML = ""; $("#crisis").hidden = true;
-  burbuja("Conversación nueva. No se ha guardado nada de la anterior.", "sistema"); };
+$("#formulario").addEventListener("submit", e => {
+  e.preventDefault();
+  if (gad7) {   // durante la GAD-7, lo escrito se toma como respuesta (número o texto de la opción)
+    const t = $("#mensaje").value.trim().toLowerCase();
+    const o = gad7.opciones.find(o => String(o.valor) === t || o.texto.toLowerCase() === t);
+    $("#mensaje").value = "";
+    if (o) responderGad7(o.valor);
+    else burbuja("Elige una de las 4 opciones con los botones (o escribe 0, 1, 2 o 3).", "sistema");
+    return;
+  }
+  enviar($("#mensaje").value);
+});
+
+// GAD-7: la página hace las 7 preguntas con los textos literales y solo al final manda las respuestas al asistente
+function preguntaGad7() {
+  const i = gad7.respuestas.length;
+  const texto = (i === 0 ? "Esto es una orientación basada en los datos del TFM, no un diagnóstico.\n\n" + gad7.enunciado + "\n\n" : "") +
+    `Pregunta ${i + 1} de 7: ${gad7.preguntas[i].texto}`;
+  burbuja(texto, "bot");
+  modo = "gad7"; chips();
+}
+function responderGad7(valor) {
+  if (!gad7) return;
+  burbuja(gad7.opciones.find(o => o.valor === valor).texto, "yo");
+  gad7.respuestas.push(valor);
+  if (gad7.respuestas.length < 7) { preguntaGad7(); return; }
+  const datos = {respuestas: gad7.respuestas, ...gad7.perfil};
+  gad7 = null; modo = null; chips();
+  enviar("Mis respuestas de la GAD-7: " + JSON.stringify(datos), "He respondido las 7 preguntas.");
+}
+function listoParaEmpezar() {
+  if (!codigo) { pedirCodigo("Primero escribe tu código de acceso."); return false; }
+  if (!$("#acepto").checked) { burbuja("Antes de empezar, lee el aviso de privacidad y marca la casilla.", "sistema"); $("#acepto").focus(); return false; }
+  return true;
+}
+$("#empezar").onclick = () => {
+  if (!listoParaEmpezar()) return;
+  for (const id of ["#pGenero", "#pEdad", "#pEstudios"]) { $(id).value = ""; $(id).classList.remove("falta"); }
+  $("#pError").hidden = true;
+  $("#perfil").hidden = false; $("#pGenero").focus();
+  $("#perfil").scrollIntoView({behavior: "smooth", block: "center"});
+};
+$("#perfilEmpezar").onclick = async () => {
+  if (!listoParaEmpezar()) return;
+  if (!gad7Textos) {
+    try { gad7Textos = await (await fetch("/cuestionario/gad7")).json(); }
+    catch (e) { burbuja("No he podido cargar las preguntas. Prueba en un momento.", "sistema"); return; }
+  }
+  const perfil = {};
+  for (const [campo, id] of [["genero", "#pGenero"], ["rango_edad", "#pEdad"], ["nivel_educativo", "#pEstudios"]])
+    if ($(id).value) perfil[campo] = $(id).value;
+  const fallos = await coherencia(perfil, null);
+  if (fallos === null) return;
+  if (fallos.length) { mostrarIncoherencias(fallos, "#pError", {rango_edad: "#pEdad", nivel_educativo: "#pEstudios"}); return; }
+  $("#pError").hidden = true;
+  reiniciarEvaluacion();                       // cada evaluación empieza con el chat y los formularios limpios
+  perfilEvaluacion = perfil;
+  $("#sGenero").value = perfil.genero || "";
+  $("#sGenero").disabled = Boolean(perfil.genero);      // si lo diste en el perfil, se usa ese y no se puede cambiar
+  $("#sGeneroNota").textContent = perfil.genero ? "(del perfil)" : "(opcional)";
+  // Lo que ya se sabe por el perfil se rellena en el cuestionario de redes
+  const banda = {"<18": [13, 17], "18-25": [18, 25], "26-35": [26, 35], "36-50": [36, 50], ">50": [51, 90]}[perfil.rango_edad];
+  if (banda) {
+    $("#sEdad").min = banda[0]; $("#sEdad").max = banda[1];
+    $("#sEdadNota").textContent = `(entre ${banda[0]} y ${banda[1]}, según tu perfil)`;
+  }
+  // «Secundaria o menos» solo se lee como «estudiante de secundaria» hasta los 25: para un adulto es su nivel de estudios
+  const adulto = ["26-35", "36-50", ">50"].includes(perfil.rango_edad);
+  const ocupacion = {"Secundaria o menos": adulto ? null : "estudiante de secundaria", "Grado universitario": "estudiante universitario",
+                     "Posgrado": "estudiante universitario"}[perfil.nivel_educativo];
+  if (ocupacion) { $("#sOcupacion").value = ocupacion; $("#sOcupacionNota").textContent = "(según tu perfil; puedes cambiarla)"; }
+  gad7 = {enunciado: gad7Textos.enunciado, preguntas: gad7Textos.preguntas, opciones: gad7Textos.opciones, respuestas: [], perfil};
+  preguntaGad7();
+};
+// Coherencia entre el perfil y el cuestionario de redes: las reglas están en el servidor (tfm_agente/coherencia.py)
+async function coherencia(perfil, smmh) {
+  try {
+    const r = await fetch("/coherencia", {method: "POST", headers: {"Content-Type": "application/json", "Authorization": "Bearer " + codigo},
+                                          body: JSON.stringify({perfil, smmh})});
+    if (r.status === 401) { codigo = null; try { localStorage.removeItem("tfm_codigo"); } catch (e) {} pedirCodigo("El código de acceso no es correcto."); return null; }
+    return (await r.json()).incoherencias || [];
+  } catch (e) {
+    burbuja("No he podido comprobar las respuestas. Si el servidor se está despertando, prueba en 30 segundos.", "sistema");
+    return null;
+  }
+}
+function mostrarIncoherencias(fallos, cajaError, campos) {
+  const caja = $(cajaError);
+  caja.closest("section").querySelectorAll(".falta").forEach(x => x.classList.remove("falta"));
+  const marcar = fallos.map(f => campos[f.campo] && $(campos[f.campo])).filter(Boolean);
+  caja.textContent = "No coincide con tu perfil: " + fallos.map(f => f.mensaje).join("; ") + ". " +
+    (marcar.length ? "Corrígelo (está marcado en rojo) o empieza una evaluación nueva." : "Empieza una evaluación nueva con el perfil correcto.");
+  caja.hidden = false;
+  marcar.forEach(x => x.classList.add("falta"));
+  (marcar[0] || caja).scrollIntoView({behavior: "smooth", block: "center"});
+}
+
+// Deja la página como recién abierta: sin mensajes, sin respuestas y con los formularios vacíos
+let perfilEvaluacion = {};
+function reiniciarEvaluacion() {
+  historial = []; modo = null; siguiente = null; smmhHecho = false; gad7 = null; perfilEvaluacion = {};
+  $("#chat").innerHTML = ""; $("#crisis").hidden = true; $("#perfil").hidden = true; $("#smmh").hidden = true;
+  vaciarSmmh(); chips();
+}
+function vaciarSmmh() {
+  document.querySelectorAll("#smmh input[type=number]").forEach(x => { x.value = ""; });
+  document.querySelectorAll("#smmh select").forEach(x => { x.value = ""; x.disabled = false; });
+  document.querySelectorAll("#smmh input[type=checkbox], #smmh input[type=radio]").forEach(x => { x.checked = false; });
+  document.querySelectorAll("#smmh .falta").forEach(x => x.classList.remove("falta"));
+  $("#sError").hidden = true;
+  $("#sEdad").min = 13; $("#sEdad").max = 90; $("#sEdadNota").textContent = "";
+  $("#sGeneroNota").textContent = "(opcional)"; $("#sOcupacionNota").textContent = "(opcional)";
+}
+$("#nueva").onclick = () => { reiniciarEvaluacion(); burbuja("Conversación nueva. No se ha guardado nada de la anterior.", "sistema"); };
+// Formulario del cuestionario de redes: los textos vienen del servidor (los mismos que usa el modelo SMMH)
+let smmhPreguntas = null;
+async function abrirSmmh() {
+  modo = null; chips();
+  if (!smmhPreguntas) {
+    try { smmhPreguntas = await (await fetch("/cuestionario/smmh")).json(); }
+    catch (e) { burbuja("No he podido cargar el cuestionario. Prueba en un momento.", "sistema"); return; }
+    $("#sTiempoTexto").textContent = smmhPreguntas.tiempo_diario.pregunta;
+    $("#sTiempo").innerHTML = '<option value="">Elige una opción</option>' +
+      smmhPreguntas.tiempo_diario.opciones.map(o => `<option>${escapar(o)}</option>`).join("");
+    $("#sPlataformasTexto").textContent = smmhPreguntas.plataformas.pregunta + " (marca las que quieras)";
+    $("#sPlataformas").innerHTML = smmhPreguntas.plataformas.opciones.map(p =>
+      `<label><input type="checkbox" value="${escapar(p)}"> ${escapar(p === "twitter" ? "X (Twitter)" : p[0].toUpperCase() + p.slice(1))}</label>`).join("");
+    $("#sLikert").innerHTML = smmhPreguntas.preguntas_1_a_5.map((q, i) =>
+      `<fieldset><legend>${i + 1}. ${escapar(q.texto)}</legend><div class="escala">` +
+      [1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="s_${q.clave}" value="${v}"> ${v}</label>`).join("") +
+      `</div></fieldset>`).join("");
+  }
+  $("#sError").hidden = true;
+  $("#smmh").hidden = false;
+  $("#smmh").scrollIntoView({behavior: "smooth", block: "start"});
+}
+$("#sCancelar").onclick = () => { $("#smmh").hidden = true; modo = smmhHecho ? "guardar" : "tras_gad7"; chips(); };
+$("#sCalcular").onclick = async () => {
+  const faltan = [], marcar = [];
+  document.querySelectorAll("#smmh .falta").forEach(x => x.classList.remove("falta"));
+  const edad = Number($("#sEdad").value);
+  if (!$("#sEdad").value || !Number.isInteger(edad) || edad < 13 || edad > 90) { faltan.push("la edad (de 13 a 90)"); marcar.push($("#sEdad")); }
+  if (!$("#sTiempo").value) { faltan.push("el tiempo al día en redes"); marcar.push($("#sTiempo")); }
+  const r = {edad, tiempo_diario: $("#sTiempo").value,
+             plataformas: [...document.querySelectorAll("#sPlataformas input:checked")].map(c => c.value)};
+  for (const [campo, id] of [["genero", "#sGenero"], ["relacion", "#sRelacion"], ["ocupacion", "#sOcupacion"]])
+    if ($(id).value) r[campo] = $(id).value;
+  smmhPreguntas.preguntas_1_a_5.forEach((q, i) => {
+    const marcada = document.querySelector(`input[name="s_${q.clave}"]:checked`);
+    if (marcada) r[q.clave] = Number(marcada.value);
+    else { faltan.push(`la pregunta ${i + 1}`); marcar.push(document.querySelector(`input[name="s_${q.clave}"]`).closest("fieldset")); }
+  });
+  if (faltan.length) {
+    $("#sError").textContent = "Falta responder: " + faltan.join(", ") + ". Están marcadas en rojo.";
+    $("#sError").hidden = false;
+    marcar.forEach(x => x.classList.add("falta"));
+    marcar[0].scrollIntoView({behavior: "smooth", block: "center"});
+    return;
+  }
+  const fallos = await coherencia(perfilEvaluacion, r);
+  if (fallos === null) return;
+  if (fallos.length) {
+    mostrarIncoherencias(fallos, "#sError", {edad: "#sEdad", genero: "#sGenero", relacion: "#sRelacion", ocupacion: "#sOcupacion"});
+    return;
+  }
+  $("#smmh").hidden = true;
+  siguiente = null;
+  enviar("Mis respuestas del cuestionario de redes: " + JSON.stringify(r), "He respondido el cuestionario de redes sociales.");
+};
 $("#guardarCodigo").onclick = () => {
   const v = $("#codigo").value.trim();
   if (!v) return;
   codigo = v; try { localStorage.setItem("tfm_codigo", v); } catch (e) {}
-  $("#acceso").hidden = true; $("#codigo").value = "";
-  burbuja("Código guardado en este navegador. Ya puedes empezar.", "sistema");
+  $("#acceso").hidden = true; $("#codigo").value = ""; $("#olvidar").hidden = false;
+  burbuja($("#acepto").checked ? "Código guardado en este navegador. Ya puedes empezar." :
+          "Código guardado en este navegador. Marca la casilla de privacidad para empezar.", "sistema");
+  actualizarAcceso();
 };
+$("#codigo").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#guardarCodigo").click(); } });
+$("#acepto").addEventListener("change", actualizarAcceso);
+// En un ordenador compartido (por ejemplo, en la defensa), el código se puede borrar del navegador
+$("#olvidar").onclick = () => {
+  codigo = null; try { localStorage.removeItem("tfm_codigo"); } catch (e) {}
+  reiniciarEvaluacion();
+  pedirCodigo("Código borrado de este navegador. Escribe otro para seguir.");
+};
+if (codigo) $("#olvidar").hidden = false;
+document.querySelectorAll("input, select").forEach(x => x.setAttribute("autocomplete", "off"));
+vaciarSmmh();
+actualizarAcceso();
 if (!codigo) pedirCodigo(); else burbuja("Hola. Pulsa «Empezar la evaluación» o pregúntame lo que quieras sobre el TFM.", "sistema");
 </script>
 </body>

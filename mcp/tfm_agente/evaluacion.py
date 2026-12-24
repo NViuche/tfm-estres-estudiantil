@@ -86,28 +86,39 @@ def evaluar_gad7(respuestas: list[int], genero: str | None = None, rango_edad: s
     nivel, gravedad = nivel_gad7(puntuacion)
     g = _resolver("genero", genero)
     e = _resolver("rango_edad", rango_edad)
-    _resolver("nivel_educativo", nivel_educativo)   # valida el valor antes de consultar
+    ed = _resolver("nivel_educativo", nivel_educativo)   # valida el valor antes de consultar
 
     misma = prevalencia_estres(dataset=GAD7_FUENTE, genero=genero, rango_edad=rango_edad)
     comun = prevalencia_estres(genero=genero, rango_edad=rango_edad, nivel_educativo=nivel_educativo)
     percentil = _percentil_gad7(puntuacion, g[0] if g else None, e[0] if e else None)
     perfil = ", ".join(x[1] for x in (g, e) if x) or "todos los participantes"
-
     avisos = list(misma["avisos"])
+    if (g or e) and not percentil["n_puntuaciones"]:
+        # Sin ninguna respuesta con ese perfil en la fuente GAD-7 no hay percentil: se compara con toda la fuente
+        sin_datos = perfil
+        misma = prevalencia_estres(dataset=GAD7_FUENTE)
+        percentil = _percentil_gad7(puntuacion, None, None)
+        perfil = f"todos los participantes, porque no hay respuestas con tu perfil: {sin_datos}"
+        avisos = [f"En la fuente GAD-7 no hay ninguna respuesta con tu perfil ({sin_datos}): te comparo con todos sus "
+                  f"participantes."]
+    perfil_nueve = ", ".join(x[1] for x in (g, e, ed) if x)
+    nueve = f"con tu perfil ({perfil_nueve})" if perfil_nueve else "en conjunto, sin filtrar por perfil"
+
     if g and g[1] != "Masculino":
+        n_perfil = _percentil_gad7(puntuacion, g[0], e[0] if e else None)["n_puntuaciones"]
         avisos.append(f"La fuente GAD-7 del TFM es sobre todo masculina (una encuesta a jugadores): con tu perfil "
-                      f"hay {num(percentil['n_puntuaciones'])} respuestas de un total de 13.464.")
+                      f"hay {num(n_perfil)} respuestas de un total de 13.464.")
     texto = (f"Puntuación GAD-7: {puntuacion} de 21, ansiedad {gravedad}; en el constructo común del TFM equivale a "
              f"nivel {nivel}. ")
     if percentil["n_puntuaciones"]:
         texto += (f"En la fuente GAD-7 del TFM ({perfil}; {num(percentil['n_puntuaciones'])} respuestas), el "
                   f"{percentil['pct_con_puntuacion_menor']} tiene una puntuación menor que la tuya. ")
-    texto += (f"En esa fuente, el {misma['pct_alto']} está en nivel Alto; en las 9 fuentes reales del TFM con tu perfil, "
+    texto += (f"En esa fuente, el {misma['pct_alto']} está en nivel Alto; en las 9 fuentes reales del TFM, {nueve}, "
               f"el {comun['pct_alto']} ({comun['n_total']} registros). " + AVISO)
     return {"puntuacion": puntuacion, "maximo": 21, "nivel_tfm": nivel, "gravedad_gad7": gravedad,
             "cortes_tfm": "0-4 Bajo, 5-9 Moderado, 10-21 Alto",
             "comparacion": {"perfil": perfil, "misma_fuente": {"dataset": GAD7_FUENTE, "n": misma["n_total"],
                                                                "pct_alto": misma["pct_alto"], **percentil},
-                            "nueve_fuentes": {"n": comun["n_total"], "pct_alto": comun["pct_alto"],
+                            "nueve_fuentes": {"n": comun["n_total"], "pct_alto": comun["pct_alto"], "perfil": nueve,
                                               "filtros": comun["filtros"]}},
             "avisos": avisos, "aviso": AVISO, "texto": texto}

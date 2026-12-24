@@ -43,17 +43,29 @@ Tres herramientas, expuestas en el MCP y que usará también el chat web. **Orie
 
 | Ruta | Qué es | Acceso |
 |---|---|---|
-| `/` | Página del chat (`web/index.html`): aviso de orientación, botones de respuesta, tarjetas con el resultado y aviso de crisis | Pide el código al entrar |
+| `/` | Página del chat (`web/index.html`): aviso de orientación, perfil, GAD-7, formulario de redes, tarjetas con el resultado y aviso de crisis | Pide el código al entrar |
+| `/cuestionario/{gad7,smmh}` | Textos de los cuestionarios, que la página usa para hacer las preguntas | Abierta (solo textos) |
+| `/coherencia` | Contradicciones entre el perfil y el cuestionario de redes (`tfm_agente/coherencia.py`) | Código de acceso |
 | `/chat` | Agente con **Gemini, nivel gratuito** (API REST, `gemini-3.5-flash-lite` con modelos de reserva) y las 9 herramientas, más `guardar_resultado` (solo el chat) | Código de acceso |
 | `/mcp` | El mismo MCP, en remoto | Código de acceso |
 | `/salud` | Comprobación; `?completo=1` consulta Supabase y carga el modelo | Abierta; `?completo=1` pide código |
 
-- **Mismo patrón que el bot de championship-app:** llamada REST a `generateContent`, modelo configurable con `GEMINI_MODEL` y modelos de reserva (`gemini-2.5-flash`, `gemini-flash-lite-latest`) si el preferido da 404, 429, 500 o 503.
+- **La página pasa los cuestionarios; el agente explica (desde el 24/12/2026).** En las pruebas, Gemini se saltaba la herramienta, reescribía preguntas y llegó a calcular la GAD-7 con 6 respuestas. Ahora la página hace todo el recorrido:
+  1. Con el código y la casilla de privacidad, pide un perfil opcional (desplegables de género, edad y estudios).
+  2. Hace las 7 preguntas de la GAD-7 con sus textos literales y botones.
+  3. Ofrece el cuestionario de redes como formulario.
+  4. Manda las respuestas al agente en un mensaje con prefijo y JSON (`agente.PREFIJO_GAD7` y `PREFIJO_SMMH`).
+
+  El servidor obliga a Gemini a llamar a la herramienta (`functionCallingConfig` ANY) y **calcula con los valores de la página**, no con los que copie el modelo. Lo mismo pasa en `guardar_resultado`. El formulario de redes se rellena con lo que ya se sabe por el perfil: el género (bloqueado), el rango de edad y la ocupación según los estudios. Antes de calcular, `coherencia.py` comprueba que no haya contradicciones; por ejemplo, la edad fuera del rango del perfil o «jubilado/a» con 30 años. Si las hay, no se calcula. Las pruebas del 24/12 están en `Entrega/MCP/Pruebas` y las versiones de la página, en `Entrega/MCP/Versiones_web` (carpeta de trabajo del grupo).
+- **Mismo patrón que el bot de championship-app:** llamada REST a `generateContent`, modelo configurable con `GEMINI_MODEL` y modelo de reserva (`gemini-flash-lite-latest`; `gemini-2.5-flash` se quitó el 24/12/2026 porque ya no admite cuentas nuevas) si el preferido da 404, 429, 500 o 503.
 - **Sin estado en el servidor:** el navegador guarda la conversación en memoria (se borra al cerrar la pestaña) y la reenvía en cada mensaje; las partes vuelven intactas, con su `thoughtSignature`, como exige Gemini. El servidor no guarda la conversación; solo guarda el resultado anónimo si la persona lo acepta (ver abajo).
 - **Privacidad:** en el nivel gratuito, según las condiciones de Google, las conversaciones pueden usarse para mejorar sus productos. La web lo avisa y pide aceptarlo antes del primer mensaje, y pide no escribir datos identificativos.
 - **Seguridad:** un código por persona (`TFM_TOKENS`), límite de 40 mensajes por hora y persona (además de los límites del nivel gratuito de Gemini), y red de seguridad de crisis en el servidor (si el mensaje tiene señales de riesgo, la respuesta incluye siempre el 024 y el 112). Si los filtros de Gemini bloquean una respuesta, el chat da un mensaje amable con los recursos de ayuda.
 - **Resultado sin datos identificativos, con consentimiento (desde el 23/12/2026):** al terminar, el agente pregunta una vez si se quiere guardar el resultado. Solo si la persona dice que sí, `guardar_resultado` llama a la función `tfm_agente.guardar_respuesta` (SECURITY DEFINER) de Supabase, que inserta la puntuación GAD-7, el nivel (calculado en la base de datos), la probabilidad SMMH si la hay, las bandas de género, edad y estudios y el día (sin hora). No hay texto libre ni IP. Está en el esquema `tfm_agente`, fuera de `tfm` y fuera de la API REST; `tfm_lector` puede ejecutar la función pero no leer ni escribir la tabla, y hay un tope de 500 resultados al día. Es la única escritura del agente: usa el mismo usuario `tfm_lector`, en una conexión aparte sin el modo de solo lectura (`db.llamar_funcion_escritura`), y la inserción la hace la función como su dueño. No se llama «anónimo» porque, con pocas filas, el día y las bandas podrían ayudar a reconocer a alguien. El MCP **no** tiene esta herramienta. El esquema entero se borra el **28/02/2027** con una tarea de `pg_cron`. Pruebas: `tests/test_guardado.py`.
-- **Pruebas:** `tests/test_agente.py` prueba el bucle con un Gemini simulado y la API (401 sin código, MCP remoto, `/salud`). `tests/probar_chat_real.py` hace una evaluación completa con Gemini de verdad (consume cuota gratuita).
+- **Pruebas:**
+  - `tests/test_agente.py` prueba el bucle con un Gemini simulado y la API: 401 sin código, MCP remoto, `/salud`, `/coherencia`, y que manden las respuestas de la página.
+  - `tests/test_coherencia.py` recorre las 192.000 combinaciones de opciones del perfil y del formulario de redes.
+  - `tests/probar_chat_real.py` hace una evaluación completa con Gemini de verdad y consume cuota gratuita.
 
 En local: `uvicorn api:app --port 8011` desde esta carpeta, con `TFM_DOTENV` apuntando al `.env`, y abrir http://localhost:8011.
 

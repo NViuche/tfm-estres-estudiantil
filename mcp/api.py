@@ -115,6 +115,32 @@ def chat(peticion: PeticionChat, request: Request):
                                                                "Prueba en un rato.", "tipo": type(x).__name__})
 
 
+class PeticionCoherencia(BaseModel):
+    perfil: dict | None = None
+    smmh: dict | None = None
+
+
+@app.post("/coherencia")
+def comprobar_coherencia(peticion: PeticionCoherencia, request: Request):
+    """Contradicciones entre el perfil y el cuestionario de redes (reglas en tfm_agente/coherencia.py)."""
+    _, error = acceso.quien(request.headers.get("authorization"))
+    if error:
+        return JSONResponse(status_code=401, content={"error": error})
+    from tfm_agente import coherencia
+    return {"incoherencias": coherencia.incoherencias(peticion.perfil, peticion.smmh)}
+
+
+@app.get("/cuestionario/{nombre}")
+def ver_cuestionario(nombre: str):
+    """Textos de un cuestionario (públicos, sin datos): la página arma con ellos el formulario de redes."""
+    from tfm_agente import evaluacion
+    from tfm_agente.cifras import FiltroNoValido
+    try:
+        return evaluacion.cuestionario(nombre)
+    except FiltroNoValido as x:
+        return JSONResponse(status_code=404, content={"error": str(x)})
+
+
 @app.get("/")
 def portada():
     return FileResponse(WEB / "index.html", media_type="text/html; charset=utf-8")
