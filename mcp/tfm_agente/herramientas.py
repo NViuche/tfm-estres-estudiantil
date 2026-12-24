@@ -63,7 +63,7 @@ ESQUEMAS = [
                       "distraccion_facil", "preocupacion", "dificultad_concentracion", "comparacion_social",
                       "sentimiento_comparacion", "busqueda_validacion", "problemas_sueno"]}},
     {"name": "guardar_resultado",
-     "description": "Guarda de forma anónima el resultado de la evaluación (puntuación GAD-7, probabilidad SMMH si la hay y "
+     "description": "Guarda, sin datos identificativos, el resultado de la evaluación (puntuación GAD-7, probabilidad SMMH si la hay y "
                     "bandas de perfil) para el estudio del TFM. Llámala SOLO si la persona ha dicho que sí de forma explícita "
                     "cuando se lo has preguntado, y nunca más de una vez por conversación.",
      "input_schema": {"type": "object", "properties": {

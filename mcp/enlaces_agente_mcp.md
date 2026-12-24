@@ -1,6 +1,6 @@
 # Enlaces del agente interactivo y del MCP
 
-Este documento reúne todas las direcciones del agente del TFM: dónde se abre, cómo se comprueba que funciona, cómo se conecta el MCP y dónde se administra. La especificación vigente es `Entrega/MCP/especificacion_agente_mcp_v7.md`, en la carpeta de trabajo del grupo. Los detalles técnicos están en el [README](README.md).
+Este documento reúne todas las direcciones del agente del TFM: dónde se abre, cómo se comprueba que funciona, cómo se conecta el MCP y dónde se administra. La especificación vigente es `Entrega/MCP/especificacion_agente_mcp_v8.md`, en la carpeta de trabajo del grupo. Los detalles técnicos están en el [README](README.md).
 
 > **Códigos de acceso.** El chat y el MCP piden un código personal: hay uno para cada integrante y otro para el tribunal. Nicolas los reparte en privado. No se escriben en este documento, ni en el registro, ni en un chat del grupo. Si un código se filtra, avisa a Nicolas para que lo cambie.
 
@@ -12,7 +12,7 @@ Dirección del servicio: **https://tfm-agente.onrender.com**
 |---|---|---|
 | https://tfm-agente.onrender.com/ | Abre el chat de evaluación orientativa. | Escribe tu código personal, marca la casilla de privacidad y pulsa «Empezar la evaluación». |
 | https://tfm-agente.onrender.com/salud | Comprobación rápida. No pide código. | `"estado": "ok"`, `"chat_configurado": true` y `"tokens_configurados": 6` |
-| https://tfm-agente.onrender.com/salud?completo=1 | Hace la comprobación rápida y además consulta Supabase y carga el modelo SMMH. | Además de lo anterior: `"supabase": "319.318"` y `"modelo_smmh": "cargado"` |
+| https://tfm-agente.onrender.com/salud?completo=1 | Hace la comprobación rápida y además consulta Supabase y carga el modelo SMMH. **Pide el código** (cabecera `Authorization`), así que se hace con curl (abajo); en el navegador responde 401. | Además de lo anterior: `"supabase": "319.318"` y `"modelo_smmh": "cargado"` |
 | https://tfm-agente.onrender.com/chat | Lo usa la página del chat (POST). No se abre en el navegador. | Responde 401 si no se manda un código válido. |
 | https://tfm-agente.onrender.com/mcp | Servidor MCP remoto (HTTP), con 9 herramientas de solo lectura. | Responde 401 si no se manda un código válido. |
 
@@ -20,7 +20,12 @@ Dirección del servicio: **https://tfm-agente.onrender.com**
 
 **Antes de una demo:**
 1. Abre `/salud` y espera a que responda.
-2. Abre `/salud?completo=1` para comprobar Supabase y el modelo.
+2. Comprueba Supabase y el modelo con tu código (en el navegador daría 401):
+
+   ```bash
+   curl -s "https://tfm-agente.onrender.com/salud?completo=1" -H "Authorization: Bearer <tu código>"
+   ```
+
 3. Abre el chat (`/`).
 
 Si se despierta solo cuando se va a usar, no se gastan las horas gratuitas de Render.
@@ -59,7 +64,7 @@ curl -s https://tfm-agente.onrender.com/mcp \
 | https://github.com/NViuche/tfm-estres-estudiantil | Repositorio del TFM. Render despliega solo cada vez que se sube algo a `main`. |
 | https://github.com/NViuche/tfm-estres-estudiantil/tree/main/mcp | Carpeta del agente y del MCP, con su `README.md`. |
 | https://github.com/NViuche/tfm-estres-estudiantil/tree/mcp/agente-interactivo | Rama de desarrollo del agente. Ya está fusionada en `main` y se conserva. |
-| https://github.com/NViuche/tfm-estres-estudiantil/actions/workflows/agente-activo.yml | Tarea «Agente activo (defensa)». Mantiene despierto el agente el 26 y el 27/01, de 7:00 a 21:00. Cualquier otro día se lanza a mano con «Run workflow» unos minutos antes de usarlo. |
+| https://github.com/NViuche/tfm-estres-estudiantil/actions/workflows/agente-activo.yml | Tarea «Agente activo (defensa)». Mantiene despierto el agente el 26 y el 27/01, de 7:00 a 21:00, hora de España, con una llamada cada 10 minutos. Cualquier otro día se lanza a mano con «Run workflow» unos minutos antes de usarlo. |
 
 ## 4. Administración (solo Nicolas)
 
@@ -68,7 +73,7 @@ curl -s https://tfm-agente.onrender.com/mcp \
 | https://dashboard.render.com | Servicio `tfm-agente`: registros, despliegues, variables de entorno y rama configurada (`main`). |
 | https://aistudio.google.com/apikey | Clave de la API de Gemini, en el nivel gratuito. |
 | https://ai.google.dev/gemini-api/docs/rate-limits | Límites del nivel gratuito. Si se supera el límite por minuto, el chat pasa solo a un modelo de reserva. |
-| https://supabase.com/dashboard | Base de datos. El agente lee con el usuario de solo lectura y solo escribe a través de la función de inserción de respuestas anónimas (esquema `tfm_agente`). |
+| https://supabase.com/dashboard | Base de datos. El agente lee con el usuario de solo lectura y solo escribe, con ese mismo usuario y una conexión aparte, a través de la función de inserción de resultados sin datos identificativos (esquema `tfm_agente`). |
 
 ## 5. Fechas
 
@@ -76,7 +81,7 @@ curl -s https://tfm-agente.onrender.com/mcp \
 |---|---|
 | 26 y 27/01/2027 | Defensa: el agente se mantiene despierto. Hay un vídeo de respaldo por si falla la demo en directo. |
 | 28/01/2027 | Se revoca el código del tribunal. |
-| 28/02/2027 | Se borran solos los resultados anónimos guardados (tarea programada en Supabase). |
+| 28/02/2027 | Se borran solos los resultados guardados (tarea programada en Supabase). |
 
 ## 6. Aviso que muestra el agente
 

@@ -1,0 +1,79 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T01:57:23Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Defensa del TFM (v5): la ayuda no sigue al estrés",
+ "cover": "portada",
+ "order": [
+  "portada",
+  "capas",
+  "fuentes",
+  "idioma",
+  "giro",
+  "presion",
+  "lenguaje",
+  "quien",
+  "hallazgo",
+  "alcance",
+  "camino",
+  "demo",
+  "agente",
+  "acciones",
+  "cierre",
+  "anexo",
+  "a_calidad",
+  "a_retro",
+  "a_estrella",
+  "a_kpis",
+  "a_metodo",
+  "a_auc",
+  "a_arquitectura",
+  "a_resumen",
+  "a_factores",
+  "a_insights",
+  "a_agente",
+  "a_limites"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Establece: once fuentes que no se entienden y un idioma común",
+   "start": "portada"
+  },
+  "s2": {
+   "description": "Descubre: datos que no dicen la verdad, presión, lenguaje y colectivos",
+   "start": "giro"
+  },
+  "s3": {
+   "description": "Destaca y resuelve: la ayuda no sigue al estrés, y lo que podemos afirmar",
+   "start": "hallazgo"
+  },
+  "s4": {
+   "description": "Propón: cómo se hizo, las dos demostraciones y tres acciones",
+   "start": "camino"
+  },
+  "s5": {
+   "description": "Cierre y anexo de respaldo para las preguntas",
+   "start": "cierre"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+  }
+ },
+ "designSystems": []
+}
