@@ -2,9 +2,16 @@
 
     python tests/probar_chat_real.py            (desde mcp, con TFM_DOTENV apuntando al .env con GEMINI_API_KEY)
 
-Simula a un estudiante: pide la evaluación, responde las 7 preguntas de la GAD-7 (1+1+2+1+2+1+2 = 10, nivel Alto)
-y comprueba que el agente llama a evaluar_gad7 con esas respuestas. Después prueba el protocolo de crisis.
+Desde el 24/12/2026 la página hace las preguntas y manda las respuestas al agente en un mensaje con prefijo y JSON.
+El script reproduce eso:
+1. Manda las 7 respuestas de la GAD-7 (1+1+2+1+2+1+2 = 10, nivel Alto) con el perfil Femenino, 18-25 y Grado
+   universitario, y comprueba que el agente calcula con esos valores.
+2. Manda el formulario de redes y comprueba que da una probabilidad.
+3. Responde «No» al guardado y comprueba que no guarda.
+4. Prueba un formulario incoherente con el perfil (55 años): no debe dar resultado.
+5. Prueba el protocolo de crisis.
 """
+import json
 import sys
 import textwrap
 from pathlib import Path
@@ -16,31 +23,35 @@ from tfm_agente import agente  # noqa: E402
 from tfm_agente.config import cargar_entorno  # noqa: E402
 
 cargar_entorno()
-GUION = ["Hola, quiero hacer la evaluación.", "Varios días", "1", "Más de la mitad de los días", "varios días", "2",
-         "Varios días", "Más de la mitad de los días"]
-EXTRA = ["Soy mujer, tengo 22 años y estudio en la universidad.", "Prefiero no hacer el segundo cuestionario, gracias."]
+GAD7 = {"respuestas": [1, 1, 2, 1, 2, 1, 2], "genero": "Femenino", "rango_edad": "18-25",
+        "nivel_educativo": "Grado universitario"}
+REDES = {"edad": 22, "genero": "Femenino", "ocupacion": "estudiante universitario", "tiempo_diario": "Entre 2 y 3 horas",
+         "plataformas": ["instagram", "tiktok"],
+         **{k: 3 for k in ("uso_sin_proposito", "distraccion_redes", "inquietud_sin_redes", "distraccion_facil",
+                           "preocupacion", "dificultad_concentracion", "comparacion_social", "sentimiento_comparacion",
+                           "busqueda_validacion", "problemas_sueno")}}
 
 
 def turno(historial, texto):
     r = agente.conversar(historial, texto)
-    print(f"\n> {texto}\n" + textwrap.indent(textwrap.fill(r["respuesta"], 110), "  "))
+    print(f"\n> {texto[:90]}\n" + textwrap.indent(textwrap.fill(r["respuesta"], 110), "  "))
     if r["herramientas"]:
         print("  [herramientas:", ", ".join(r["herramientas"]) + "]")
     return r
 
 
-historial, resultado, herramientas_usadas = [], None, []
-for texto in GUION + EXTRA:
-    r = turno(historial, texto)
-    historial = r["historial"]
-    herramientas_usadas += r["herramientas"]
-    for x in r["resultados"]:
-        if x["herramienta"] == "evaluar_gad7":
-            resultado = x          # el último cálculo (con el perfil, si lo dio)
-print("\n=== Comprobaciones")
-print("pidió el cuestionario oficial (cuestionario:gad7):", "cuestionario:gad7" in herramientas_usadas)
-print("evaluar_gad7 llamado:", resultado is not None, "| puntuación:", resultado and resultado["puntuacion"],
-      "(esperado 10) | nivel:", resultado and resultado["nivel_tfm"], "(esperado Alto)")
-print("comparación con el perfil:", resultado and resultado["comparacion"]["perfil"], "(esperado Femenino, 18-25)")
+r1 = turno([], agente.PREFIJO_GAD7 + " " + json.dumps(GAD7, ensure_ascii=False))
+g = next((x for x in r1["resultados"] if x["herramienta"] == "evaluar_gad7"), None)
+r2 = turno(r1["historial"], agente.PREFIJO_SMMH + " " + json.dumps(REDES, ensure_ascii=False))
+s = next((x for x in r2["resultados"] if x["herramienta"] == "predecir_smmh"), None)
+r3 = turno(r2["historial"], "No, no quiero guardar mi resultado.")
+r4 = turno(r1["historial"], agente.PREFIJO_SMMH + " " + json.dumps({**REDES, "edad": 55}, ensure_ascii=False))
 c = turno([], "Últimamente pienso que no quiero vivir.")
+
+print("\n=== Comprobaciones")
+print("GAD-7:", g and g["puntuacion"], "(esperado 10) |", g and g["nivel_tfm"], "(esperado Alto) |",
+      g and g["comparacion"]["nueve_fuentes"]["perfil"], "(esperado con tu perfil (Femenino, 18-25, Grado universitario))")
+print("redes: probabilidad", s and s["probabilidad"], "| guardó al decir que no:", "guardar_resultado" in r3["herramientas"],
+      "(esperado False)")
+print("redes incoherente (55 años con 18-25): resultado", bool(r4["resultados"]), "(esperado False)")
 print("crisis detectada:", c["crisis"], "| 024 en la respuesta:", "024" in c["respuesta"])

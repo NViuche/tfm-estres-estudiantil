@@ -114,15 +114,32 @@ Tras la retroalimentación de la Entrega 3, el informe pasó a 5 páginas + 3 oc
 
 Código: [`mcp/`](../mcp/README.md). Servicio: https://tfm-agente.onrender.com. Direcciones y forma de comprobarlo: [`mcp/enlaces_agente_mcp.md`](../mcp/enlaces_agente_mcp.md).
 
-**Tests unitarios** (`mcp/tests/`, con `python -m unittest discover -s tests` desde `mcp/`). Resultado del 23/12/2026: **35 tests OK**. Se omite 1: la equivalencia con el notebook 09, que necesita el CSV de SMMH (`TFM_SMMH_CSV`). En local dio las mismas probabilidades en las 470 filas.
+**Tests unitarios** (`mcp/tests/`, con `python -m unittest discover -s tests` desde `mcp/`). Resultado del 24/12/2026: **58 tests OK** (35 el 23/12). Se omite 1: la equivalencia con el notebook 09, que necesita el CSV de SMMH (`TFM_SMMH_CSV`). En local dio las mismas probabilidades en las 470 filas.
 
 | Archivo | Qué comprueba |
 |---|---|
 | `test_cifras.py` | Formato español (coma decimal, punto de millar, ROUND_HALF_UP) y las cifras oficiales: 33,68 %, 319.318, AUC 0,765 de Anxiety, 49 reglas y 17 controles |
 | `test_evaluacion.py` | Cortes de la GAD-7 (0-4, 5-9, 10-21), respuestas no válidas, comparación con la fuente GAD-7 (13.464 respuestas, 17,47 % Alto, percentil 69,2 % con 7 puntos), aviso de fuente mayoritariamente masculina y validación del cuestionario SMMH |
+| `test_coherencia.py` | Las reglas de coherencia entre el perfil y el cuestionario de redes en las **192.000 combinaciones** de opciones de la página, comparadas con una versión de referencia. Comprueba también que lo que rellena la página nunca deje el formulario sin ninguna edad válida |
 | `test_agente.py` | Bucle del agente con un Gemini simulado: llamadas a herramientas, `thoughtSignature` intacta, números en coma flotante, bloqueo por seguridad, protocolo de crisis (024 y 112), historial manipulado y falta de clave. API: `/salud`, 401 sin código, 503 sin Gemini sin revelar nombres de variables, MCP remoto con 9 herramientas |
 
-**Prueba real con Gemini** (`mcp/tests/probar_chat_real.py`): el agente usa los textos literales de la GAD-7, pide el perfil antes de calcular, 10 puntos dan nivel Alto y un mensaje de crisis activa el protocolo. Resultado: OK.
+**Prueba real con Gemini** (`mcp/tests/probar_chat_real.py`), adaptada el 24/12/2026 a la página que pasa los cuestionarios:
+- 10 puntos con el perfil Femenino, 18-25 y Grado dan nivel Alto «con tu perfil»;
+- el formulario de redes da una probabilidad;
+- al responder «No», no se guarda nada;
+- 55 años con un perfil de 18-25 no da resultado;
+- un mensaje de crisis activa el protocolo.
+
+**Simulación completa del 24/12/2026** (sin Gemini y sin escribir en Supabase):
+- los valores de los desplegables coinciden con los del servidor;
+- los 96 perfiles: ninguno deja el formulario de redes sin salida;
+- las 16.384 combinaciones de respuestas de la GAD-7, más 92 perfiles comparados contra Supabase;
+- 5.400 combinaciones del cuestionario de redes contra el modelo;
+- el guardado con los 96 perfiles.
+
+Encontró dos fallos, ya corregidos y fijados con tests:
+- con «Secundaria o menos» y 26 años o más, la ocupación que se rellenaba chocaba con las reglas;
+- con perfiles sin respuestas en la fuente GAD-7 no había percentil: ahora se compara con toda la fuente y se dice.
 
 **Comprobación del servicio en Render** (23/12/2026, desplegado desde `main`): todo OK.
 
