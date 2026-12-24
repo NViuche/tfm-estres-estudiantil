@@ -2,13 +2,14 @@
 // Versión 2 (22/12/2026): instrucciones de la tutora para la defensa presencial (sin presentaciones personales,
 // sin especialización: cualquiera responde cualquier pregunta), guion de storytelling de la presentación v2,
 // plan de ensayos y día de la defensa. La versión 1 está en ../Guia_Defensa_TFM.docx y en el historial del repositorio.
-// Versión 7 (24/12/2026): la v6 con «sin datos identificativos» en lugar de «anónimo», 44 pruebas, la comprobación completa del agente con código y las referencias a la memoria final v7 y la presentación v5.
+// Versión 8 (25/12/2026): la v7 con el recorrido nuevo de la demo del agente (la página pasa los cuestionarios y el servidor calcula con sus respuestas), 58 pruebas y las referencias a la memoria final v8 y la presentación v6.
+// Versión 7 (24/12/2026): la v6 con «sin datos identificativos» en lugar de «anónimo», 44 pruebas, la comprobación completa del agente con código y las referencias a la memoria final v7 y la presentación v6.
 // Versión 6 (24/12/2026): la v5 con la especificación del agente citada sin número de versión (la vigente es la de número más alto), para no tener que sacar otra guía cada vez que cambie.
 // Versión 5 (24/12/2026): la v4 con la referencia del capítulo del agente corregida (memoria final v6) y la especificación v6.
 // Versión 4 (24/12/2026): la v3 con la nota de la defensa aclarada (20 % de la nota del TFM) y las referencias a la memoria final v6, la presentación v4 y la especificación v5.
 // Versión 3 (23/12/2026): presentación v3 con la demostración del agente interactivo (diapositiva 13), tiempos nuevos
 // (tramo 1 de 3 minutos y tramo 5 de 7), capítulo «La demostración del agente interactivo», chuleta y anexo C.
-// Uso: node guia_defensa.js <salida.docx>   (la versión 7 se escribe en ../Guia_Defensa_TFM_v7.docx; de la v2 a la v6 se conservan)
+// Uso: node guia_defensa.js <salida.docx>   (la versión 8 se escribe en ../Guia_Defensa_TFM_v8.docx; de la v2 a la v7 se conservan)
 // Las imágenes se leen de las carpetas de cada entrega (rutas relativas a este script).
 const fs = require("fs");
 const path = require("path");
@@ -180,14 +181,14 @@ const REPARTO = {
       "**GitHub Actions es un pipeline automatizado** y las validaciones entre bases son monitorización: así se garantiza que las cifras no cambian por el camino."] },
 };
 
-// En qué diapositivas de la presentación v5 aparece cada parte de estudio
+// En qué diapositivas de la presentación v6 aparece cada parte de estudio
 const EN_PRESENTACION = { 1: "Diapositivas 1-4", 2: "Diapositivas 5-6 · anexo", 3: "Diapositivas 4 y 11 · anexo", 4: "Diapositivas 5, 7 y 10 · anexo", 5: "Diapositivas 8, 9 y 11-14 · anexo" };
 // Cabecera de cada parte: banda con número, título, entrega y dónde sale en la presentación
 const portadaParte = (n, titulo, entrega, minutos, objetivo) => [
   nuevaSeccion() || new Paragraph({ pageBreakBefore: true, heading: HeadingLevel.HEADING_1, spacing: { after: 60 },
     children: [new TextRun(`Parte ${n}. ${titulo}`)] }),
   new Table({ width: { size: ANCHO, type: WidthType.DXA }, columnWidths: [2900, 2290, 1830, 2050], rows: [new TableRow({ children:
-    [["Quién la domina", "Todo el grupo", 2900], ["Corresponde a", entrega, 2290], ["En la presentación v5", EN_PRESENTACION[n], 1830], ["Quién responde", "A quien pregunten", 2050]].map(([k, v, ancho]) =>
+    [["Quién la domina", "Todo el grupo", 2900], ["Corresponde a", entrega, 2290], ["En la presentación v6", EN_PRESENTACION[n], 1830], ["Quién responde", "A quien pregunten", 2050]].map(([k, v, ancho]) =>
       new TableCell({ width: { size: ancho, type: WidthType.DXA }, borders: bordes, shading: { type: ShadingType.CLEAR, color: "auto", fill: "F5F7FA" },
         margins: { top: 60, bottom: 60, left: 100, right: 100 },
         children: [new Paragraph({ spacing: { after: 0 }, children: [t(k, { size: 16, color: GRIS })] }),
@@ -215,7 +216,7 @@ const portada = [
   ...INTEGRANTES.map((n) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [t(n, { size: 23 })] })),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600, after: 40 }, children: [t("Máster en Business Analytics e Inteligencia Artificial", { size: 22 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [t("INESDI Business Techschool · UNIE", { size: 22 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t("Versión 7 · " + hoy, { size: 22, color: GRIS })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [t("Versión 8 · " + hoy, { size: 22, color: GRIS })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 900 }, children: [i("Documento interno de estudio del grupo. No forma parte de la memoria entregable.", { size: 18, color: GRIS })] }),
 ];
 
@@ -251,8 +252,8 @@ const comoUsar = [
   vi("**Las diapositivas no se generan metiendo el resumen del TFM en una IA.** Se evalúa sobre todo el **storytelling**, con lo que enseñaron la tutora (data storytelling) y el profesor de visualización: un mensaje por diapositiva, la decisión que permite cada gráfico, un color de acento, ética en los ejes."),
   vi("**Estudiar a fondo todo el proyecto** y reunirse al menos **una semana antes** para ensayar y coreografiar."),
   vi("**La presentación se sube el 14/01/2027 con la memoria** y después no hay más entregas: el canvas y las diapositivas se cierran **antes** de esa fecha. Los ensayos posteriores ajustan cómo se cuenta, no las diapositivas."),
-  h2("Guion de tiempos (presentación v5)"),
-  p("La exposición sigue la historia de la presentación v5 (Diapositivas\\Presentacion_Defensa_TFM_v5.pptx), en cinco tramos. **Los tramos no tienen dueño:** se asignan en el ensayo y conviene rotarlos para que cualquiera pueda llevar cualquiera."),
+  h2("Guion de tiempos (presentación v6)"),
+  p("La exposición sigue la historia de la presentación v6 (Diapositivas\\Presentacion_Defensa_TFM_v6.pptx), en cinco tramos. **Los tramos no tienen dueño:** se asignan en el ensayo y conviene rotarlos para que cualquiera pueda llevar cualquiera."),
   tabla(["Tramo", "Diapositivas", "Qué cuenta", "Minutos"], [
     ["1", "1-3", "La pregunta, las cuatro capas del estrés y once fuentes que no se entienden", "3"],
     ["2", "4-5", "El idioma común (constructo y dimensiones) y el primer giro: datos sintéticos y un resultado demasiado perfecto", "4"],
@@ -291,7 +292,7 @@ const resumen = [
 // ---------------- La historia de la defensa (presentación v2)
 const historia = [
   h1("La historia de la defensa"),
-  p("La presentación v5 (24/12/2026; la historia de la v2 más la demostración del agente interactivo de la v3, con precisiones en el anexo) cuenta el proyecto como una historia, no como una lista de entregas. Se construyó con el **canvas de data storytelling** de la tutora y las reglas de visualización de la asignatura. Esta es la historia que tiene que contar el grupo, y hay que repasar el canvas juntos y ajustarlo con vuestras palabras antes del 14/01/2027, porque la presentación se sube ese día con la memoria."),
+  p("La presentación v6 (25/12/2026; la historia de la v2 más la demostración del agente interactivo de la v3, con precisiones en el anexo y el recorrido nuevo de la demo) cuenta el proyecto como una historia, no como una lista de entregas. Se construyó con el **canvas de data storytelling** de la tutora y las reglas de visualización de la asignatura. Esta es la historia que tiene que contar el grupo, y hay que repasar el canvas juntos y ajustarlo con vuestras palabras antes del 14/01/2027, porque la presentación se sube ese día con la memoria."),
   h2("El canvas, aplicado al TFM"),
   tabla(["Casilla", "En nuestro TFM"], [
     ["Propósito", "Mostrar que con datos públicos dispersos se puede saber dónde actuar contra el estrés estudiantil."],
@@ -334,10 +335,10 @@ const historia = [
   h2("El día de la defensa"),
   vi("**Llegar temprano**, con margen para preparar el equipo y probar el proyector."),
   vi("**Vestir formal** (traje)."),
-  vi("Llevar el .pbix de Supabase abierto desde antes de empezar, el servicio web y el chat del agente (ya despierto) en otras pestañas, y la presentación v5 y el vídeo de respaldo en el equipo y en una memoria USB."),
+  vi("Llevar el .pbix de Supabase abierto desde antes de empezar, el servicio web y el chat del agente (ya despierto) en otras pestañas, y la presentación v6 y el vídeo de respaldo en el equipo y en una memoria USB."),
   vi("Durante la exposición, quien no habla mira al tribunal y a la pantalla, no el móvil ni sus notas: también se evalúa."),
   h1("La demostración del agente interactivo"),
-  p("La diapositiva 13, dentro del tramo 5, enseña que los datos y los modelos del TFM se pueden **usar**, no solo ver: un agente interactivo hace a un estudiante la escala GAD-7, compara su resultado con el TFM y, si quiere, calcula un segundo indicador con el modelo de redes sociales del Objetivo 2. Está explicado en la memoria final v7 (apartado 4.4.7) y en Entrega\\MCP (especificación y enlaces). La demostración dura **como mucho 1,5 minutos**."),
+  p("La diapositiva 13, dentro del tramo 5, enseña que los datos y los modelos del TFM se pueden **usar**, no solo ver: un agente interactivo hace a un estudiante la escala GAD-7, compara su resultado con el TFM y, si quiere, calcula un segundo indicador con el modelo de redes sociales del Objetivo 2. Está explicado en la memoria final v8 (apartado 4.4.7) y en Entrega\\MCP (especificación y enlaces). La demostración dura **como mucho 1,5 minutos**."),
   h2("Antes de la demostración"),
   vi("**Despertarlo 10-15 minutos antes:** abrir https://tfm-agente.onrender.com/salud y esperar a que salga «estado: ok» (la primera vez tarda unos 50 segundos, porque el plan gratuito de Render lo apaga tras 15 minutos sin uso). Después, dejar abierto el chat con el código ya puesto (la comprobación completa, /salud?completo=1, pide el código: se hace con curl, como explica enlaces_agente_mcp.md). El 26 y el 27/01/2027 una tarea de GitHub lo mantiene despierto de 7:00 a 21:00, hora de España, cada 10 minutos."),
   vi("**Código de acceso:** se usa el de un integrante. El tribunal tiene el suyo, que Nicolas le da por un canal privado y se revoca el 28/01/2027. Los códigos no se enseñan ni se escriben en ningún documento."),
@@ -346,16 +347,16 @@ const historia = [
   h2("Guion de la demostración (1,5 minutos)"),
   tabla(["Paso", "Qué hacer", "Qué decir"], [
     ["1", "Pulsar «Empezar la evaluación»", "«Es una orientación con los datos del TFM, no un diagnóstico.»"],
-    ["2", "Responder las 7 preguntas con los botones: 1, 2, 1, 2, 1, 1, 2", "«Son las preguntas literales de la GAD-7, la escala del dataset Student Anxiety.»"],
-    ["3", "Dar el perfil: «Mujer, 22 años, grado»", "«Con el perfil se compara con personas parecidas, gracias a las dimensiones conformes.»"],
-    ["4", "Señalar la tarjeta: 10 de 21, nivel Alto; el 64,8 % de su perfil puntúa menos; el 35,70 % de nivel Alto en las 9 fuentes", "«No contesta de memoria: llama a herramientas que leen las mismas cifras que el Power BI.»"],
-    ["5", "Si pregunta si se quiere guardar el resultado, responder «No, gracias»", "«Hay un segundo indicador con nuestro modelo de redes y un MCP para asistentes como Claude. Ante cualquier señal de riesgo, da el 024 y el 112.»"],
+    ["2", "En el perfil, elegir Femenino, 18-25 y Grado universitario", "«El perfil es opcional; sirve para compararse con personas parecidas, gracias a las dimensiones conformes.»"],
+    ["3", "Pulsar «Empezar las 7 preguntas» y responder con los botones: 1, 1, 2, 1, 2, 1, 2", "«La página hace las preguntas literales de la GAD-7, la escala del dataset Student Anxiety; el modelo no las reescribe.»"],
+    ["4", "Señalar la tarjeta: 10 de 21, nivel Alto; el 64,8 % de su perfil puntúa menos; el 35,70 % de nivel Alto en las 9 fuentes", "«El servidor calcula con las respuestas de la página y las herramientas leen las mismas cifras que el Power BI.»"],
+    ["5", "Pulsar «No, terminar» y después «No guardar»", "«Hay un segundo indicador con nuestro modelo de redes y un MCP para asistentes como Claude. Ante cualquier señal de riesgo, da el 024 y el 112.»"],
   ], [700, 3900, 4470], { primeraNegrita: true, centrar: [0] }),
-  nota("Las cifras del paso 4 son las que devuelven las herramientas con esas respuestas y ese perfil; salen de Supabase, igual que las del informe. En la demostración no se hace el segundo indicador por tiempo: se menciona."),
+  nota("Las cifras del paso 4 son las que devuelven las herramientas con esas respuestas y ese perfil; salen de Supabase, igual que las del informe. En la demostración no se hace el segundo indicador por tiempo: se menciona. Las respuestas son de 0 a 3 (1 = Varios días, 2 = Más de la mitad de los días)."),
   h2("Preguntas probables del tribunal sobre el agente"),
   ...preguntas([
     ["¿Es un diagnóstico?", "No. Es una orientación basada en los datos del TFM, que mide estrés en tres niveles, no trastornos clínicos. El agente lo dice antes de empezar y junto a cada resultado, no da consejos médicos y remite a un profesional o al servicio de atención psicológica de la universidad."],
-    ["¿Cómo evitáis que el modelo invente cifras?", "No responde de memoria: para cualquier cifra llama a herramientas que leen Supabase con el usuario de solo lectura, y las preguntas de los cuestionarios salen también de una herramienta. 44 pruebas automáticas comprueban que las herramientas devuelven las cifras oficiales (319.318 registros, 33,68 %, 7.446, los KPIs y los AUC)."],
+    ["¿Cómo evitáis que el modelo invente cifras?", "No responde de memoria: para cualquier cifra llama a herramientas que leen Supabase con el usuario de solo lectura, y la página hace las preguntas de los cuestionarios con sus textos literales y manda las respuestas al servidor, que calcula con ellas, no con lo que copie el modelo. Desde el 24/12 es así porque en nuestras pruebas el modelo llegó a puntuar la GAD-7 con seis respuestas. Unas reglas de coherencia impiden calcular si el cuestionario de redes contradice el perfil. 58 pruebas automáticas comprueban que las herramientas devuelven las cifras oficiales (319.318 registros, 33,68 %, 7.446, los KPIs y los AUC)."],
     ["¿Por qué Gemini y en su versión gratuita?", "Porque tiene un nivel gratuito y el proyecto se ha hecho con coste 0 €. Tiene modelos de reserva si uno falla o llega al límite, y el modelo se cambia con una variable sin tocar el código. La contrapartida es la privacidad: en el nivel gratuito Google puede usar las conversaciones, así que la web lo avisa y pide aceptarlo antes de empezar, y nunca se piden datos identificativos."],
     ["¿Qué datos guardáis?", "La conversación, ninguno: vive en el navegador y se borra al cerrar la pestaña. Solo si la persona lo acepta al final se guarda su resultado sin datos identificativos (puntuación, nivel, probabilidad, bandas de perfil y el día, sin texto, IP ni hora; no lo llamamos anónimo porque, con pocas filas, el día y las bandas podrían ayudar a reconocer a alguien) en una tabla aparte de Supabase en la que solo se puede insertar mediante una función. Se borra sola el 28/02/2027."],
     ["¿Qué es un MCP y para qué lo queréis?", "Model Context Protocol: un estándar abierto para conectar asistentes de IA con herramientas y datos. Publicamos las mismas herramientas (9, todas de solo lectura) para que un asistente como Claude responda sobre el TFM con las cifras oficiales o haga la evaluación sin depender de nuestra web."],
@@ -876,7 +877,7 @@ const chuleta = [
     ["Insights", "9 · 81,8 %", "Insights · peso de la mayor fuente"],
     ["Agente", "0-4 Bajo · 5-9 Moderado · 10-21 Alto", "Cortes de la GAD-7 en el constructo común (máximo 21 puntos)"],
     ["Agente", "13.464 · AUC 0,797 · n = 481", "Respuestas de la fuente GAD-7 · modelo SMMH (Random Forest) del segundo indicador"],
-    ["Agente", "9 herramientas · 44 pruebas · 0 €", "Herramientas de solo lectura del MCP (el chat añade guardar_resultado) · pruebas automáticas · coste"],
+    ["Agente", "9 herramientas · 58 pruebas · 0 €", "Herramientas de solo lectura del MCP (el chat añade guardar_resultado) · pruebas automáticas · coste"],
   ], [1400, 3800, 3870], { primeraNegrita: true }),
 ];
 
@@ -898,7 +899,7 @@ const fuentes = [
     ["3", "Objetivo1\\Respuesta_Retroalimentacion_EntregaI_v3.pdf · Objetivo1\\Modelo MySQL · Objetivo2\\Sintesis_Entrega2_ETL_KPIs.pdf · Objetivo2\\KPIs_TFM.docx"],
     ["4", "Objetivo2\\Sintesis_Objetivo2_Modelado.pdf · Objetivo2\\Notebooks\\09_modelado_objetivo2.ipynb · Objetivo2\\figuras_modelado"],
     ["5", "Objetivo3\\Sintesis_Entrega3_PowerBI.pdf · Objetivo3\\insights\\v4\\Insights_PowerBI_TFM_Estres_v4.docx (vigente; el entregado es Objetivo3\\insights\\Insights_PowerBI_TFM_Estres.docx) · Objetivo3\\supabase\\powerbi\\Entrega\\TFM_Estres_supabase.pbix"],
-    ["Todas", "Memoria\\Finales\\Memoria_TFM_final_v7.pdf (memoria final, la que se entrega) · Memoria\\Diapositivas\\Presentacion_Defensa_TFM_v5.pptx (presentación de la defensa, versión 5; las anteriores se conservan) · Memoria\\Guia\\Guia_Defensa_TFM_v7.pdf (esta guía) · Memoria\\Guia\\Indice_Memoria_TFM.docx (índice de trabajo de la memoria)"],
+    ["Todas", "Memoria\\Finales\\Memoria_TFM_final_v8.pdf (memoria final, la que se entrega) · Memoria\\Diapositivas\\Presentacion_Defensa_TFM_v6.pptx (presentación de la defensa, versión 6; las anteriores se conservan) · Memoria\\Guia\\Guia_Defensa_TFM_v8.pdf (esta guía) · Memoria\\Guia\\Indice_Memoria_TFM.docx (índice de trabajo de la memoria)"],
     ["Agente", "MCP\\especificacion_agente_mcp_vN.md (especificación del agente; la vigente es la de número más alto) · MCP\\enlaces_agente_mcp.md (direcciones y cómo comprobarlo; los códigos de acceso no se escriben) · repositorio, carpeta mcp"],
   ], [900, 8170], { primeraNegrita: true, centrar: [0] }),
   p([t("Repositorio: "), enlace(URL_REPO, URL_REPO), t(" · Servicio web: "), enlace(URL_WEB, URL_WEB), t(" · Agente: "), enlace("https://tfm-agente.onrender.com", "https://tfm-agente.onrender.com")], { alignment: AlignmentType.LEFT, spacing: { before: 160 } }),
@@ -929,7 +930,7 @@ const doc = new Document({
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1300, bottom: 1300, left: 1418, right: 1418 } } },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [
-      t("Grupo LUHN · Guía del proyecto para la defensa (versión 7) · ", { size: 16, color: GRIS }), new TextRun({ children: [PageNumber.CURRENT], font: SERIF, size: 16, color: GRIS })] })] }) },
+      t("Grupo LUHN · Guía del proyecto para la defensa (versión 8) · ", { size: 16, color: GRIS }), new TextRun({ children: [PageNumber.CURRENT], font: SERIF, size: 16, color: GRIS })] })] }) },
     children: [...portada, ...indice, ...comoUsar, ...resumen, ...historia, ...lineaTiempo, ...parte1, ...parte2, ...parte3, ...parte4, ...parte5,
       ...transversales, ...chuleta, ...glosario, ...fuentes],
   }],

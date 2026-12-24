@@ -1,6 +1,6 @@
 # Cifras oficiales del proyecto
 
-Las mismas que la chuleta de la guía de defensa (`Entrega/Memoria/Guia/Guia_Defensa_TFM_v2.pdf`, anexo A; la v1 lleva la misma chuleta), comprobadas contra la base de datos y los Power BI el 23/11/2026 y revisadas el 06/12/2026 (rediseño del Power BI, AUC del DWH y KPI 3 ilustrativo). Usad siempre estas cifras, con los mismos redondeos y la coma decimal.
+Las mismas que la chuleta de la guía de defensa (`Entrega/Memoria/Guia/Guia_Defensa_TFM_v8.pdf`, anexo A, incluidas la fila del coste del proyecto y las tres del agente interactivo), comprobadas contra la base de datos y los Power BI el 23/11/2026 y revisadas el 06/12/2026 (rediseño del Power BI, AUC del DWH y KPI 3 ilustrativo). Usad siempre estas cifras, con los mismos redondeos y la coma decimal.
 
 | Ámbito | Cifra | Qué es |
 |---|---|---|
@@ -24,6 +24,10 @@ Las mismas que la chuleta de la guía de defensa (`Entrega/Memoria/Guia/Guia_Def
 | Power BI | 5 páginas + 3 ocultas · 20 tablas · 56 medidas | Informe rediseñado tras la Entrega 3 (diciembre de 2026). Las 20 tablas son las 18 del modelo más los 2 parámetros de campo del Explorador; Power BI Desktop cuenta además 3 tablas de fechas automáticas. La versión entregada tenía 11 páginas + 2 ocultas, 18 tablas, 18 relaciones y 53 medidas |
 | Insights | 9 · 81,8 % | Insights del documento · peso de la mayor fuente |
 | API pública | 12 · 6 · 8 · 49 filas | Vistas `tfm_datasets`, `tfm_kpis`, `tfm_modelos` y `tfm_calidad` |
+| Proyecto | 1.250 horas · 16.460 € | Horas estimadas (10 ECTS × 25 h × 5 personas) y coste a 13,17 €/hora |
+| Agente | 0-4 Bajo · 5-9 Moderado · 10-21 Alto | Cortes de la GAD-7 en el constructo común (máximo 21 puntos) |
+| Agente | 13.464 · AUC 0,797 · n = 481 | Respuestas de la fuente GAD-7 · modelo SMMH (Random Forest) del segundo indicador |
+| Agente | 9 herramientas · 58 pruebas · 0 € | Herramientas de solo lectura del MCP (el chat añade `guardar_resultado`, que escribe solo con consentimiento) · pruebas automáticas · coste |
 
 ## Influenciadores clave (página Factores, con «Alto» elegido)
 
