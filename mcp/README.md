@@ -2,12 +2,12 @@
 
 Servicio para usar el TFM con un asistente de IA. **No es solo para consultar cifras:** un estudiante puede hacer, conversando, una evaluación orientativa de su nivel de ansiedad y estrés y ver cómo se compara con los datos del TFM. **Es una orientación, no un diagnóstico.**
 
-- **MCP (fases 1 y 2 hechas):** conector para Claude Code o Claude Desktop con 9 herramientas de solo lectura: las cifras oficiales del proyecto y la evaluación orientativa (GAD-7 y modelo SMMH).
-- **Chat web (pendiente, fase 3):** la misma evaluación en una página, con un agente que hace las preguntas.
+- **MCP (fases 1 y 2, hechas el 23/12/2026):** conector para Claude Code o Claude Desktop con 9 herramientas de solo lectura: las cifras oficiales del proyecto y la evaluación orientativa (GAD-7 y modelo SMMH).
+- **Chat web (fase 3, hecha y desplegada el 23/12/2026; mejorada el 24/12):** la página pasa el perfil, la GAD-7 y el cuestionario de redes, y el agente (Gemini) explica los resultados y responde sobre el proyecto. Detalle en «API, agente y chat web».
 
 Enlaces del agente y del MCP, con cómo despertarlo y cómo comprobarlo: [enlaces_agente_mcp.md](enlaces_agente_mcp.md).
 
-Especificación: `Entrega/MCP/especificacion_agente_mcp_v3.md`, en la carpeta de trabajo del grupo (la v1 se aprobó el 23/12/2026; la v2 recoge lo construido y la v3, el cambio a Gemini).
+Especificación vigente: `Entrega/MCP/especificacion_agente_mcp_v9.md`, en la carpeta de trabajo del grupo. La v1 se aprobó el 23/12/2026; cada versión recoge sus cambios y la v9, los del 24/12: la página pasa los cuestionarios y hay reglas de coherencia.
 
 ## Herramientas de cifras
 
