@@ -129,7 +129,7 @@ Código: [`mcp/`](../mcp/README.md). Servicio: https://tfm-agente.onrender.com. 
 | Comprobación | Resultado |
 |---|---|
 | `/salud` | `ok`, chat configurado, 6 códigos de acceso |
-| `/salud?completo=1` | Supabase 319.318 y modelo SMMH cargado |
+| `/salud?completo=1` (con código; sin él, 401) | Supabase 319.318 y modelo SMMH cargado |
 | `/chat` y `/mcp` sin código | 401 |
 | MCP `tools/list` con código | 9 herramientas |
 | `kpis` y respuesta del chat | 33,68 % de estrés Alto |

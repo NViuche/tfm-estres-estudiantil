@@ -1,4 +1,4 @@
-"""Guardar, con consentimiento, el resultado anónimo de la evaluación (solo el chat web; el MCP no lo expone).
+"""Guardar, con consentimiento, el resultado de la evaluación, sin datos identificativos, (solo el chat web; el MCP no lo expone).
 
 Se guarda: puntuación GAD-7 (el nivel lo calcula la base de datos), probabilidad SMMH opcional y las bandas de
 género, edad y estudios. Nada de texto libre, IP ni hora. La tabla está en el esquema tfm_agente de Supabase, fuera
@@ -46,4 +46,4 @@ def guardar_resultado(respuestas, consentimiento, smmh_probabilidad=None, genero
     if not ok:
         return {"guardado": False, "motivo": "Hoy ya se ha alcanzado el máximo de resultados guardados."}
     return {"guardado": True,
-            "texto": f"Resultado guardado de forma anónima (sin texto ni datos que te identifiquen). Se borra el {FECHA_BORRADO}."}
+            "texto": f"Resultado guardado sin datos identificativos (sin texto, IP ni hora). Se borra el {FECHA_BORRADO}."}

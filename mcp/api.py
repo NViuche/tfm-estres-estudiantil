@@ -1,7 +1,8 @@
 """API del agente interactivo y MCP del TFM (FastAPI, para Render).
 
     /         página del chat (web/index.html)
-    /salud    comprobación para Render y para la tarea que lo mantiene despierto (?completo=1 consulta Supabase)
+    /salud    comprobación para Render y para la tarea que lo mantiene despierto (abierta; ?completo=1 consulta
+              Supabase y carga el modelo, y por eso pide código de acceso)
     /chat     agente con Gemini, nivel gratuito (POST, con código de acceso)
     /mcp      servidor MCP remoto (con código de acceso)
 
@@ -61,8 +62,15 @@ app = FastAPI(title="TFM · estrés estudiantil: agente y MCP", version=VERSION,
 
 
 @app.get("/salud")
-def salud(completo: bool = False):
+def salud(request: Request, completo: bool = False):
     from tfm_agente import agente
+    if completo:
+        # La comprobación completa consulta Supabase: con código, para que nadie la llame en bucle y gaste el plan gratuito
+        persona, error = acceso.quien(request.headers.get("authorization"))
+        if error:
+            return JSONResponse(status_code=401, content={"error": error})
+        if not acceso.dentro_del_limite(persona, "mcp"):
+            return JSONResponse(status_code=429, content={"error": "Demasiadas comprobaciones seguidas. Prueba dentro de un rato."})
     estado = {"estado": "ok", "version": VERSION,
               "modelo_chat": os.environ.get("GEMINI_MODEL") or agente.MODELO_POR_DEFECTO,
               "chat_configurado": bool(os.environ.get("GEMINI_API_KEY")), "tokens_configurados": len(acceso._tokens())}

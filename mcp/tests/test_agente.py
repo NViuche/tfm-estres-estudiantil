@@ -141,6 +141,10 @@ class Api(unittest.TestCase):
         self.assertIn("Orientación con los datos del TFM", pagina)
         self.assertIn("Gemini", pagina)
 
+    def test_salud_completa_pide_codigo(self):
+        self.assertEqual(self.c.get("/salud?completo=1").status_code, 401)
+        self.assertEqual(self.c.get("/salud").status_code, 200)      # la rápida sigue abierta para despertarlo
+
     def test_sin_codigo_401(self):
         self.assertEqual(self.c.post("/chat", json={"mensaje": "hola"}).status_code, 401)
         self.assertEqual(self.c.post("/mcp", json={}).status_code, 401)
@@ -163,7 +167,7 @@ class Api(unittest.TestCase):
 
     @unittest.skipUnless(HAY_SUPABASE, "sin credenciales de Supabase")
     def test_salud_completa(self):
-        r = self.c.get("/salud?completo=1").json()
+        r = self.c.get("/salud?completo=1", headers=self.cab).json()
         self.assertEqual((r["estado"], r["supabase"]), ("ok", "319.318"))
 
 
