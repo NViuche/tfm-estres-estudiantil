@@ -2,10 +2,11 @@
 // Versión 2 (22/12/2026): instrucciones de la tutora para la defensa presencial (sin presentaciones personales,
 // sin especialización: cualquiera responde cualquier pregunta), guion de storytelling de la presentación v2,
 // plan de ensayos y día de la defensa. La versión 1 está en ../Guia_Defensa_TFM.docx y en el historial del repositorio.
+// Versión 5 (24/12/2026): la v4 con la referencia del capítulo del agente corregida (memoria final v6) y la especificación v6.
 // Versión 4 (24/12/2026): la v3 con la nota de la defensa aclarada (20 % de la nota del TFM) y las referencias a la memoria final v6, la presentación v4 y la especificación v5.
 // Versión 3 (23/12/2026): presentación v3 con la demostración del agente interactivo (diapositiva 13), tiempos nuevos
 // (tramo 1 de 3 minutos y tramo 5 de 7), capítulo «La demostración del agente interactivo», chuleta y anexo C.
-// Uso: node guia_defensa.js <salida.docx>   (la versión 4 se escribe en ../Guia_Defensa_TFM_v4.docx; la v2 y la v3 se conservan)
+// Uso: node guia_defensa.js <salida.docx>   (la versión 5 se escribe en ../Guia_Defensa_TFM_v5.docx; de la v2 a la v4 se conservan)
 // Las imágenes se leen de las carpetas de cada entrega (rutas relativas a este script).
 const fs = require("fs");
 const path = require("path");
@@ -212,7 +213,7 @@ const portada = [
   ...INTEGRANTES.map((n) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [t(n, { size: 23 })] })),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600, after: 40 }, children: [t("Máster en Business Analytics e Inteligencia Artificial", { size: 22 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [t("INESDI Business Techschool · UNIE", { size: 22 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t("Versión 4 · " + hoy, { size: 22, color: GRIS })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [t("Versión 5 · " + hoy, { size: 22, color: GRIS })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 900 }, children: [i("Documento interno de estudio del grupo. No forma parte de la memoria entregable.", { size: 18, color: GRIS })] }),
 ];
 
@@ -334,7 +335,7 @@ const historia = [
   vi("Llevar el .pbix de Supabase abierto desde antes de empezar, el servicio web y el chat del agente (ya despierto) en otras pestañas, y la presentación v4 y el vídeo de respaldo en el equipo y en una memoria USB."),
   vi("Durante la exposición, quien no habla mira al tribunal y a la pantalla, no el móvil ni sus notas: también se evalúa."),
   h1("La demostración del agente interactivo"),
-  p("La diapositiva 13, dentro del tramo 5, enseña que los datos y los modelos del TFM se pueden **usar**, no solo ver: un agente interactivo hace a un estudiante la escala GAD-7, compara su resultado con el TFM y, si quiere, calcula un segundo indicador con el modelo de redes sociales del Objetivo 2. Está explicado en la memoria final v5 (apartado 4.4.7) y en Entrega\\MCP (especificación y enlaces). La demostración dura **como mucho 1,5 minutos**."),
+  p("La diapositiva 13, dentro del tramo 5, enseña que los datos y los modelos del TFM se pueden **usar**, no solo ver: un agente interactivo hace a un estudiante la escala GAD-7, compara su resultado con el TFM y, si quiere, calcula un segundo indicador con el modelo de redes sociales del Objetivo 2. Está explicado en la memoria final v6 (apartado 4.4.7) y en Entrega\\MCP (especificación y enlaces). La demostración dura **como mucho 1,5 minutos**."),
   h2("Antes de la demostración"),
   vi("**Despertarlo 10-15 minutos antes:** abrir https://tfm-agente.onrender.com/salud y esperar a que salga «estado: ok» (la primera vez tarda unos 50 segundos, porque el plan gratuito de Render lo apaga tras 15 minutos sin uso). Después, /salud?completo=1, que debe dar 319.318 registros y el modelo SMMH cargado, y dejar abierto el chat. El 26 y el 27/01/2027 una tarea de GitHub lo mantiene despierto de 7:00 a 21:00."),
   vi("**Código de acceso:** se usa el de un integrante. El tribunal tiene el suyo, que Nicolas le da por un canal privado y se revoca el 28/01/2027. Los códigos no se enseñan ni se escriben en ningún documento."),
@@ -895,8 +896,8 @@ const fuentes = [
     ["3", "Objetivo1\\Respuesta_Retroalimentacion_EntregaI_v3.pdf · Objetivo1\\Modelo MySQL · Objetivo2\\Sintesis_Entrega2_ETL_KPIs.pdf · Objetivo2\\KPIs_TFM.docx"],
     ["4", "Objetivo2\\Sintesis_Objetivo2_Modelado.pdf · Objetivo2\\Notebooks\\09_modelado_objetivo2.ipynb · Objetivo2\\figuras_modelado"],
     ["5", "Objetivo3\\Sintesis_Entrega3_PowerBI.pdf · Objetivo3\\insights\\v4\\Insights_PowerBI_TFM_Estres_v4.docx (vigente; el entregado es Objetivo3\\insights\\Insights_PowerBI_TFM_Estres.docx) · Objetivo3\\supabase\\powerbi\\Entrega\\TFM_Estres_supabase.pbix"],
-    ["Todas", "Memoria\\Finales\\Memoria_TFM_final_v6.pdf (memoria final, la que se entrega) · Memoria\\Diapositivas\\Presentacion_Defensa_TFM_v4.pptx (presentación de la defensa, versión 4; las anteriores se conservan) · Memoria\\Guia\\Guia_Defensa_TFM_v4.pdf (esta guía) · Memoria\\Guia\\Indice_Memoria_TFM.docx (índice de trabajo de la memoria)"],
-    ["Agente", "MCP\\especificacion_agente_mcp_v5.md (especificación vigente) · MCP\\enlaces_agente_mcp.md (direcciones y cómo comprobarlo; los códigos de acceso no se escriben) · repositorio, carpeta mcp"],
+    ["Todas", "Memoria\\Finales\\Memoria_TFM_final_v6.pdf (memoria final, la que se entrega) · Memoria\\Diapositivas\\Presentacion_Defensa_TFM_v4.pptx (presentación de la defensa, versión 4; las anteriores se conservan) · Memoria\\Guia\\Guia_Defensa_TFM_v5.pdf (esta guía) · Memoria\\Guia\\Indice_Memoria_TFM.docx (índice de trabajo de la memoria)"],
+    ["Agente", "MCP\\especificacion_agente_mcp_v6.md (especificación vigente) · MCP\\enlaces_agente_mcp.md (direcciones y cómo comprobarlo; los códigos de acceso no se escriben) · repositorio, carpeta mcp"],
   ], [900, 8170], { primeraNegrita: true, centrar: [0] }),
   p([t("Repositorio: "), enlace(URL_REPO, URL_REPO), t(" · Servicio web: "), enlace(URL_WEB, URL_WEB), t(" · Agente: "), enlace("https://tfm-agente.onrender.com", "https://tfm-agente.onrender.com")], { alignment: AlignmentType.LEFT, spacing: { before: 160 } }),
 ];
@@ -926,7 +927,7 @@ const doc = new Document({
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1300, bottom: 1300, left: 1418, right: 1418 } } },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [
-      t("Grupo LUHN · Guía del proyecto para la defensa (versión 4) · ", { size: 16, color: GRIS }), new TextRun({ children: [PageNumber.CURRENT], font: SERIF, size: 16, color: GRIS })] })] }) },
+      t("Grupo LUHN · Guía del proyecto para la defensa (versión 5) · ", { size: 16, color: GRIS }), new TextRun({ children: [PageNumber.CURRENT], font: SERIF, size: 16, color: GRIS })] })] }) },
     children: [...portada, ...indice, ...comoUsar, ...resumen, ...historia, ...lineaTiempo, ...parte1, ...parte2, ...parte3, ...parte4, ...parte5,
       ...transversales, ...chuleta, ...glosario, ...fuentes],
   }],
