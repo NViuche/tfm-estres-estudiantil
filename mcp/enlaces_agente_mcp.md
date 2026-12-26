@@ -1,6 +1,6 @@
 # Enlaces del agente interactivo y del MCP
 
-Este documento reúne todas las direcciones del agente del TFM: dónde se abre, cómo se comprueba que funciona, cómo se conecta el MCP y dónde se administra. La especificación vigente es `Entrega/MCP/especificacion_agente_mcp_v10.md`, en la carpeta de trabajo del grupo. Los detalles técnicos están en el [README](README.md).
+Este documento reúne todas las direcciones del agente del TFM: dónde se abre, cómo se comprueba que funciona, cómo se conecta el MCP y dónde se administra. La especificación vigente es `Entrega/MCP/especificacion_agente_mcp_v11.md`, en la carpeta de trabajo del grupo. Los detalles técnicos están en el [README](README.md).
 
 > **Códigos de acceso.** El chat y el MCP piden un código personal: hay uno para cada integrante y otro para el tribunal. Nicolas los reparte en privado. No se escriben en este documento, ni en el registro, ni en un chat del grupo. Si un código se filtra, avisa a Nicolas para que lo cambie.
 
